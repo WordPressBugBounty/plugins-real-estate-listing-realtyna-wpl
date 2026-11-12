@@ -102,7 +102,10 @@ abstract class wpl_property_listing_controller_abstract extends wpl_controller
         $this->limit = wpl_request::getVar('limit', $this->settings['default_page_size']);
 		$this->page_number = intval($this->page_number);
 		$this->limit = intval($this->limit);
-        $this->start = wpl_request::getVar('start', ($this->page_number-1) * $this->limit, '', true);
+		if($this->limit <= 0) {
+			$this->limit = 10;
+		}
+        $this->start = max(0, intval(wpl_request::getVar('start', ($this->page_number-1) * $this->limit, '', true)));
         $this->orderby = wpl_request::getVar('wplorderby', $this->settings['default_orderby'], '', true);
         $this->order = wpl_request::getVar('wplorder', $this->settings['default_order'], '', true);
 

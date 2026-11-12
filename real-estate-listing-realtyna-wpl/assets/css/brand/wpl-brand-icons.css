@@ -802,7 +802,10 @@
     html[data-wpl-plugin] .action-btn.icon-star,
     html[data-wpl-plugin] .action-btn.icon-star:hover,
     html[data-wpl-plugin] .action-btn.icon-recycle,
-    html[data-wpl-plugin] .action-btn.icon-recycle:hover {
+    html[data-wpl-plugin] .action-btn.icon-recycle:hover,
+    html[data-wpl-plugin] .action-btn.wpl-gen-icon-refresh,
+    html[data-wpl-plugin] .action-btn.wpl-gen-icon-refresh:hover,
+    html[data-wpl-plugin] .action-btn.wpl-gen-icon-refresh.wpl-gen-icon-disable {
         background-image: none !important;
         position: relative;
         color: var(--wpl-text-soft);
@@ -816,7 +819,8 @@
     html[data-wpl-plugin] .action-btn.icon-plus::before,
     html[data-wpl-plugin] .action-btn.icon-gear::before,
     html[data-wpl-plugin] .action-btn.icon-star::before,
-    html[data-wpl-plugin] .action-btn.icon-recycle::before {
+    html[data-wpl-plugin] .action-btn.icon-recycle::before,
+    html[data-wpl-plugin] .action-btn.wpl-gen-icon-refresh::before {
         content: "";
         position: absolute;
         inset: 0;
@@ -875,7 +879,15 @@
         -webkit-mask-image: var(--wpl-i-trash);
                 mask-image: var(--wpl-i-trash);
     }
+    html[data-wpl-plugin] .action-btn.wpl-gen-icon-refresh::before {
+        -webkit-mask-image: var(--wpl-i-refresh);
+                mask-image: var(--wpl-i-refresh);
+    }
+    html[data-wpl-plugin] .action-btn.wpl-gen-icon-refresh.wpl-gen-icon-disable {
+        opacity: .5;
+    }
 
+    html[data-wpl-plugin] .action-btn.wpl-gen-icon-refresh:hover,
     html[data-wpl-plugin] .action-btn.icon-edit:hover,
     html[data-wpl-plugin] .action-btn.icon-move:hover,
     html[data-wpl-plugin] .action-btn.icon-plus:hover,
@@ -1264,17 +1276,27 @@
                 mask-image: var(--wpl-i-users);
     }
 
-    /* --- Flex: no-results state --------------------------------------------- */
-    .wpl-wp .wpl-flex-empty .wpl-flex-empty-icon {
+    /* --- Empty states -------------------------------------------------------- */
+    /* The glyph is per-case, so it comes from `--wpl-empty-icon` and each empty
+     * state sets that one property. Flex's own no-results box keeps the crossed
+     * magnifier it shipped with. */
+    .wpl-wp .wpl-flex-empty .wpl-flex-empty-icon,
+    .wpl-wp .wpl-empty-state .wpl-empty-state-icon {
         background-color: var(--wpl-brand-primary);
-        -webkit-mask-image: var(--wpl-i-search-empty);
-                mask-image: var(--wpl-i-search-empty);
+        -webkit-mask-image: var(--wpl-empty-icon, var(--wpl-i-search-empty));
+                mask-image: var(--wpl-empty-icon, var(--wpl-i-search-empty));
         -webkit-mask-repeat: no-repeat;
                 mask-repeat: no-repeat;
         -webkit-mask-position: center;
                 mask-position: center;
         -webkit-mask-size: contain;
                 mask-size: contain;
+    }
+
+    /* Nothing on the dashboard is missing - the visitor is simply not allowed
+     * in - so the padlock says it, not a failed search. */
+    .wpl-wp .wpl-dashboard-empty {
+        --wpl-empty-icon: var(--wpl-i-lock);
     }
 }
 

@@ -26,6 +26,21 @@ if($show == 'advanced_locationtextsearch' and !$done_this)
 		$suggest_fields = [implode(',', array_keys($suggest_fields))];
 	}
 	$suggest_fields = json_encode($suggest_fields);
+
+	/**
+	 * Characters the visitor must type before suggestions are fetched.
+	 *
+	 * Each request behind this box asks the suggestion query once per field, and
+	 * on an MLS On The Fly site every one of those is an HTTP call to RealtyFeed.
+	 * A one or two character term matches almost every listing, so it is both the
+	 * most expensive lookup and the least useful one -- three is where the answer
+	 * starts to be worth what it costs.
+	 *
+	 * @param int $min_length
+	 * @param int $kind
+	 */
+	$min_length = (int) apply_filters('wpl_search_widget/autocomplete_min_length', 3, $this->kind);
+	$min_length = max(1, $min_length);
 	wpl_html::set_footer('<script type="text/javascript">
     var ajaxRequest'.$widget_id.' = null;
 	var autocomplete_cache'.$widget_id.' = {};
@@ -78,7 +93,7 @@ if($show == 'advanced_locationtextsearch' and !$done_this)
 			},
 			width: 260,
 			matchContains: true,
-			minLength: 1,
+			minLength: '.$min_length.',
 			delay: 100
 			});
 		});

@@ -10,8 +10,8 @@ class wpl_listing_controller extends wpl_controller
 {
 	public function display()
 	{
-		/** check permission **/
-		wpl_global::min_access('agent');
+		/** check permission: the same WPL access the wizard page requires **/
+		$this->assert_wpl_access('propertywizard');
 		$function = wpl_request::getVar('wpl_function');
 		
         // Check Nonce
@@ -33,6 +33,28 @@ class wpl_listing_controller extends wpl_controller
         elseif($function == 'delete_all_images') $this->delete_all_images();
 	}
 	
+	/**
+	 * Answers an upload request with an error, in the shape jQuery File Upload expects
+	 *
+	 * The uploader reads data.result.files and shows file.error against the file. Sending
+	 * nothing at all - which is what the bare returns in upload() used to do - fails the
+	 * JSON parse instead, and the wizard then leaves its progress bar on screen with no
+	 * message, so a rejected upload is indistinguishable from one that is still running.
+	 *
+	 * @author Realtyna <info@realtyna.com>
+	 * @param string $error
+	 * @return void
+	 */
+	private function upload_error($error)
+	{
+		$file = new stdClass();
+		$file->name = (string) wpl_request::getVar('name', '');
+		$file->error = $error;
+
+		echo wp_json_encode(array('files' => array($file)));
+		exit;
+	}
+
 	public function upload()
 	{
 		/** import upload library **/
@@ -55,7 +77,12 @@ class wpl_listing_controller extends wpl_controller
 		$extensionsStr = implode('|', array_map('preg_quote', $extensions));
 
 		/** an empty list must reject everything rather than compile to /\.()$/ **/
-		if($extensionsStr === '') return;
+		if($extensionsStr === '')
+		{
+			/** answer in the shape the uploader expects; a bare return sent an empty body,
+				which the JSON parse rejected and left the progress bar running for ever **/
+			$this->upload_error(wpl_esc::return_html_t('No file type is allowed for upload. Check the accepted extensions of this field.'));
+		}
 		$file_size = intval($params['accept_ext']['file_size']);
 		if(empty($file_size)) {
 			$file_size = 10000;
@@ -69,7 +96,9 @@ class wpl_listing_controller extends wpl_controller
 			'max_number_of_files' => null
 		]);
 		$response = json_decode($upload_handler->json_response ?? '');
-		
+
+		/** the handler has already written its own JSON, error included, so this one returns
+			bare on purpose - anything echoed here would be appended to a complete body **/
 		if(isset($response->files[0]->error)) return;
 		$image_categories = wpl_items::get_item_categories('gallery', $kind);
 		

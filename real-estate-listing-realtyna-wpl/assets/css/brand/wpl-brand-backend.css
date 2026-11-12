@@ -907,7 +907,9 @@ html[data-wpl-plugin] .action-btn.icon-star,
 html[data-wpl-plugin] .action-btn.icon-star:hover,
 html[data-wpl-plugin] .action-btn.icon-recycle,
 html[data-wpl-plugin] .action-btn.icon-recycle:hover,
-html[data-wpl-plugin] .action-btn.icon-recycle-2 {
+html[data-wpl-plugin] .action-btn.icon-recycle-2,
+html[data-wpl-plugin] .action-btn.wpl-gen-icon-refresh,
+html[data-wpl-plugin] .action-btn.wpl-gen-icon-refresh:hover {
     box-sizing: border-box;
     width: 30px;
     height: 30px;
@@ -927,9 +929,18 @@ html[data-wpl-plugin] .action-btn.icon-move::before,
 html[data-wpl-plugin] .action-btn.icon-plus::before,
 html[data-wpl-plugin] .action-btn.icon-gear::before,
 html[data-wpl-plugin] .action-btn.icon-star::before,
-html[data-wpl-plugin] .action-btn.icon-recycle::before {
+html[data-wpl-plugin] .action-btn.icon-recycle::before,
+html[data-wpl-plugin] .action-btn.wpl-gen-icon-refresh::before {
     -webkit-mask-size: 18px;
             mask-size: 18px;
+}
+
+html[data-wpl-plugin] .action-btn.wpl-gen-icon-refresh {
+    top: 0;
+}
+
+html[data-wpl-plugin] .wpl-wp table.widefat td > span[id^="wpl_user_expiry_date"] {
+    vertical-align: middle;
 }
 
 html[data-wpl-plugin] .action-btn:hover {
@@ -1191,8 +1202,15 @@ html[data-wpl-plugin] .action-btn.icon-star.disable:hover {
  * and a masked line icon per prefix instead, all inheriting the tab's colour so
  * they follow the active and hover states for free.
  *
- * Prefixes come from the database (`$category->prefix`), so an unmapped category
- * simply keeps no icon rather than showing a wrong one.
+ * Prefixes come from the database (`$category->prefix`), and Data Structure lets a
+ * site add its own categories, so an unmapped prefix is normal rather than an edge
+ * case. The base rule below therefore carries a neutral default icon.
+ *
+ * It must: the base rule paints through `background-color: currentColor`, and with
+ * no `mask-image` to clip it that colour filled the whole 28x28 box. Custom
+ * categories rendered as solid squares, not as the blank the earlier note here
+ * claimed - "Buildings And Facilities", "Land Features" and "Lifestyle Categories"
+ * on a customised install were three filled blocks in an otherwise iconed rail.
  * =================================================================== */
 
 @supports (mask-image: none) or (-webkit-mask-image: none) {
@@ -1211,6 +1229,11 @@ html[data-wpl-plugin] .action-btn.icon-star.disable:hover {
         background-image: none;
         background-color: currentColor;
         opacity: 0.9;
+        /* Neutral default for a prefix this sheet does not map - a site's own
+           categories. Every per-prefix rule below overrides it. Without a mask here
+           the background-color above fills the whole box as a solid square. */
+        -webkit-mask-image: var(--wpl-i-tag);
+                mask-image: var(--wpl-i-tag);
         -webkit-mask-repeat: no-repeat;
                 mask-repeat: no-repeat;
         -webkit-mask-position: center;
@@ -3019,6 +3042,13 @@ html[data-wpl-plugin] .lm-search-form-wp .pwizard-section .prow::after {
     content: none;
 }
 
+html[data-wpl-plugin] .lm-search-form-wp .pwizard-section .prow:not(.wpl-btn-wp) > * {
+    float: none;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+}
+
 html[data-wpl-plugin] .lm-search-form-wp .wpl_listing_manager_search_form_element_cnt {
     min-width: 0;
 }
@@ -3116,6 +3146,35 @@ html[data-wpl-plugin] .pmanager-wp .properties-wp .propery-wp .change-multi-agen
 .wpl-wp header > .wpl-button,
 .wpl-wp header > .button {
     flex: 0 0 auto;
+    margin: 0;
+}
+
+/* WordPress admin notices land INSIDE this header, not under it.
+ *
+ * `wp-admin/js/common.js` moves every `div.updated, div.error, div.notice` with
+ *     $( 'div.updated, div.error, div.notice' ).insertAfter( $headerEnd )
+ * where `$headerEnd` is `.wp-header-end` if the screen has one and otherwise the
+ * FIRST `h1`/`h2` inside `.wrap`. WPL screens have no `.wp-header-end`, and their
+ * first heading is the `<h2>` inside `<header>` - so a third-party notice (Astra's
+ * consent banner, an update nag) is re-parented into the header and, now that the
+ * header is a flex row, becomes a flex item sitting beside the title. That is why
+ * they appeared squeezed against the right edge next to the action button.
+ *
+ * Give them a full-width basis so they take a line of their own, and `order: 99`
+ * so they sit under the title row rather than between the title and the action.
+ * Nothing about how the notices themselves look is touched - each keeps its own
+ * WordPress colours, border and dismiss button. The alternative fix is a
+ * `<div class="wp-header-end">` in every view template; this does it in one rule
+ * with no markup change.
+ *
+ * `.inline` and `.below-h2` notices are excluded by common.js from the move, so
+ * anything WPL prints inside the header on purpose is unaffected. */
+.wpl-wp header > .notice,
+.wpl-wp header > .updated,
+.wpl-wp header > .error,
+.wpl-wp header > .update-nag {
+    flex: 1 0 100%;
+    order: 99;
     margin: 0;
 }
 
@@ -3221,14 +3280,23 @@ html[data-wpl-plugin] .wpl-wp .wpl-filter-wp input[type="text"] {
 }
 
 /* ===================================================================
- * Flex: no results
+ * Empty states
  *
- * Filtering to a term that matches nothing used to leave the screen looking
- * broken rather than empty: every category tab was hidden, so the category rail
- * collapsed to a stub of its own background, and the open category kept its
- * table head above zero rows. The template now flags that case on the wrap (see
- * views/backend/flex/tmpl/default.php) and this takes both leftovers off the
- * page in favour of a real empty state.
+ * One box for every "there is nothing to show here" moment, so a screen that
+ * grows an empty case later needs markup and no new rule. Two carry it today:
+ *
+ * - Flex, filtered to a term that matches nothing. That used to leave the
+ *   screen looking broken rather than empty: every category tab was hidden, so
+ *   the category rail collapsed to a stub of its own background, and the open
+ *   category kept its table head above zero rows. The template now flags the
+ *   case on the wrap (see views/backend/flex/tmpl/default.php) and this takes
+ *   both leftovers off the page in favour of a real empty state.
+ * - The dashboard, when the visitor may open none of the WPL sections. The
+ *   tile grid simply rendered empty, which reads as a failed page load rather
+ *   than as a permission decision.
+ *
+ * `.wpl-flex-empty` is Flex's original hook and keeps working; new screens use
+ * the generic `.wpl-empty-state` names.
  *
  * `!important` is deliberate and limited to the two hidden elements: the slide
  * containers are shown by rta.internal.slides through an inline style, and an
@@ -3240,7 +3308,8 @@ html[data-wpl-plugin] .wpl-wp .wpl-filter-wp input[type="text"] {
     display: none !important;
 }
 
-.wpl-wp .wpl-flex-empty {
+.wpl-wp .wpl-flex-empty,
+.wpl-wp .wpl-empty-state {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3252,13 +3321,15 @@ html[data-wpl-plugin] .wpl-wp .wpl-filter-wp input[type="text"] {
     border-radius: var(--wpl-radius);
 }
 
-.wpl-wp .wpl-flex-empty .wpl-flex-empty-icon {
+.wpl-wp .wpl-flex-empty .wpl-flex-empty-icon,
+.wpl-wp .wpl-empty-state .wpl-empty-state-icon {
     width: 44px;
     height: 44px;
     margin-bottom: var(--wpl-space-1);
 }
 
-.wpl-wp .wpl-flex-empty h3 {
+.wpl-wp .wpl-flex-empty h3,
+.wpl-wp .wpl-empty-state h3 {
     margin: 0;
     padding: 0;
     background: none;
@@ -3269,7 +3340,8 @@ html[data-wpl-plugin] .wpl-wp .wpl-filter-wp input[type="text"] {
     color: var(--wpl-heading);
 }
 
-.wpl-wp .wpl-flex-empty p {
+.wpl-wp .wpl-flex-empty p,
+.wpl-wp .wpl-empty-state p {
     margin: 0;
     max-width: 42ch;
     font-size: 13px;
@@ -3285,6 +3357,13 @@ html[data-wpl-plugin] .wpl-wp .wpl-filter-wp input[type="text"] {
 
 .wpl-wp .wpl-flex-empty .wpl-flex-empty-reset {
     margin-top: var(--wpl-space-2);
+}
+
+/* The dashboard's own grid is centred in a wide column; the empty state takes
+ * the same measure instead of stretching the full width of the wrap. */
+.wpl-wp .wpl-dashboard-empty {
+    max-width: 640px;
+    margin: 40px auto;
 }
 
 /* ===================================================================
@@ -5414,4 +5493,94 @@ html[data-wpl-plugin] .realtyna-lightbox-wp #try_query_error.notice {
     line-height: 1.6;
     white-space: pre-wrap;
     box-shadow: none;
+}
+
+html[data-wpl-plugin] .wpl_property_stats_container {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: var(--wpl-space-3);
+    overflow: hidden;
+    background: var(--wpl-surface);
+    border: 1px solid var(--wpl-border);
+    border-radius: var(--wpl-radius);
+    box-shadow: var(--wpl-shadow-xs);
+    font-family: var(--wpl-font-body);
+    font-size: 13px;
+}
+
+html[data-wpl-plugin] .wpl_property_stats_container .wpl_property_stats_title {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    background: var(--wpl-brand-primary-soft);
+    border-inline-end: 1px solid var(--wpl-border);
+    border-right: 1px solid var(--wpl-border);
+    color: var(--wpl-brand-primary-deep);
+    font-family: var(--wpl-font-head);
+    font-weight: var(--wpl-weight-head);
+    font-size: 12px;
+    letter-spacing: .02em;
+    white-space: nowrap;
+}
+
+html[data-wpl-plugin] .wpl_property_stats_container .wpl_property_stats_title span {
+    display: block;
+    padding: var(--wpl-space-2) var(--wpl-space-4);
+}
+
+html[data-wpl-plugin] .wpl_property_stats_container .wpl_property_stats_inner {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    padding: 0;
+}
+
+html[data-wpl-plugin] .wpl_property_stats_container .property_stats_contacts {
+    align-items: center;
+    padding: var(--wpl-space-2) var(--wpl-space-4);
+}
+
+html[data-wpl-plugin] .wpl_property_stats_container .property_stats_contacts:not(:last-child) {
+    border-inline-end: 1px solid var(--wpl-border);
+    border-right: 1px solid var(--wpl-border);
+}
+
+html[data-wpl-plugin] .wpl_property_stats_container .property_stats_contacts > div {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin: 0;
+    font-size: 0;
+    line-height: 1.2;
+}
+
+html[data-wpl-plugin] .wpl_property_stats_container .property_stats_contacts > div span {
+    color: var(--wpl-text-soft);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .01em;
+    white-space: nowrap;
+}
+
+html[data-wpl-plugin] .wpl_property_stats_container .property_stats_contacts > div b {
+    color: var(--wpl-text-strong);
+    font-family: var(--wpl-font-head);
+    font-size: 15px;
+    font-weight: var(--wpl-weight-head);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 782px) {
+    html[data-wpl-plugin] .wpl_property_stats_container {
+        flex-wrap: wrap;
+    }
+
+    html[data-wpl-plugin] .wpl_property_stats_container .wpl_property_stats_title {
+        flex: 1 0 100%;
+        border-inline-end: 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--wpl-border);
+    }
 }

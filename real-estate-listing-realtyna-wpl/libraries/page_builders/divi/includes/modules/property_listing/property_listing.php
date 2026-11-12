@@ -10,6 +10,8 @@ defined('_WPLEXEC') or die('Restricted access');
 class wpl_page_builders_divi_property_listing extends ET_Builder_Module
 {
     public $slug       = 'et_pb_wpl_property_listing';
+    public $fields_defaults;
+    public $settings;
     public $vb_support = 'on';
 
     public function init()
@@ -33,11 +35,13 @@ class wpl_page_builders_divi_property_listing extends ET_Builder_Module
         $kinds = wpl_flex::get_kinds('wpl_properties');
 
         $kinds_options = array();
+        $kinds_options['-1'] = '-----';
         foreach($kinds as $kind) $kinds_options[$kind['id']] = wpl_esc::return_html_t($kind['name']);
 
         $fields['kind'] = array(
             'label'           => wpl_esc::return_html_t('Kind'),
             'type'            => 'select',
+            'default'         => '-1',
             'option_category' => 'basic_option',
             'options'         => $kinds_options,
             'description'     => wpl_esc::return_html_t('Kind/Entity for filtering listings'),
@@ -230,8 +234,31 @@ class wpl_page_builders_divi_property_listing extends ET_Builder_Module
 		return $fields;
 	}
 
+    /**
+     * Resolves a kind name back to its id
+     * @author Howard <howard@realtyna.com>
+     * @param string $name
+     * @return string
+     */
+    private function get_kind_id($name)
+    {
+        foreach(wpl_flex::get_kinds('wpl_properties') as $kind)
+        {
+            if(strcasecmp($kind['name'], $name) === 0) return $kind['id'];
+            if(strcasecmp(wpl_esc::return_html_t($kind['name']), $name) === 0) return $kind['id'];
+        }
+
+        return '-1';
+    }
+
     public function render($atts, $content = NULL, $function_name = NULL)
     {
+        /** Modules saved by Divi 5 before the options fix carry the kind label instead of its id **/
+        if(isset($atts['kind']) and trim($atts['kind'] ?? '') !== '' and !is_numeric($atts['kind']))
+        {
+            $atts['kind'] = $this->get_kind_id($atts['kind']);
+        }
+
         $shortcode_atts = '';
         foreach($atts as $key=>$value)
         {

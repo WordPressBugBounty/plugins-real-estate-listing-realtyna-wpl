@@ -65,6 +65,7 @@ function wpl_initialize<?php wpl_esc::js($this->activity_id); ?>()
 		fullscreenControl: false,
 		streetViewControl: false,
 		zoomControl: true,
+		cameraControl: false,
 		rotateControl: true,
 		rotateControlOptions: {
 			position: google.maps.ControlPosition.LEFT_CENTER

@@ -4,9 +4,9 @@ Donate link: https://realtyna.com/
 Tags: RESO Web API, IDX, MLS, Real Estate, Realty
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 5.4.2
+Stable tag: 5.5.0
 Requires PHP: 7.4
-Version: 5.4.2
+Version: 5.5.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/license-list.html#GPLv2
 
@@ -46,6 +46,26 @@ Submit a support ticket on Realtyna ticketing system: [https://support.realtyna.
 7. Agent listing
 
 == Changelog ==
+= 5.5.0 =
+- Security: Watch Changes no longer creates or logs in accounts for guests; watching a listing now requires a logged-in user
+- Security: Listing owner checks no longer match guests against unowned listings (user ID 0)
+- Fixed: Property details no longer come back empty when a listing has no row in the secondary properties table
+- Fixed: Sitemap entries without a finalize date no longer output an empty last-modified value
+- Fixed: Listings owned by a user with an ID above 32767 were silently saved under user 32767; the user_id column of the properties table was a SMALLINT and is now an INT
+- Fixed: The REST API saved state, city and zip code names straight into their location ID columns; they are now resolved to location IDs and the names are stored alongside them
+- Fixed: Yes/No fields holding a text value such as "Yes", "True" or "No" were displayed incorrectly; text values are now recognised and anything else is shown as-is
+- Fixed: PHP errors on Realty Feed listings missing coordinates, an ID or a price, and when an RF listing had no saved local copy
+- Fixed: Agents given the Property Wizard or Profile Wizard access in the User Manager, and users with a custom WordPress role, could open the wizard but every save, upload and finalize was refused; the wizard now checks the same WPL access as the page
+- Fixed: The listing wizard reports failed uploads, saves and finalize attempts instead of leaving a spinner running, a field disabled or a false "finalized" message; a new listing's price box starts empty instead of 0.00, and location and meta fields save again
+- Improved: No duplicate canonical tag on WPL pages when an SEO plugin (Yoast, AIOSEO, Rank Math, SEOPress, The SEO Framework) is active
+- Improved: Search autocomplete starts after 3 characters; change it with the wpl_search_widget/autocomplete_min_length filter
+- Improved: Listing and profile paging parameters are validated
+- Improved: Divi modules handle an unset Kind and modules saved with the kind name instead of its ID
+- Improved: The WPL dashboard explains when a user has access to no sections instead of showing an empty page
+- Improved: The Google Maps activity no longer shows the camera control
+- Improved: The refresh action button and user expiry dates in the admin are now styled to match the rest of the interface
+- Improved: PHP 8.2 compatibility fixes
+
 = 5.4.2 =
 - Security: The search widget location AJAX endpoint reflected the widget id, location level and current location id from the request straight into its HTML, allowing a crafted link to run script in a visitor's session (reflected XSS); these values are now constrained to integers
 - Security: The listing editor's location endpoint reflected the location level and field id the same way, and is now constrained as well

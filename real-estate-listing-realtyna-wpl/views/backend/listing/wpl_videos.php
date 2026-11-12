@@ -10,8 +10,8 @@ class wpl_listing_controller extends wpl_controller
 {
 	public function display()
 	{
-		/** check permission **/
-		wpl_global::min_access('agent');
+		/** check permission: the same WPL access the wizard page requires **/
+		$this->assert_wpl_access('propertywizard');
 		$function = wpl_request::getVar('wpl_function');
 		
         // Check Nonce

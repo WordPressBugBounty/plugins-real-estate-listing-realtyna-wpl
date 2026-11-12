@@ -6,12 +6,16 @@ class wpl_rf_property
 {
 	const CACHE_TTL = 300;
 
+	const RF_ENTITY_CACHE_TTL = 21600;
+
 	public $total = 0;
 	public $searched = false;
 	public $query = [];
 	public $columns = null;
 	private static $instance = null;
 	private static $cached = [];
+
+	private static $nearest_open_dates = [];
 
 	public static function getInstance()
 	{
@@ -572,8 +576,9 @@ class wpl_rf_property
 						continue;
 					} else if (
 						$field['type'] == 'select' && (
-						(is_array($post->meta_data[$metaKey]) and !empty($post->meta_data[$metaKey])) or
-						strlen($post->meta_data[$metaKey] ?? '') > 0
+							is_array($post->meta_data[$metaKey])
+								? !empty($post->meta_data[$metaKey])
+								: strlen((string) ($post->meta_data[$metaKey] ?? '')) > 0
 						)
 					) {
 						$post->meta_data[$newKey] = $this->map_select_type($field['id'], is_array($post->meta_data[$metaKey]) ? array_shift($post->meta_data[$metaKey]) :$post->meta_data[$metaKey]);
@@ -616,6 +621,8 @@ class wpl_rf_property
 			}
 		}
 		unset($post);
+
+		$this->apply_openhouse_tag($posts);
 
 		$saved_properties = $this->preload_saved_properties($posts);
 
@@ -766,44 +773,214 @@ class wpl_rf_property
 				['method' => 'where', 'field' => 'OpenHouseDate', 'operator' => 'ge', 'value' => gmdate('Y-m-d', strtotime('-1 day'))],
 			]);
 
-			usort($items, function ($a, $b) {
-				$dateA = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $a->OpenHouseStartTime);
-				$dateB = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $b->OpenHouseStartTime);
-				return $dateA <=> $dateB;
-			});
-			$openDates = [];
-			$timezone = new DateTimeZone(wp_timezone_string());
-			$now = new DateTime('now', $timezone);
-			foreach ($items as $key => $open_row) {
-				$itemDateStart = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $open_row->OpenHouseStartTime);
-				$itemDateEnd = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $open_row->OpenHouseEndTime);
-				if (!$itemDateStart or !$itemDateEnd) {
-					continue;
-				}
-
-				if ($itemDateEnd->getTimestamp() < $now->getTimestamp()) {
-					continue;
-				}
-				$itemDateStart->setTimeZone($timezone);
-				$openHouseStartTime = $itemDateStart->format('H:i');
-				$date = $itemDateStart->format('Y-m-d');
-
-				$itemDateEnd->setTimeZone($timezone);
-				$openHouseEndTime = $itemDateEnd->format('H:i');
-				$openDate = (object)[
-					'item_extra3' => '',
-					'item_name' => $date,
-					'item_extra2' => 'Start time: ' . $openHouseStartTime . ' - ' . 'End time: ' . $openHouseEndTime,
-					'id' => 0 - $key,
-					'raw' => $open_row,
-				];
-				$openDates[] = apply_filters('wpl_rf_property/getOpenDates/openDate', $openDate, $open_row);
-			}
+			$openDates = $this->build_open_dates($items);
 			wp_cache_set($cacheKey, ['result' => $openDates, 'timestamp' => time()], 'wpl_rf_property', 7200);
 			return $openDates;
 		} catch (Exception $e) {
 			return [];
 		}
+	}
+
+	/**
+	 * Turns RealtyFeed OpenHouse rows into WPL opendates items, dropping the ones already over.
+	 *
+	 * @param array $items OpenHouse rows of a single listing
+	 * @return array
+	 */
+	private function build_open_dates($items)
+	{
+		usort($items, function ($a, $b) {
+			$dateA = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $a->OpenHouseStartTime);
+			$dateB = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $b->OpenHouseStartTime);
+			return $dateA <=> $dateB;
+		});
+		$openDates = [];
+		$timezone = new DateTimeZone(wp_timezone_string());
+		$now = new DateTime('now', $timezone);
+
+		$dateFormatArr = explode(':', wpl_global::get_setting('main_date_format') ?? '');
+		$dateFormat = trim($dateFormatArr[0]) !== '' ? $dateFormatArr[0] : 'Y-m-d';
+		$timeFormat = get_option('time_format') ?: 'H:i';
+
+		$dateFormat = apply_filters('wpl_rf_property/getOpenDates/date_format', $dateFormat);
+		$timeFormat = apply_filters('wpl_rf_property/getOpenDates/time_format', $timeFormat);
+
+		foreach ($items as $key => $open_row) {
+			$itemDateStart = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $open_row->OpenHouseStartTime);
+			$itemDateEnd = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $open_row->OpenHouseEndTime);
+			if (!$itemDateStart or !$itemDateEnd) {
+				continue;
+			}
+
+			if ($itemDateEnd->getTimestamp() < $now->getTimestamp()) {
+				continue;
+			}
+			$itemDateStart->setTimeZone($timezone);
+			$openHouseStartTime = $itemDateStart->format($timeFormat);
+			$date = $itemDateStart->format($dateFormat);
+
+			$itemDateEnd->setTimeZone($timezone);
+			$openHouseEndTime = $itemDateEnd->format($timeFormat);
+			$openDate = (object)[
+				'item_extra3' => '',
+				'item_name' => $date,
+				'item_extra2' => 'Start time: ' . $openHouseStartTime . ' - ' . 'End time: ' . $openHouseEndTime,
+				'start_timestamp' => $itemDateStart->getTimestamp(),
+				'end_timestamp' => $itemDateEnd->getTimestamp(),
+				'id' => 0 - $key,
+				'raw' => $open_row,
+			];
+			$openDates[] = apply_filters('wpl_rf_property/getOpenDates/openDate', $openDate, $open_row);
+		}
+
+		return $openDates;
+	}
+
+	/**
+	 * Sets sp_openhouse on MLS On The Fly listings from their RealtyFeed open houses.
+	 *
+	 * The MOF mapping has no source for sp_openhouse, so it reached the listing as null and the
+	 * Open House tag never showed, although the detail page listed the dates, since that page
+	 * asks RealtyFeed for them itself. Asking per listing here would be one HTTP call per card,
+	 * so the whole page is asked for at once, and the answer primes the cache getOpenDates()
+	 * reads so the detail page does not ask again.
+	 *
+	 * A value the mapping does supply is left alone.
+	 *
+	 * @param array $posts
+	 * @return void
+	 */
+	private function apply_openhouse_tag(&$posts)
+	{
+		$refIds = [];
+		foreach ($posts as $post) {
+			if (empty($post->meta_data) or !empty($post->meta_data['sp_openhouse'])) {
+				continue;
+			}
+			$refId = $post->meta_data['ref_id'] ?? '';
+			if ($refId !== '' and $refId !== null) {
+				$refIds[(string)$refId] = true;
+			}
+		}
+
+		if (empty($refIds)) {
+			return;
+		}
+
+		$openDates = $this->preload_open_dates(array_keys($refIds));
+
+		foreach ($openDates as $refId => $dates) {
+			if (!empty($dates)) {
+				static::$nearest_open_dates[(string)$refId] = reset($dates);
+			}
+		}
+
+		foreach ($posts as &$post) {
+			if (empty($post->meta_data) or !empty($post->meta_data['sp_openhouse'])) {
+				continue;
+			}
+			$refId = (string)($post->meta_data['ref_id'] ?? '');
+			if (!empty($openDates[$refId])) {
+				$post->meta_data['sp_openhouse'] = 1;
+			}
+		}
+		unset($post);
+	}
+
+	public function openhouse_tag_html($html, $tag, $property)
+	{
+		if (($tag->table_column ?? '') !== 'sp_openhouse' or ($property['source'] ?? '') !== 'RF') {
+			return $html;
+		}
+
+		$refId = (string)($property['ref_id'] ?? '');
+		if ($refId === '') {
+			return $html;
+		}
+
+		$openDate = static::$nearest_open_dates[$refId] ?? null;
+		if (!$openDate) {
+			$openDates = $this->getOpenDates($refId);
+			$openDate = $openDates ? reset($openDates) : null;
+		}
+		if (!$openDate) {
+			return $html;
+		}
+
+		if (!empty($openDate->start_timestamp) and !empty($openDate->end_timestamp)) {
+			$timezone = new DateTimeZone(wp_timezone_string());
+			$start = (new DateTime('@' . $openDate->start_timestamp))->setTimezone($timezone);
+			$end = (new DateTime('@' . $openDate->end_timestamp))->setTimezone($timezone);
+			$withinWeek = new DateTime('+7 days', $timezone);
+
+			$startFormat = $start <= $withinWeek ? 'D \f\r\o\m g:i A' : 'M j \f\r\o\m g:i A';
+			$when = $start->format($startFormat) . ' to ' . $end->format('g:i A');
+		} else {
+			$when = $openDate->item_name;
+		}
+
+		$label = wpl_esc::return_html_t($tag->name) . ': ' . esc_html($when);
+		$label = apply_filters('wpl_rf_property/openhouse_tag/label', $label, $openDate, $tag, $property);
+
+		return '<div class="wpl-listing-tag ' . $tag->table_column . '">' . $label . '</div>';
+	}
+
+	/**
+	 * Open dates of several listings, from the cache where possible and one request for the rest.
+	 *
+	 * @param array $refIds ListingKey values
+	 * @return array Open dates keyed by ListingKey; listings without any map to an empty array
+	 */
+	private function preload_open_dates($refIds)
+	{
+		$result = [];
+		$missing = [];
+		foreach ($refIds as $refId) {
+			$found = wp_cache_get("wpl-openhouse-$refId", 'wpl_rf_property');
+			if (!empty($found) && !empty($found['timestamp']) && time() - $found['timestamp'] < 7200) {
+				$result[$refId] = $found['result'];
+			} else {
+				$missing[] = $refId;
+			}
+		}
+
+		if (empty($missing)) {
+			return $result;
+		}
+
+		/** A listing rarely has more than a handful of upcoming open houses **/
+		$top = min(200, count($missing) * 10);
+
+		try {
+			$items = $this->doRfRequest('OpenHouse', [
+				['method' => 'in', 'field' => 'ListingKey', 'operator' => 'in', 'value' => $missing],
+				['method' => 'where', 'field' => 'OpenHouseDate', 'operator' => 'ge', 'value' => gmdate('Y-m-d', strtotime('-1 day'))],
+			], [], ['ALL'], $top);
+		} catch (Exception $e) {
+			return $result;
+		}
+
+		$grouped = array_fill_keys($missing, []);
+		foreach ($items as $item) {
+			$key = (string)($item->ListingKey ?? '');
+			if (isset($grouped[$key])) {
+				$grouped[$key][] = $item;
+			}
+		}
+
+		/** A full page may have cut some listings' rows off, so its answers are not safe to cache **/
+		$complete = count($items) < $top;
+
+		foreach ($grouped as $refId => $rows) {
+			$openDates = $this->build_open_dates($rows);
+			$result[$refId] = $openDates;
+
+			if ($complete) {
+				wp_cache_set("wpl-openhouse-$refId", ['result' => $openDates, 'timestamp' => time()], 'wpl_rf_property', 7200);
+			}
+		}
+
+		return $result;
 	}
 
 	public function fetch_agent_info($property)
@@ -864,14 +1041,17 @@ class wpl_rf_property
 		if (empty($agentMlsId)) {
 			return [];
 		}
+		$cached = $this->getCachedRfEntity('member', $agentMlsId);
+		if ($cached !== null) {
+			return $cached;
+		}
 		try {
 			$items = $this->doRfRequest('Member', [
 				['method' => 'where', 'field' => 'MemberMlsId', 'operator' => 'eq', 'value' => $agentMlsId]
-			]);
-			if (empty($items)) {
-				return [];
-			}
-			return (array)$items[0];
+			], [], ['ALL'], 1);
+			$agent = empty($items) ? [] : (array)$items[0];
+			$this->setCachedRfEntity('member', $agentMlsId, $agent);
+			return $agent;
 		} catch (Exception $e) {
 			return [];
 		}
@@ -886,17 +1066,57 @@ class wpl_rf_property
 		if ($return !== null) {
 			return $return;
 		}
+		$cached = $this->getCachedRfEntity('office', $officeMlsId);
+		if ($cached !== null) {
+			return $cached;
+		}
 		try {
 			$items = $this->doRfRequest('Office', [
 				['method' => 'where', 'field' => 'OfficeMlsId', 'operator' => 'eq', 'value' => $officeMlsId]
-			]);
-			if (empty($items)) {
-				return [];
-			}
-			return (array)$items[0];
+			], [], ['ALL'], 1);
+			$office = empty($items) ? [] : (array)$items[0];
+			$this->setCachedRfEntity('office', $officeMlsId, $office);
+			return $office;
 		} catch (Exception $e) {
 			return [];
 		}
+	}
+
+	/**
+	 * Read a cached Member/Office record.
+	 *
+	 * Follows getOpenDates()'s idiom: the stored timestamp is checked as well as
+	 * the object-cache TTL, so the window holds even where the backend ignores it.
+	 * "Not found" is cached too - an unmatched id would otherwise re-query on
+	 * every listing view.
+	 *
+	 * @return array|null Null when nothing usable is cached.
+	 */
+	private function getCachedRfEntity($type, $id)
+	{
+		$found = wp_cache_get("wpl-rf-$type-$id", 'wpl_rf_property');
+		if (!empty($found) && !empty($found['timestamp'])) {
+			if (time() - $found['timestamp'] < $this->rfEntityCacheTtl()) {
+				return $found['result'];
+			}
+		}
+
+		return null;
+	}
+
+	private function setCachedRfEntity($type, $id, $result)
+	{
+		wp_cache_set(
+			"wpl-rf-$type-$id",
+			['result' => $result, 'timestamp' => time()],
+			'wpl_rf_property',
+			$this->rfEntityCacheTtl()
+		);
+	}
+
+	private function rfEntityCacheTtl()
+	{
+		return (int)apply_filters('wpl_rf_property/rf_entity_cache_ttl', static::RF_ENTITY_CACHE_TTL);
 	}
 
 	public function parse_post_meta($post_id, $return_array = false)
@@ -904,8 +1124,8 @@ class wpl_rf_property
 		if (is_object($post_id)) {
 			$row = $post_id->meta_data;
 			$rawData = $row['realty_feed_raw_data'];
-			$row['googlemap_lt'] = $rawData->Latitude;
-			$row['googlemap_ln'] = $rawData->Longitude;
+			$row['googlemap_lt'] = $rawData->Latitude ?? null;
+			$row['googlemap_ln'] = $rawData->Longitude ?? null;
 			$row['mls_id'] = $rawData->ListingId;
 			$row['ref_id'] = $rawData->ListingKey;
 			$row['price'] = $rawData->ListPrice;
@@ -963,7 +1183,7 @@ class wpl_rf_property
 			}
 		}
 		if (empty($row->id)) {
-			$row->id = $row->_wpl_id;
+			$row->id = $row->_wpl_id ?? null;
 		}
 		$row = apply_filters('wpl_rf_property/parse_post_meta', $row, $meta, $this);
 		return $return_array ? (array)$row : $row;
@@ -1175,12 +1395,17 @@ class wpl_rf_property
 				$result = $this->parse_post_meta($posts->posts[0]->ID, true);
 			}
 		} else {
+			if (empty($result['id'])) {
+				$result['id'] = $property_id;
+			}
 			if (class_exists('wpl_sql_parser')) wpl_sql_parser::getInstance()->disable();
 			$saved_property = wpl_db::select("SELECT * FROM `#__wpl_properties` WHERE id = '{$result['id']}' and `source` = 'RF'", 'loadAssoc');
 			if (class_exists('wpl_sql_parser')) wpl_sql_parser::getInstance()->enable();
-			$update = $this->update_existing_property($property_id, $saved_property, $saved_property['ref_id'], $result);
-			foreach ($update as $field => $value) {
-				$result[$field] = $value;
+			if (!empty($saved_property)) {
+				$update = $this->update_existing_property($property_id, $saved_property, $saved_property['ref_id'], $result);
+				foreach ($update as $field => $value) {
+					$result[$field] = $value;
+				}
 			}
 		}
 		if (!empty($result)) {
@@ -1297,3 +1522,4 @@ class wpl_rf_property
 add_filter('rf_shell_meta_mapping_file', [wpl_rf_property::getInstance(), 'load_meta_mapping'], 99, 3);
 add_filter('wpl_property_show_controller_abstract/display/property', [wpl_rf_property::getInstance(), 'fetch_agent_info'], 9);
 add_action('wpl_settings/save_setting', [wpl_rf_property::getInstance(), 'setting_changed'], 9, 3);
+add_filter('wpl_activity_main_listing_gallery/tags/loop/str_html', [wpl_rf_property::getInstance(), 'openhouse_tag_html'], 9, 3);

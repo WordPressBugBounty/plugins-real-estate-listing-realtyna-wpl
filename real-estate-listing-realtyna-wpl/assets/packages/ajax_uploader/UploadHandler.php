@@ -192,7 +192,7 @@ class wpl_UploadHandler
     protected function get_folder_id()
     {
 		global $pid;
-		$pid = $_REQUEST['pid'];
+		$pid = (int) ($_REQUEST['pid'] ?? 0);
         return $pid;
     }
 
@@ -735,7 +735,7 @@ class wpl_UploadHandler
                 break;
             default:
                 $file->error = 'Failed to create scaled versions: '
-                    .implode($failed_versions,', ');
+                    .implode(', ', $failed_versions);
         }
     }
 

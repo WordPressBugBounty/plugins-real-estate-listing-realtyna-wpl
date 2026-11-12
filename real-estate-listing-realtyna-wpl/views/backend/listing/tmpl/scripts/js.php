@@ -7,6 +7,26 @@ jQuery(document).ready(function()
 {
 });
 
+/**
+ * Finishes a save attempt: re-enables the field, clears its spinner, reports any problem.
+ *
+ * Every save below disables its input for the duration of the request and only re-enabled it
+ * inside success(). A request that errored therefore left the field disabled permanently - the
+ * user simply could not type in it any more, with nothing on screen to say why. The same
+ * handlers also threw away the server's message on success:0, so a save the server had refused
+ * looked identical to one that worked.
+ */
+function wpl_listing_save_done(form_element_id, previous_status, ajax_loader_element, message)
+{
+	if(previous_status != 'disabled') wplj(form_element_id).removeAttr("disabled");
+	if(ajax_loader_element) wplj(ajax_loader_element).html('');
+
+	if(message && typeof wpl_show_messages == 'function')
+	{
+		wpl_show_messages(message, '.wpl_listing_list .wpl_show_message', 'wpl_red_msg');
+	}
+}
+
 function ajax_multilingual_save(field_id, lang, value, item_id)
 {
     var wpl_function = 'save_multilingual';
@@ -43,12 +63,11 @@ function ajax_multilingual_save(field_id, lang, value, item_id)
 			}
 			else
 			{
-				wplj(ajax_loader_element).html('');
+				wpl_listing_save_done(form_element_id, current_element_status, ajax_loader_element, data ? data.message : '');
 			}
 		},
 		error: function (jqXHR, textStatus, errorThrown) {
-			if (ajax_loader_element)
-				wplj(ajax_loader_element).html('');
+			wpl_listing_save_done(form_element_id, current_element_status, ajax_loader_element, "<?php wpl_esc::js_t('The change could not be saved. Please reload the page and try again.'); ?>");
 		}
 	});
 }
@@ -96,12 +115,11 @@ function ajax_save(table_name, table_column, value, item_id, field_id, form_elem
 			}
 			else
 			{
-				wplj(ajax_loader_element).html('');
+				wpl_listing_save_done(form_element_id, current_element_status, ajax_loader_element, data ? data.message : '');
 			}
 		},
 		error: function (jqXHR, textStatus, errorThrown) {
-			if (ajax_loader_element)
-				wplj(ajax_loader_element).html('');
+			wpl_listing_save_done(form_element_id, current_element_status, ajax_loader_element, "<?php wpl_esc::js_t('The change could not be saved. Please reload the page and try again.'); ?>");
 		}
 	});
 }
@@ -152,14 +170,12 @@ function item_save(value, item_id, field_id, item_type, item_cat, item_extra1, i
 				}
 			}
 			else
-			
 			{
-				wplj(ajax_loader_element).html('');
+				wpl_listing_save_done(form_element_id, current_element_status, ajax_loader_element, data ? data.message : '');
 			}
 		},
 		error: function (jqXHR, textStatus, errorThrown) {
-			if (ajax_loader_element)
-				wplj(ajax_loader_element).html('');
+			wpl_listing_save_done(form_element_id, current_element_status, ajax_loader_element, "<?php wpl_esc::js_t('The change could not be saved. Please reload the page and try again.'); ?>");
 		}
 	});
 }

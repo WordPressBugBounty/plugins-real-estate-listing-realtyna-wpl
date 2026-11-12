@@ -583,7 +583,7 @@ class wpl_property
 		}
 
         // Property Data
-        $result = wpl_db::select(wpl_db::prepare("SELECT * FROM `#__wpl_properties` as p INNER JOIN `#__wpl_properties2` as p2 ON p.`id` = p2.`id` WHERE p.`id`= %d", $property_id), 'loadAssoc', $use_cache);
+        $result = wpl_db::select(wpl_db::prepare("SELECT * FROM `#__wpl_properties` as p LEFT JOIN `#__wpl_properties2` as p2 ON p.`id` = p2.`id` WHERE p.`id`= %d", $property_id), 'loadAssoc', $use_cache);
 
 		if(!empty($result) && empty($result['id'])) {
 			wpl_db::insert('wpl_properties2', ['id' => $property_id]);
@@ -2157,7 +2157,7 @@ class wpl_property
      */
     public static function get_properties_list($column, $value)
     {
-        return wpl_db::select(wpl_db::prepare('SELECT `id` FROM `#__wpl_properties` WHERE $i = %s', $column, $value), 'loadAssocList');
+        return wpl_db::select(wpl_db::prepare('SELECT `id` FROM `#__wpl_properties` WHERE %i = %s', $column, $value), 'loadAssocList');
     }
 
     /**

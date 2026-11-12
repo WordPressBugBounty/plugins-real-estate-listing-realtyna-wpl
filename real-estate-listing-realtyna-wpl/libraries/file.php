@@ -220,6 +220,11 @@ class wpl_file
 			wpl_folder::create($baseDir);
 		}
 
+		if (!file_exists($src))
+		{
+			return false;
+		}
+
 		if (is_writable($baseDir) && move_uploaded_file($src, $dest))
 		{
 			// Short circuit to prevent file permission errors

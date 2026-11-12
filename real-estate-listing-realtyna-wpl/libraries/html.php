@@ -201,6 +201,9 @@ class wpl_html
             return;
         }
 
+        $seo_plugin_active = (defined('AIOSEO_VERSION') or defined('AIOSEOP_VERSION') or defined('WPSEO_VERSION') or class_exists('RankMath') or defined('SEOPRESS_VERSION') or defined('THE_SEO_FRAMEWORK_VERSION'));
+        if(!apply_filters('wpl_html/generate_canonical/show', !$seo_plugin_active)) return;
+
         /** Original WordPress code **/
         $link = get_permalink($id);
         if($page = get_query_var('cpage')) $link = get_comments_pagenum_link($page);

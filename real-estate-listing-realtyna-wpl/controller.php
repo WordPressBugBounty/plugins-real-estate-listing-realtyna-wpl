@@ -283,6 +283,42 @@ class wpl_controller
         return $property_id;
     }
 
+    /**
+     * Confirms the current user holds a WPL access, the way the matching page does
+     *
+     * These AJAX controllers used to gate on wpl_global::min_access('agent'), a WordPress *role*
+     * check, while the pages in front of them gate on a WPL *access flag* - wpl_main.php asks for
+     * 'propertywizard', listings/wpl_main.php for 'propertymanager'. WPL grants those flags to any
+     * user from the User Manager regardless of their WordPress role, so a subscriber an
+     * administrator had deliberately given Propertywizard to could open the wizard and then have
+     * every save, upload and finalize refused behind it.
+     *
+     * That mismatch was dormant until 5.4.2: has_permission() compared 'agent' against the
+     * *values* of get_wpl_roles(), where it only appears as a key, so min_access('agent') always
+     * collapsed to 'guest' and passed. Fixing that comparison switched the role check on for the
+     * first time and locked those users out.
+     *
+     * min_access() also answers by printing a bare sentence and exiting. That is not JSON, so the
+     * wizard's callers fell into their error handlers - which is why a refusal showed up as a
+     * price box that had gone dead and a spinner that never stopped, rather than as a message.
+     * Answering in JSON here lets the caller say what happened.
+     *
+     * @author Realtyna <info@realtyna.com>
+     * @param string $access WPL access name, e.g. 'propertywizard'
+     * @return void
+     */
+    public function assert_wpl_access($access)
+    {
+        _wpl_import('libraries.users');
+
+        if(wpl_users::check_access($access)) return;
+
+        $this->response(array(
+            'success' => 0,
+            'message' => __("Sorry, you currently don't have access to this page!", 'real-estate-listing-realtyna-wpl')
+        ));
+    }
+
 	public function verifyNonce($nonce, $action) {
         if(!wpl_security::verify_nonce($nonce, $action))  {
             $this->response([

@@ -56,6 +56,31 @@ class wpl_flex
         'mmvolume'     => array('_si', '_max', '_max_si', '_unit'),
         'mmprice'      => array('_si', '_max', '_max_si', '_unit'),
         'mmnumber'     => array('_max'),
+        /**
+         * The meta editors post a companion "was this written by hand" flag alongside the text
+         * itself - meta_keywords + _manual, meta_description + _manual. Without these the
+         * checkbox in the wizard is refused with "This field cannot be edited here".
+         */
+        'meta_key'     => array('_manual'),
+        'meta_desc'    => array('_manual'),
+    );
+
+    /**
+     * Columns an editor posts that are not built from its own table_column, keyed by field type
+     *
+     * The suffix list above only covers companions named after the field. The locations editor is
+     * the exception: it is one dbst field whose table_column is 'locations', but it saves through
+     * the concrete location level columns, which are not dbst fields of their own. They were
+     * therefore absent from the writable map and every location select in the wizard failed to
+     * save. Levels follow the wpl_properties schema (1-7 plus zip).
+     *
+     * @var array
+     */
+    public static $column_extras = array(
+        'locations' => array(
+            'location1_id', 'location2_id', 'location3_id', 'location4_id',
+            'location5_id', 'location6_id', 'location7_id', 'zip_id',
+        ),
     );
 
     /**
@@ -85,6 +110,11 @@ class wpl_flex
             foreach((self::$column_suffixes[$field->type] ?? array()) as $suffix)
             {
                 $map[$field->table_name][] = $field->table_column.$suffix;
+            }
+
+            foreach((self::$column_extras[$field->type] ?? array()) as $column)
+            {
+                $map[$field->table_name][] = $column;
             }
         }
 
@@ -116,6 +146,9 @@ class wpl_flex
      */
 	public static function get_field($field_id, $use_cache = true)
 	{
+		if(empty($field_id)) {
+			return null;
+		}
         return wpl_db::select(wpl_db::prepare("SELECT * FROM `#__wpl_dbst` WHERE `id` = %d", $field_id), 'loadObject', $use_cache);
 	}
 
@@ -589,6 +622,29 @@ class wpl_flex
 		return wpl_db::set($table, $dbst_id, $key, $value);
 	}
     
+    /**
+     * Formats a price/area/volume/length value for a wizard input
+     *
+     * Returns an empty string when there is no value yet, rather than a formatted zero.
+     * The wizard binds these inputs to onkeyup="wpl_thousand_sep(...)", which rewrites
+     * the field on every keystroke and keeps whatever follows the decimal point in place.
+     * A box pre-filled with "0.00" therefore swallows everything the user types into the
+     * decimals - "250000" lands as 0.00250000 - so a new listing could not be given a
+     * price at all until the box was cleared by hand.
+     *
+     * @author Realtyna <info@realtyna.com>
+     * @static
+     * @param mixed $value
+     * @param int $decimals
+     * @return string
+     */
+	public static function format_wizard_number($value, $decimals = 2)
+	{
+		if(!is_numeric($value) or (float) $value == 0) return '';
+
+		return number_format((float) $value, $decimals);
+	}
+
     /**
      * Generates wizard form using dbst fields
      * @author Howard R <howard@realtyna.com>

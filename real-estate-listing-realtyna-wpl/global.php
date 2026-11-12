@@ -2375,7 +2375,7 @@ class wpl_global
                 $data['bathrooms_raw'] = $property_data['bathrooms'];
             }
 
-            $data['price'] = __('Price', 'real-estate-listing-realtyna-wpl').' '.wpl_render::render_price($property_data['price'], $property_data['price_unit']);
+            $data['price'] = __('Price', 'real-estate-listing-realtyna-wpl').' '.wpl_render::render_price($property_data['price'] ?? 0, $property_data['price_unit'] ?? null);
             $data['listing_id'] = $property_data['mls_id'];
             $data['location'] = wpl_property::generate_location_text($property_data, $property_id);
 

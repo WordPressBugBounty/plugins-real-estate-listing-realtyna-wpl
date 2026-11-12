@@ -69,6 +69,33 @@ class wpl_items
 					];
 				}
 			}
+			if(empty($item_type) || $item_type == 'attachment') {
+				$documents = $property['realty_feed_raw_data']->MediaDocuments ?? [];
+				foreach ($documents as $document_key => $document_item) {
+					if(empty($document_item['MediaURL'])) {
+						continue;
+					}
+					$file_name = basename((string)parse_url($document_item['MediaURL'], PHP_URL_PATH));
+					$records[] = (object)[
+						'id' => $document_item['MediaKey'] ?? $file_name,
+						'parent_kind' => $parent_kind,
+						'parent_id' => $parent_id,
+						'item_type' => 'attachment',
+						'item_cat' => 'external',
+						'item_name' => $file_name,
+						'creation_date' => gmdate('Y-m-d H:i:s'),
+						'edit_date' => gmdate('Y-m-d H:i:s'),
+						'enabled' => 1,
+						'item_extra1' => $document_item['ShortDescription'] ?? $document_item['LongDescription'] ?? $document_item['MediaSourceFileName'] ?? '',
+						'item_extra2' => $document_item['LongDescription'] ?? '',
+						'item_extra3' => $document_item['MediaURL'],
+						'item_extra4' => 'rf',
+						'item_extra5' => null,
+						'params' => null,
+						'index' => $document_item['Order'] ?? $document_key,
+					];
+				}
+			}
 			if(empty($item_type) || $item_type == 'rooms') {
 				$rooms = $property['realty_feed_raw_data']->PropertyRooms ?? [];
 				if (!empty($rooms)) {
@@ -570,30 +597,41 @@ class wpl_items
             // Get blog ID of property
             if(is_null($blog_id)) $blog_id = wpl_property::get_blog_id($attachment['parent_id']);
             
-			$att_path = self::get_path($attachment['parent_id'], $attachment['parent_kind'], $blog_id, false) . $attachment['item_name'];
-			$att_url = self::get_folder($attachment['parent_id'], $attachment['parent_kind'], $blog_id) . $attachment['item_name'];
-			
-			// Existance Check
-			if(!wpl_file::exists($att_path) and strpos($att_path, '://') === false) continue;
-			
-			$pathinfo = @pathinfo($att_path);
-			$filesize = @filesize($att_path);
-			
+			$is_remote = (($attachment['item_extra4'] ?? '') == 'rf' && !empty($attachment['item_extra3']));
+			if($is_remote)
+			{
+				$att_url = $attachment['item_extra3'];
+				$att_path = $att_url;
+				$pathinfo = @pathinfo((string) parse_url($att_url, PHP_URL_PATH));
+				$filesize = 0;
+			}
+			else
+			{
+				$att_path = self::get_path($attachment['parent_id'], $attachment['parent_kind'], $blog_id, false) . $attachment['item_name'];
+				$att_url = self::get_folder($attachment['parent_id'], $attachment['parent_kind'], $blog_id) . $attachment['item_name'];
+
+				// Existance Check
+				if(!wpl_file::exists($att_path) and strpos($att_path, '://') === false) continue;
+
+				$pathinfo = @pathinfo($att_path);
+				$filesize = @filesize($att_path);
+			}
+
 			$return[$i]['item_id'] = $attachment['id'];
 			$return[$i]['name'] = (isset($attachment['item_extra1']) and trim($attachment['item_extra1'] ?? '') != '') ? $attachment['item_extra1'] : $attachment['item_name'];
 			$return[$i]['path'] = $att_path;
 			$return[$i]['url'] = $att_url;
 			$return[$i]['size'] = $filesize;
-			$return[$i]['rendered_size'] = wpl_render::render_file_size($filesize);
+			$return[$i]['rendered_size'] = $is_remote ? '' : wpl_render::render_file_size($filesize);
 			$return[$i]['title'] = (string) $attachment['item_extra1'];
 			$return[$i]['description'] = (string) $attachment['item_extra2'];
 			$return[$i]['category'] = $attachment['item_cat'];
-			$return[$i]['ext'] = $pathinfo['extension'];
+			$return[$i]['ext'] = ($pathinfo['extension'] ?? '');
 			$return[$i]['raw'] = $attachment;
 			
 			// Attachment Icon
-			$icon_url = wpl_global::get_wpl_asset_url('img/extentions/'.$pathinfo['extension'].'.png');
-			$icon_path = WPL_ABSPATH. 'assets' .DS. 'img' .DS. 'extentions' .DS. $pathinfo['extension'].'.png';
+			$icon_url = wpl_global::get_wpl_asset_url('img/extentions/'.($pathinfo['extension'] ?? '').'.png');
+			$icon_path = WPL_ABSPATH. 'assets' .DS. 'img' .DS. 'extentions' .DS. ($pathinfo['extension'] ?? '').'.png';
 			
 			if(!wpl_file::exists($icon_path))
 			{
@@ -767,9 +805,12 @@ class wpl_items
      * @param boolean $valid
      * @return array
      */
-    public static function render_opendates($open_dates = array(), $valid = true)
+    public static function render_opendates($open_dates = [], $valid = true)
 	{
-		$opendates = array();
+		if(empty($open_dates)) {
+			return [];
+		}
+		$opendates = [];
         $now = strtotime('Today');
         $j = 1;
 

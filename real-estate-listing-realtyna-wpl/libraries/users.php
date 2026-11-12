@@ -443,20 +443,58 @@ class wpl_users
      */
 	public static function get_role_point($role)
 	{
-		/** resolve aliases; an unrecognised role is treated as the lowest rank **/
-		$role = self::normalize_role($role);
-		if($role === false) $role = 'guest';
-
 		$roles_point = array();
         $roles_point['superadmin'] = 6;
 		$roles_point['administrator'] = 5;
 		$roles_point['editor'] = 4;
 		$roles_point['author'] = 3;
-		$roles_point['Contributor'] = 2;
+		$roles_point['contributor'] = 2;
 		$roles_point['subscriber'] = 1;
 		$roles_point['guest'] = 0;
 
-		return $roles_point[$role] ?? 0;
+		/** resolve WPL aliases ('agent' => 'author'); a name we do not alias is used as it stands **/
+		$normalized = self::normalize_role($role);
+		if($normalized === false) $normalized = $role;
+
+		/** compared lower case: the table used to spell Contributor with a capital C, so the
+			WordPress role 'contributor' missed it and scored 0 **/
+		$key = strtolower((string) $normalized);
+		if(isset($roles_point[$key])) return $roles_point[$key];
+
+		return self::get_role_point_by_caps($normalized);
+	}
+
+    /**
+     * Ranks a WordPress role WPL has no entry for, by what it is allowed to do
+     *
+     * The table above lists only the stock roles. Sites routinely give their agents a custom role
+     * (from a membership plugin, or hand made), and every one of those scored 0 - the same as a
+     * logged out visitor - so min_access('agent') refused them. That was invisible until 5.4.2,
+     * because has_permission() used to compare 'agent' against the *values* of get_wpl_roles()
+     * where it only appears as a key, so the requirement silently collapsed to 'guest' and
+     * everybody passed. Fixing that comparison made this fallback matter for the first time.
+     *
+     * @author Realtyna <info@realtyna.com>
+     * @static
+     * @param string $role
+     * @return int
+     */
+	private static function get_role_point_by_caps($role)
+	{
+		if(!function_exists('wp_roles')) return 0;
+
+		$wp_role = wp_roles()->get_role((string) $role);
+		if(!$wp_role or empty($wp_role->capabilities)) return 0;
+
+		$caps = $wp_role->capabilities;
+
+		if(!empty($caps['manage_options'])) return 5;
+		if(!empty($caps['edit_others_posts'])) return 4;
+		if(!empty($caps['publish_posts'])) return 3;
+		if(!empty($caps['edit_posts'])) return 2;
+		if(!empty($caps['read'])) return 1;
+
+		return 0;
 	}
 	
     /**
@@ -856,7 +894,7 @@ class wpl_users
                 if($brokerage->is_in_brokerage($owner_id, $user_id)) return true;
             }
 
-			if($owner_id == $user_id) return true;
+			if($user_id > 0 and $owner_id == $user_id) return true;
 		}
 		elseif($access == 'add')
 		{
@@ -887,7 +925,7 @@ class wpl_users
                 if($brokerage->is_in_brokerage($owner_id, $user_id)) return true;
             }
 
-			if($user_data->access_delete and $owner_id == $user_id) return true;
+			if($user_id > 0 and $user_data->access_delete and $owner_id == $user_id) return true;
 		}
 		elseif($access == 'confirm')
 		{
@@ -899,7 +937,7 @@ class wpl_users
                 if($brokerage->is_in_brokerage($owner_id, $user_id)) return true;
             }
 
-			if($user_data->access_confirm and $owner_id == $user_id) return true;
+			if($user_id > 0 and $user_data->access_confirm and $owner_id == $user_id) return true;
 		}
 		else
 		{

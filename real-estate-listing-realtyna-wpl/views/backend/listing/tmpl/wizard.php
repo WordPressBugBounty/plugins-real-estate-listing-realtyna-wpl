@@ -367,21 +367,46 @@ function wpl_finalize(slide_id, item_id)
 		url: '<?php wpl_esc::current_url(); ?>',
 		data: request_str,
 		success: function (data) {
-			if (data.success == 1)
+			wplj("#wpl_slide_container_id10000_befor_save").hide();
+
+			if (data && data.success == 1)
 			{
-				wplj("#wpl_slide_container_id10000_befor_save").hide();
 				wplj("#wpl_slide_container_id10000_after_save").show();
 
 				finalized = 1;
 				wplj("#wpl_listing_remember_to_finalize").hide();
 			}
-			else if (data.success != 1)
+			else
 			{
-				wplj("#wpl_slide_container_id10000_befor_save").hide();
-				wplj("#wpl_slide_container_id10000_after_save").show();
+				/**
+				 * This branch used to show the same "successfully finalized" panel as the one
+				 * above, so a listing that the server had refused to finalize still told the
+				 * user it was done - and it then did not appear anywhere.
+				 */
+				wpl_finalize_failed(data && data.message ? data.message : '');
 			}
+		},
+		/**
+		 * Without this the spinner raised just above stayed on screen for ever whenever the
+		 * request itself failed - an expired nonce, a PHP error ahead of the JSON, a timeout.
+		 */
+		error: function (jqXHR, textStatus, errorThrown) {
+			wplj("#wpl_slide_container_id10000_befor_save").hide();
+			wpl_finalize_failed('');
 		}
 	});
+}
+
+function wpl_finalize_failed(message)
+{
+	wplj("#wpl_slide_container_id10000_after_save").hide();
+	wplj(".wpl-listing-discard-btn").show();
+	wplj("#wpl_listing_remember_to_finalize").show();
+
+	if(!message) message = "<?php wpl_esc::js_t('The listing could not be finalized. Please reload the page and try again.'); ?>";
+
+	wpl_show_messages(message, '.wpl_listing_list .wpl_show_message', 'wpl_red_msg');
+	wplj("html, body").animate({scrollTop: wplj(".wpl_listing_list").offset().top - 100}, "slow");
 }
 
 <?php if($this->mode == 'add'): ?>

@@ -10,6 +10,8 @@ defined('_WPLEXEC') or die('Restricted access');
 class wpl_page_builders_divi_profile_show extends ET_Builder_Module
 {
     public $slug       = 'et_pb_wpl_profile_show';
+    public $fields_defaults;
+    public $settings;
     public $vb_support = 'on';
 
     public function init()

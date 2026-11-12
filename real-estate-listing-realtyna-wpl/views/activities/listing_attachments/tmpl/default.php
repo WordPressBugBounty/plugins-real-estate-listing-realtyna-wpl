@@ -16,7 +16,9 @@ if(!count($attachments) or !is_array($attachments)) return;
 		<?php foreach($attachments as $attachment):?>
         <li class="wpl_attachments_room type_<?php wpl_esc::attr($attachment['ext']); ?>" id="wpl_attachments_attachment<?php wpl_esc::attr($attachment['item_id']); ?>">
 			<a class="wpl_attachment_link" href="<?php wpl_esc::url($attachment['url']); ?>" target="_blank"><?php wpl_esc::html($attachment['name']); ?></a>
+            <?php if(trim((string) $attachment['rendered_size']) !== ''): ?>
             <span class="wpl_attachment_size">(<?php wpl_esc::html($attachment['rendered_size']); ?>)</span>
+            <?php endif; ?>
 		</li>
         <?php endforeach; ?>
     </ul>

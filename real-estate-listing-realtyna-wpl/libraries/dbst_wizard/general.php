@@ -417,12 +417,14 @@ if ($type == 'boolean' and !$done_this) {
 	if ($type == 'volume') $units = wpl_units::get_units(3, 1, wpl_db::prepare(" AND `type`='3' AND (`enabled`>='1' OR `id` = %d)", $current_unit));
 	if ($type == 'area') $units = wpl_units::get_units(2, 1, wpl_db::prepare(" AND `type`='2' AND (`enabled`>='1' OR `id` = %d)", $current_unit));
 	if ($type == 'length') $units = wpl_units::get_units(1, 1, wpl_db::prepare(" AND `type`='1' AND (`enabled`>='1' OR `id` = %d)", $current_unit));
+
+	$display_value = wpl_flex::format_wizard_number($value);
 	?>
 	<label for="wpl_c_<?php wpl_esc::attr($field->id); ?>"><?php wpl_esc::html_t($label); ?><?php if (in_array($mandatory, array(1, 2))): ?>
 			<span class="required-star">*</span><?php endif; ?></label>
 	<input onkeyup="wpl_thousand_sep('wpl_c_<?php wpl_esc::attr($field->id); ?>')" type="text"
 		   id="wpl_c_<?php wpl_esc::attr($field->id); ?>" name="<?php wpl_esc::attr($field->table_column); ?>"
-		   value="<?php wpl_esc::attr(number_format($value, 2)); ?>"
+		   value="<?php wpl_esc::attr($display_value); ?>"
 		   onblur="ajax_save('<?php wpl_esc::js($field->table_name); ?>', '<?php wpl_esc::attr($field->table_column); ?>', wpl_de_thousand_sep(this.value), '<?php wpl_esc::js($item_id); ?>', '<?php wpl_esc::attr($field->id); ?>');" <?php wpl_esc::e((isset($options['readonly']) and $options['readonly']) == 1 ? 'disabled="disabled"' : ''); ?> />
 	<?php
 	if (count($units) <= 1) wpl_esc::html($units[0]['name']);
@@ -444,16 +446,19 @@ if ($type == 'boolean' and !$done_this) {
 	if ($type == 'mmlength') $units = wpl_units::get_units(1, 1, wpl_db::prepare(" AND `type`='1' AND (`enabled`>='1' OR `id` = %d)", $current_unit));
 
 	$value_max = $values[$field->table_column . '_max'] ?? 0;
+
+	$display_value = wpl_flex::format_wizard_number($value);
+	$display_value_max = wpl_flex::format_wizard_number($value_max);
 	?>
 	<label for="wpl_c_<?php wpl_esc::attr($field->id); ?>"><?php wpl_esc::html_t($label); ?><?php if (in_array($mandatory, array(1, 2))): ?>
 			<span class="required-star">*</span><?php endif; ?></label>
 	<input onkeyup="wpl_thousand_sep('wpl_c_<?php wpl_esc::attr($field->id); ?>')" type="text"
 		   id="wpl_c_<?php wpl_esc::attr($field->id); ?>" name="<?php wpl_esc::attr($field->table_column); ?>"
-		   value="<?php wpl_esc::attr(number_format($value, 2)); ?>"
+		   value="<?php wpl_esc::attr($display_value); ?>"
 		   onblur="ajax_save('<?php wpl_esc::js($field->table_name); ?>', '<?php wpl_esc::attr($field->table_column); ?>', wpl_de_thousand_sep(this.value), '<?php wpl_esc::js($item_id); ?>', '<?php wpl_esc::attr($field->id); ?>');" <?php wpl_esc::e((isset($options['readonly']) and $options['readonly']) == 1 ? 'disabled="disabled"' : ''); ?> />
 	<input onkeyup="wpl_thousand_sep('wpl_c_<?php wpl_esc::attr($field->id); ?>_max')" type="text"
 		   id="wpl_c_<?php wpl_esc::attr($field->id); ?>_max" name="<?php wpl_esc::attr($field->table_column); ?>_max"
-		   value="<?php wpl_esc::attr(number_format($value_max, 2)); ?>"
+		   value="<?php wpl_esc::attr($display_value_max); ?>"
 		   onblur="ajax_save('<?php wpl_esc::js($field->table_name); ?>', '<?php wpl_esc::attr($field->table_column); ?>_max', wpl_de_thousand_sep(this.value), '<?php wpl_esc::js($item_id); ?>', '<?php wpl_esc::attr($field->id); ?>');" <?php wpl_esc::e((isset($options['readonly']) and $options['readonly']) == 1 ? 'disabled="disabled"' : ''); ?> />
 	<?php
 	if (count($units) <= 1) wpl_esc::html($units[0]['name']);

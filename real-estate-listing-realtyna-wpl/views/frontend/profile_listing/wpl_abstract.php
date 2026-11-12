@@ -60,9 +60,10 @@ abstract class wpl_profile_listing_controller_abstract extends wpl_controller
 		$this->settings = wpl_settings::get_settings();
 		
 		/** listing settings **/
-		$this->page_number = wpl_request::getVar('wplpage', 1, '', true);
-		$this->limit = wpl_request::getVar('limit', $this->settings['default_profile_page_size'], '', true);
-		$this->start = wpl_request::getVar('start', (($this->page_number-1)*$this->limit), '', true);
+		$this->page_number = intval(wpl_request::getVar('wplpage', 1, '', true));
+		$this->limit = intval(wpl_request::getVar('limit', $this->settings['default_profile_page_size'], '', true));
+		if($this->limit <= 0) $this->limit = 10;
+		$this->start = max(0, intval(wpl_request::getVar('start', (($this->page_number-1)*$this->limit), '', true)));
 		$this->orderby = wpl_request::getVar('wplorderby', $this->settings['default_profile_orderby'], '', true);
 		$this->order = wpl_request::getVar('wplorder', $this->settings['default_profile_order'], '', true);
 		

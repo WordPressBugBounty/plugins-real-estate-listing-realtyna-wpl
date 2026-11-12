@@ -300,7 +300,7 @@ class wpl_functions_controller extends wpl_controller
 
 	private function watch_changes_form()
 	{
-		$this->property_id = wpl_request::getVar('pid', 0);
+		$this->property_id = (int) wpl_request::getVar('pid', 0);
 		wpl_esc::e(parent::render($this->tpl_path, 'watch_changes_form', false, true));
 		exit;
 	}
@@ -314,7 +314,7 @@ class wpl_functions_controller extends wpl_controller
 
 		$returnData = array();
 		$parameters = wpl_request::getVar('wplfdata', array());
-		$property_id = $parameters['property_id'] ?? 0;
+		$property_id = (int) ($parameters['property_id'] ?? 0);
 
 		if (!$property_id) {
 			$returnData['success'] = 0;
@@ -323,72 +323,10 @@ class wpl_functions_controller extends wpl_controller
 			$user_id = wpl_users::get_cur_user_id();
 
 			if (!$user_id) {
-				if ($parameters['guest_method'] == 'register') {
-					$username = $parameters['email'];
-					$email = $parameters['email'];
-					$phone = $parameters['phone'];
+				$returnData['success'] = 0;
+				$returnData['message'] = wpl_esc::return_html_t('You must log in to watch changes of properties.');
 
-					if (!$email or !$phone) {
-						$returnData['success'] = 0;
-						$returnData['message'] = wpl_esc::return_html_t('You must fill all the fields!');
-
-						$this->response($returnData);
-					}
-
-					/** Checking validation of email **/
-					if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-						$returnData['success'] = 0;
-						$returnData['message'] = wpl_esc::return_html_t('Invalid email!');
-
-						$this->response($returnData);
-					}
-
-					/** Checking existance of email **/
-					if (wpl_users::email_exists($email)) {
-						$returnData['success'] = 0;
-						$returnData['message'] = wpl_esc::return_html_t('Email exists!');
-
-						$this->response($returnData);
-					}
-
-					$password = wpl_global::generate_password(8);
-					$user_id = wpl_users::insert_user(array('user_login' => $username, 'user_email' => $email, 'user_pass' => $password));
-
-					if (is_wp_error($user_id)) {
-						$returnData['success'] = 0;
-						$returnData['message'] = $user_id->get_error_message();
-
-						$this->response($returnData);
-					}
-
-					wpl_users::add_user_to_wpl($user_id);
-					wpl_users::update('wpl_users', $user_id, 'tel', $phone);
-				} else {
-					$username = $parameters['username'];
-					$password = $parameters['password'];
-
-					if (!$username or !$password) {
-						$returnData['success'] = 0;
-						$returnData['message'] = wpl_esc::return_html_t('You must fill all the fields!');
-
-						$this->response($returnData);
-					}
-				}
-
-				$credentials = array();
-				$credentials['user_login'] = $username;
-				$credentials['user_password'] = $password;
-				$credentials['remember'] = 0;
-				$result = wpl_users::login_user($credentials);
-
-				if (is_wp_error($result)) {
-					$returnData['success'] = 0;
-					$returnData['message'] = $result->get_error_message();
-
-					$this->response($returnData);
-				}
-
-				$user_id = $result->data->ID;
+				$this->response($returnData);
 			}
 
 			if (isset($parameters['enabled']) and $parameters['enabled'] == 'on') {

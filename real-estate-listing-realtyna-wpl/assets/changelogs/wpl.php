@@ -4,6 +4,30 @@ defined('_WPLEXEC') or die('Restricted access');
 ?>
 <div>
     <div class="wpl_rev_container">
+		<h4>WPL5.5.0 (<span class="wpl_log_date">11/01/2026</span>)</h4>
+		- Security: Watch Changes no longer creates or logs in accounts for guests; watching a listing now requires a logged-in user<br>
+		- Security: Listing owner checks no longer match guests against unowned listings (user ID 0)<br>
+		- Security: PRO Add-on: the REST edit-profile endpoint takes the user from the access token instead of the request<br>
+		- Security: PRO Add-on: Zapier endpoints and API token management are limited to administrators<br>
+		- Security: PRO Add-on: REST registration honours the "Anyone can register" setting<br>
+		- Fixed: Listings owned by a user with an ID above 32767 are no longer saved under user 32767<br>
+		- Fixed: Property details no longer come back empty when a listing has no row in the secondary properties table<br>
+		- Fixed: Yes/No fields holding a text value such as "Yes" or "No" are displayed correctly<br>
+		- Fixed: PRO Add-on: the REST API stores state, city and zip code as location IDs with their names<br>
+		- Fixed: PRO Add-on: PHP errors on Realty Feed listings missing coordinates, an ID or a price<br>
+		- Added: PRO Add-on: payment checkout accepts a per-transaction access key, so membership registration can be paid before the new user logs in<br>
+		- Added: PRO Add-on: MLS On The Fly(tm) listings show an Open House tag and list their documents as attachments<br>
+		- Added: PRO Add-on: filters for the mobile app's listing fields and location columns<br>
+		- Improved: No duplicate canonical tag on WPL pages when an SEO plugin is active<br>
+		- Improved: Search autocomplete starts after 3 characters (filter: wpl_search_widget/autocomplete_min_length)<br>
+		- Improved: PRO Add-on: MLS On The Fly(tm) caches agent, office, open house and autocomplete lookups to cut Realty Feed API calls<br>
+		- Improved: PRO Add-on: similar listings in the REST API are matched on price range and location<br>
+		- Improved: Divi modules handle an unset Kind, and the WPL dashboard explains when a user has access to no sections<br>
+		- Improved: PHP 8.2 compatibility fixes<br>
+
+		<h4>WPL5.4.3 (<span class="wpl_log_date">08/23/2026</span>)</h4>
+		- Fixed: Access issue<br>
+
 		<h4>WPL5.4.2 (<span class="wpl_log_date">08/20/2026</span>)</h4>
 		- Security: The search widget location AJAX endpoint reflected the widget id, location level and current location id from the request straight into its HTML, allowing a crafted link to run script in a visitor's session (reflected XSS); these values are now constrained to integers<br>
 		- Security: The listing editor's location endpoint reflected the location level and field id the same way, and is now constrained as well<br>

@@ -50,8 +50,8 @@ class wpl_listing_controller extends wpl_controller
 
 	public function display()
 	{
-		/** check permission **/
-		wpl_global::min_access('agent');
+		/** check permission: the same WPL access the wizard page requires **/
+		$this->assert_wpl_access('propertywizard');
 		$function = wpl_request::getVar('wpl_function');
         
         // Check Nonce
@@ -173,8 +173,12 @@ class wpl_listing_controller extends wpl_controller
 		$location_data = wpl_locations::get_location($value, $location_level);
 		$location_name_column = $location_level != 'zips' ? 'location'.$location_level.'_name' : 'zip_name';
 
+		/** clearing a location select sends an empty value, and an id with no row behind it
+			returns nothing - so read the name defensively rather than off a null **/
+		$location_name = $location_data->name ?? '';
+
 		/** update property location data **/
-		if($location_settings['location_method'] == 2 or ($location_settings['location_method'] == 1 and in_array($location_level, array(1, 2)))) $res = wpl_db::update($table_name, array($table_column=>$value, $location_name_column => $location_data->name), 'id', $item_id);
+		if($location_settings['location_method'] == 2 or ($location_settings['location_method'] == 1 and in_array($location_level, array(1, 2)))) $res = wpl_db::update($table_name, array($table_column=>$value, $location_name_column => $location_name), 'id', $item_id);
 		else $res = wpl_db::update($table_name, array($location_name_column=>$value), 'id', $item_id);
 		
 		$res = (int) $res;
@@ -206,7 +210,7 @@ class wpl_listing_controller extends wpl_controller
 		// echoed, so it is deliberately left alone.
 		//
 		// Mirrors the fix in views/frontend/property_listing/wpl_ajax.php. Unlike that one,
-		// this controller is already behind wpl_global::min_access('agent') and a nonce check
+		// this controller is already behind the 'propertywizard' access check and a nonce check
 		// in display(), so this is defence in depth rather than an anonymous entry point.
 		$location_level = strtolower((string) $location_level) === 'zips' ? 'zips' : (int) $location_level;
 		$field_id = (int) $field_id;

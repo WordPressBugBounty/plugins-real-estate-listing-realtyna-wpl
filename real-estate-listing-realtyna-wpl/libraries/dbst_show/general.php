@@ -615,10 +615,25 @@ elseif($type == 'boolean' and !$done_this) //////////////////////////// boolean 
         $return['field_id'] = $field->id;
         $return['type'] = $field->type;
         $return['name'] = wpl_esc::return_html_t($field->name);
-		if (empty($field_options)) {
-			$return['value'] = (int)$value ? wpl_esc::return_html_t('Yes') : wpl_esc::return_html_t('No');
+		if (is_numeric($value)) {
+			$bool_value = (int)$value ? 1 : 0;
 		} else {
-			$return['value'] = $field_options[$array_boolean_options[$value]];
+			$tokens = array_map('strtolower', array_map('trim', explode(',', $value)));
+			if (array_intersect($tokens, ['yes', 'true', 'y'])) {
+				$bool_value = 1;
+			} elseif (array_intersect($tokens, ['no', 'false', 'n'])) {
+				$bool_value = 0;
+			} else {
+				$bool_value = null;
+			}
+		}
+
+		if ($bool_value === null) {
+			$return['value'] = $value;
+		} elseif (!empty($field_options[$array_boolean_options[$bool_value]])) {
+			$return['value'] = $field_options[$array_boolean_options[$bool_value]];
+		} else {
+			$return['value'] = $bool_value ? wpl_esc::return_html_t('Yes') : wpl_esc::return_html_t('No');
 		}
     }
 	

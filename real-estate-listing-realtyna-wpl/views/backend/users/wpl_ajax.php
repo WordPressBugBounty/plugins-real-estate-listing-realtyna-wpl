@@ -194,7 +194,7 @@ class wpl_users_controller extends wpl_controller
 		elseif($function == 'save')
 		{
             /** check permission **/
-            wpl_global::min_access('agent');
+            $this->assert_wpl_access('profilewizard');
         
 			$table_name = wpl_request::getVar('table_name', 'wpl_users');
 			$table_column = wpl_request::getVar('table_column');
@@ -216,7 +216,7 @@ class wpl_users_controller extends wpl_controller
 		elseif($function == 'location_save')
 		{
             /** check permission **/
-            wpl_global::min_access('agent');
+            $this->assert_wpl_access('profilewizard');
         
 			$table_name = wpl_request::getVar('table_name');
 			$table_column = wpl_request::getVar('table_column');
@@ -228,7 +228,7 @@ class wpl_users_controller extends wpl_controller
 		elseif($function == 'finalize')
 		{
             /** check permission **/
-            wpl_global::min_access('agent');
+            $this->assert_wpl_access('profilewizard');
             
 			$item_id = wpl_request::getVar('item_id');
 			$this->finalize($item_id);
@@ -236,7 +236,7 @@ class wpl_users_controller extends wpl_controller
 		elseif($function == 'upload_file')
 		{
             /** check permission **/
-            wpl_global::min_access('agent');
+            $this->assert_wpl_access('profilewizard');
             
 			$file_name = wpl_request::getVar('file_name');
 			$user_id = wpl_request::getVar('item_id');
@@ -246,7 +246,7 @@ class wpl_users_controller extends wpl_controller
 		elseif($function == 'delete_file')
 		{
             /** check permission **/
-            wpl_global::min_access('agent');
+            $this->assert_wpl_access('profilewizard');
             
 			$field_id = wpl_request::getVar('field_id');
 			$user_id = wpl_request::getVar('item_id');
@@ -256,7 +256,7 @@ class wpl_users_controller extends wpl_controller
         elseif($function == 'save_multilingual')
         {
             /** check permission **/
-            wpl_global::min_access('agent');
+            $this->assert_wpl_access('profilewizard');
             
             $this->save_multilingual();
         }

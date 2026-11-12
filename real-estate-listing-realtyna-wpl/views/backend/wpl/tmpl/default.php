@@ -20,9 +20,34 @@ $this->_wpl_import($this->tpl_path . '.scripts.js');
     <!-- Generating announcements -->
     <?php $this->announcements(); ?>
 
+    <?php
+        /**
+         * The tiles are filtered before the markup rather than inside the loop. A user who is
+         * denied every section - franchise settings on a multisite sub blog switch them off one
+         * by one - used to get an empty <ul> and nothing else, which reads as a page that failed
+         * to load rather than as a permission decision. Knowing the list is empty up front lets
+         * the template say so.
+         **/
+        $accessible_submenus = array();
+        $cur_user_id = wpl_users::get_cur_user_id();
+
+        foreach($submenus as $submenu)
+        {
+            if(!wpl_users::has_menu_access($submenu->menu_slug, $cur_user_id)) continue;
+            $accessible_submenus[] = $submenu;
+        }
+    ?>
+
+    <?php if(!count($accessible_submenus)): ?>
+        <div class="wpl-empty-state wpl-dashboard-empty">
+            <span class="wpl-empty-state-icon"></span>
+            <h3><?php wpl_esc::html_t('No sections available'); ?></h3>
+            <p><?php wpl_esc::html_t('Your account does not have permission to open any of the WPL sections. Please ask a site administrator to grant you access.'); ?></p>
+        </div>
+    <?php else: ?>
     <div id="dashboard-links-wp">
         <ul>
-            <?php foreach($submenus as $submenu): if(!wpl_users::has_menu_access($submenu->menu_slug, wpl_users::get_cur_user_id())) continue; ?>
+            <?php foreach($accessible_submenus as $submenu): ?>
                 <li class="link-<?php wpl_esc::attr($submenu->id); ?>">
                     <a href="<?php wpl_esc::e(wpl_global::get_wp_admin_url()); ?>admin.php?page=<?php wpl_esc::attr($submenu->menu_slug); ?>">
                         <span class="box"><i></i></span>
@@ -34,6 +59,7 @@ $this->_wpl_import($this->tpl_path . '.scripts.js');
             <?php endforeach; ?>
         </ul>
     </div>
+    <?php endif; ?>
 
     <?php if(wpl_users::is_super_admin()): ?>
     <div class="sidebar-wp sidebar-float">

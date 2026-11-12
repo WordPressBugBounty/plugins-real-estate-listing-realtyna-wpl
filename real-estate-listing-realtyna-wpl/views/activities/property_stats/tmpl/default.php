@@ -37,7 +37,7 @@ $p2 = wpl_property::get_p2($property_id);
 		<?php if ($show_including_in_listing): ?>
 			<div class="property_stats_contacts">
 				<div>
-					<span><?php wpl_esc::html_t('Including in listings') ?>:</span>
+					<span><?php wpl_esc::html_t('Including in listings') ?></span>:
 					<b><?php wpl_esc::html($p2['inc_in_listings_numb'] ?? 'N/A'); ?></b>
 				</div>
 			</div>
@@ -46,7 +46,7 @@ $p2 = wpl_property::get_p2($property_id);
 		<?php if ($show_view_parent): ?>
 			<div class="property_stats_contacts">
 				<div>
-					<span><?php wpl_esc::html_t('Views in Complex Page') ?>:</span>
+					<span><?php wpl_esc::html_t('Views in Complex Page') ?></span>:
 					<b><?php wpl_esc::html($p2['view_in_parent_numb'] ?? 'N/A'); ?></b>
 				</div>
 			</div>

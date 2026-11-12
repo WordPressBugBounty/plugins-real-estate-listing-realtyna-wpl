@@ -9,6 +9,8 @@ defined('_WPLEXEC') or die('Restricted access');
  */
 class wpl_page_builders_divi_widget_googlemap extends ET_Builder_Module
 {
+    public $fields_defaults;
+    public $settings;
     public $vb_support = 'on';
 
     public function init()

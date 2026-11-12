@@ -53,7 +53,7 @@ class wpl_property_listing_controller extends wpl_controller
         }
     }
 
-    private function get_locations($location_level = '', $parent = '', $current_location_id = '', $widget_id)
+    private function get_locations($location_level, $parent, $current_location_id, $widget_id)
     {
         // Sanitize request-controlled values that get echoed into the HTML built below.
         // widget_id is a WP widget number and current_location_id / parent are location ids,
@@ -168,6 +168,23 @@ class wpl_property_listing_controller extends wpl_controller
 			$queries = $new_queries;
 		}
 		if(wpl_settings::is_mls_on_the_fly() && $kind == 0) {
+			// Each suggestion field below runs its own property query, and under MLS On
+			// The Fly every one of those is an HTTP call to RealtyFeed. Nine fields means
+			// nine calls -- for one keystroke in the search box, since this is an
+			// autocomplete. Typing a city name costs dozens of calls and seconds of API
+			// time before the visitor has finished the word.
+			//
+			// The suggestions for a given prefix are identical for every visitor and
+			// only change as fast as the listing data, so the whole answer is cached
+			// under the term. Prefixes repeat constantly across visitors, which is what
+			// makes this worth caching at all.
+			$cache_key = 'wpl_ac_' . md5($kind . '|' . strtolower($term) . '|' . implode(',', array_keys($queries)));
+			$cached = get_transient($cache_key);
+
+			// An empty suggestion list is cached too: finding out that a term matches
+			// nothing costs the same nine calls as finding out that it matches.
+			if(is_array($cached)) $this->response($cached);
+
 			$output = [];
 			foreach($queries as $column => $title)
 			{
@@ -194,6 +211,21 @@ class wpl_property_listing_controller extends wpl_controller
 			$output[] = array('label' => $term, 'title' => wpl_esc::return_html_t('Keyword'), 'column' => '', 'value' => $term);
 			$output = array_values($output);
 			$output = apply_filters('wpl_property_listing_controller/advanced_locationtextsearch_autocomplete/output', $output, $term, $kind, $limit);
+
+			/**
+			 * How long a suggestion list is reused, in seconds. 0 disables the cache.
+			 *
+			 * Suggestions come from listing data, so the staleness this allows is a new
+			 * street or city not appearing in the dropdown for up to this long. Weigh
+			 * that against nine API calls per keystroke.
+			 *
+			 * @param int    $ttl
+			 * @param string $term
+			 * @param int    $kind
+			 */
+			$ttl = (int) apply_filters('wpl_property_listing_controller/advanced_locationtextsearch_autocomplete/cache_ttl', HOUR_IN_SECONDS, $term, $kind);
+			if($ttl > 0) set_transient($cache_key, $output, $ttl);
+
 			$this->response($output);
 		}
 

@@ -196,6 +196,25 @@ function wpl_gallery_sortable(destroy)
 	});
 }
 
+/**
+ * Turns a jQuery File Upload `fail` payload into something a person can act on.
+ *
+ * `fail` is handed the jqXHR, not a per file error, and a request that dies before PHP
+ * can answer - a POST over the server's limit, a fatal, an expired nonce - carries no
+ * message of its own. Defined defensively because the gallery, attachment and video
+ * fields each emit this block and any combination of them can be on one wizard.
+ */
+window.wpl_upload_error = window.wpl_upload_error || function(data)
+{
+	var name = (data && data.files && data.files.length) ? data.files[0].name + ' - ' : '';
+	var status = (data && data.jqXHR) ? data.jqXHR.status : 0;
+
+	if(status === 0 || status === 413) return name + "<?php wpl_esc::js_t('the file may be larger than this server accepts'); ?>";
+	if(status === 403) return name + "<?php wpl_esc::js_t('the session expired, please reload the page and try again'); ?>";
+
+	return name + "<?php wpl_esc::js_t('the server returned an unexpected response'); ?> (" + status + ")";
+};
+
 var img_counter = parseInt(<?php wpl_esc::numeric($max_img_index); ?>) + 1;
 
 jQuery(document).ready(function()
@@ -211,6 +230,20 @@ jQuery(document).ready(function()
         sequentialUploads: true,
         done: function(e, data)
         {
+            /**
+             * A body that is empty or is not JSON leaves data.result undefined, and
+             * dereferencing .files threw here - which skipped the .promise().done() below
+             * and left the progress bar spinning as though the upload were still running.
+             */
+            if(!data || !data.result || !data.result.files)
+            {
+                wplj('#progress_img').hide();
+                wplj("#error_ajax_img").html("<span color='red'><?php wpl_esc::attr_t('Error occured'); ?> : " + wpl_upload_error(data) + "</span>");
+                wplj("#error_ajax_img").show('slow');
+
+                return;
+            }
+
             wplj(data.result.files).each(function(index, file)
             {
                 if (file.error !== undefined)
@@ -255,6 +288,18 @@ jQuery(document).ready(function()
         {
             wplj('#progress_img').hide();
             wplj("#error_ajax_img").html("<span color='red'><?php wpl_esc::attr_t('Error occured'); ?> : " + data.files[data.index].name + " " + data.files[data.index].error + "</span>");
+            wplj("#error_ajax_img").show('slow');
+        },
+        /**
+         * processfail only covers the client side checks. Anything that goes wrong on the
+         * request itself - the file being over the server's upload limit, a PHP error ahead
+         * of the JSON, an expired nonce - lands here, and without this handler the progress
+         * bar raised by progressall stayed on screen for ever and the upload looked hung.
+         */
+        fail: function(e, data)
+        {
+            wplj('#progress_img').hide();
+            wplj("#error_ajax_img").html("<span color='red'><?php wpl_esc::attr_t('Error occured'); ?> : " + wpl_upload_error(data) + "</span>");
             wplj("#error_ajax_img").show('slow');
         }
     });
@@ -526,6 +571,18 @@ function wpl_att_sortable(destroy)
 	});
 }
 
+/** see the gallery field for what this is for **/
+window.wpl_upload_error = window.wpl_upload_error || function(data)
+{
+	var name = (data && data.files && data.files.length) ? data.files[0].name + ' - ' : '';
+	var status = (data && data.jqXHR) ? data.jqXHR.status : 0;
+
+	if(status === 0 || status === 413) return name + "<?php wpl_esc::js_t('the file may be larger than this server accepts'); ?>";
+	if(status === 403) return name + "<?php wpl_esc::js_t('the session expired, please reload the page and try again'); ?>";
+
+	return name + "<?php wpl_esc::js_t('the server returned an unexpected response'); ?> (" + status + ")";
+};
+
 var att_counter = parseInt(<?php wpl_esc::numeric($max_index_att) ?>) + 1;
 jQuery(document).ready(function()
 {
@@ -540,6 +597,16 @@ jQuery(document).ready(function()
         sequentialUploads: true,
         done: function (e, data)
         {
+            /** see the gallery field - an undefined data.result used to hang the bar **/
+            if(!data || !data.result || !data.result.files)
+            {
+                wplj("#progress_att").hide('slow');
+                wplj("#error_ajax_att").html("<span color='red'><?php wpl_esc::html_t('Error occured') ?> : " + wpl_upload_error(data) + "</span>");
+                wplj("#error_ajax_att").show('slow');
+
+                return;
+            }
+
             wplj(data.result.files).each(function (index, file)
             {
                 if (file.error !== undefined)
@@ -589,6 +656,13 @@ jQuery(document).ready(function()
         {
             wplj("#progress_att").hide('slow');
             wplj("#error_ajax_att").html("<span color='red'><?php wpl_esc::html_t('Error occured') ?> : " + data.files[data.index].name + " " + data.files[data.index].error + "</span>");
+            wplj("#error_ajax_att").show('slow');
+        },
+        /** see the gallery uploader above - without this a failed request hangs the bar **/
+        fail: function (e, data)
+        {
+            wplj("#progress_att").hide('slow');
+            wplj("#error_ajax_att").html("<span color='red'><?php wpl_esc::html_t('Error occured') ?> : " + wpl_upload_error(data) + "</span>");
             wplj("#error_ajax_att").show('slow');
         }
     });
@@ -934,6 +1008,18 @@ function wpl_vid_sortable(destroy)
 	});
 }
 
+/** see the gallery field for what this is for **/
+window.wpl_upload_error = window.wpl_upload_error || function(data)
+{
+	var name = (data && data.files && data.files.length) ? data.files[0].name + ' - ' : '';
+	var status = (data && data.jqXHR) ? data.jqXHR.status : 0;
+
+	if(status === 0 || status === 413) return name + "<?php wpl_esc::js_t('the file may be larger than this server accepts'); ?>";
+	if(status === 403) return name + "<?php wpl_esc::js_t('the session expired, please reload the page and try again'); ?>";
+
+	return name + "<?php wpl_esc::js_t('the server returned an unexpected response'); ?> (" + status + ")";
+};
+
 var vid_counter = parseInt(<?php wpl_esc::numeric($max_index_vid); ?>) + 1;
 jQuery(document).ready(function()
 {
@@ -948,6 +1034,16 @@ jQuery(document).ready(function()
         sequentialUploads: true,
         done: function (e, data)
         {
+            /** see the gallery field - an undefined data.result used to hang the bar **/
+            if(!data || !data.result || !data.result.files)
+            {
+                wplj("#progress_vid").hide('slow');
+                wplj("#error_ajax_vid").html("<span color='red'><?php wpl_esc::attr_t('Error occured'); ?> : " + wpl_upload_error(data) + "</span>");
+                wplj("#error_ajax_vid").show('slow');
+
+                return;
+            }
+
             wplj(data.result.files).each(function (index, file)
             {
                 if(file.error !== undefined)
@@ -990,6 +1086,13 @@ jQuery(document).ready(function()
         {
             wplj("#progress_vid").hide('slow');
             wplj("#error_ajax_vid").html("<span color='red'><?php wpl_esc::attr_t('Error occured'); ?> : " + data.files[data.index].name + " " + data.files[data.index].error + "</span>");
+            wplj("#error_ajax_vid").show('slow');
+        },
+        /** see the gallery uploader above - without this a failed request hangs the bar **/
+        fail: function (e, data)
+        {
+            wplj("#progress_vid").hide('slow');
+            wplj("#error_ajax_vid").html("<span color='red'><?php wpl_esc::attr_t('Error occured'); ?> : " + wpl_upload_error(data) + "</span>");
             wplj("#error_ajax_vid").show('slow');
         }
     }); // End of FileUpload
