@@ -190,7 +190,36 @@ class wpl_items
 		
 		return $result;
 	}
-	
+
+    /**
+     * Cleans a video embed code down to iframe/video markup
+     *
+     * Embed codes are written by listing owners (including self-registered users) and printed
+     * on the public property page, so anything else - script tags, event handlers, javascript:
+     * URLs - is stripped. Sites that need more can extend the list with the filter below.
+     *
+     * @author Realtyna <info@realtyna.com>
+     * @static
+     * @param string $html
+     * @return string
+     */
+	public static function sanitize_embed($html)
+	{
+		$media_attrs = array('src'=>true, 'width'=>true, 'height'=>true, 'title'=>true, 'class'=>true, 'style'=>true, 'id'=>true);
+		$allowed = array(
+			'iframe' => $media_attrs + array('frameborder'=>true, 'allow'=>true, 'allowfullscreen'=>true, 'loading'=>true, 'referrerpolicy'=>true, 'scrolling'=>true, 'name'=>true),
+			'video' => $media_attrs + array('controls'=>true, 'poster'=>true, 'preload'=>true, 'muted'=>true, 'loop'=>true, 'playsinline'=>true),
+			'source' => array('src'=>true, 'type'=>true),
+			'div' => array('class'=>true, 'style'=>true, 'id'=>true),
+			'p' => array('class'=>true, 'style'=>true),
+			'span' => array('class'=>true, 'style'=>true),
+			'a' => array('href'=>true, 'title'=>true, 'target'=>true, 'rel'=>true),
+		);
+		$allowed = apply_filters('wpl_items/sanitize_embed/allowed_html', $allowed);
+
+		return wp_kses((string) $html, $allowed, array('http', 'https'));
+	}
+
     /**
      * Updates one item
      * @author Howard R <howard@realtyna.com>
@@ -315,7 +344,11 @@ class wpl_items
 	public static function delete_file($file_name, $parent_id, $kind = 0, $blog_id = NULL)
 	{
 		if(!trim($file_name ?? '') or !trim($parent_id ?? '')) return false;
-		
+
+		/** file_name comes from the request: only a bare file name, so "../" cannot reach outside the listing folder **/
+		$file_name = (string) $file_name;
+		if($file_name !== wp_basename($file_name) or strpbrk($file_name, "/\\\0") !== false or in_array($file_name, array('.', '..'), true)) return false;
+
 		wpl_db::q(wpl_db::prepare("DELETE FROM `#__wpl_items` WHERE `parent_kind` = %d AND `parent_id` = %d AND `item_name` = %s", $kind, $parent_id, $file_name), 'delete');
 		
         if(is_null($blog_id)) $blog_id = wpl_property::get_blog_id($parent_id);

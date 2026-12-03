@@ -233,13 +233,22 @@ abstract class wpl_property_listing_controller_abstract extends wpl_controller
         if($this->method == 'get_markers' and $this->model->isSourceRf()) {
 			$this->model->getRfProperty()->setMarkerColumns();
 		}
+        // Past the result cap (AJAX page changes, markers and shortcode pages that the early SEF check doesn't see):
+        // skip the search so no MLS API call is made
+        $max_results = $this->return_listings ? 0 : wpl_pagination::max_listing_results();
+        $out_of_range = ($max_results > 0 and $this->start >= $max_results);
+
         // Run the Search
-        $this->model->query();
-		do_action('wpl_property_listing_controller_abstract/before_search', $this);
-        $properties = $this->model->search();
+        if($out_of_range) $properties = array();
+        else
+        {
+            $this->model->query();
+            do_action('wpl_property_listing_controller_abstract/before_search', $this);
+            $properties = $this->model->search();
+        }
 
         // Finish Search
-        $this->wplcalccount = wpl_request::getVar('wplcalccount', 1, '', true);
+        $this->wplcalccount = $out_of_range ? 0 : wpl_request::getVar('wplcalccount', 1, '', true); // 0 = don't run a count query either
         if($this->wplcalccount == 0)
         {
             $this->model->total = ($this->page_number -1) * $this->limit + count($properties);
@@ -253,6 +262,14 @@ abstract class wpl_property_listing_controller_abstract extends wpl_controller
         // validation for page_number
         $this->total_pages = ceil($this->model->total / $this->limit);
         if($this->page_number <= 0 or ($this->page_number > $this->total_pages)) $this->model->start = 0;
+
+        // Page past the last page of results (e.g. a listing shortcode on a page the early SEF check doesn't cover):
+        // tell crawlers it doesn't exist, if headers can still be sent
+        if(!$this->return_listings and ($out_of_range or ($this->wplcalccount and $this->page_number > 1 and $this->page_number > $this->total_pages)) and !headers_sent())
+        {
+            status_header(404);
+            header('X-Robots-Tag: noindex, nofollow', true);
+        }
 
         // Update WPL Session
         if(!$this->return_listings)
@@ -330,7 +347,8 @@ abstract class wpl_property_listing_controller_abstract extends wpl_controller
         // Apply Filters (This filter must place after all process)
         @extract(wpl_filters::apply('property_listing_after_render', array('wpl_properties'=>$wpl_properties)));
 
-        $this->pagination = wpl_pagination::get_pagination($this->model->total, $this->limit, true, $this->wplraw);
+        // Don't link pages past the 10,000-result cap (they return 404); the total shown is still the full count
+        $this->pagination = wpl_pagination::get_pagination($this->model->total, $this->limit, true, $this->wplraw, wpl_pagination::max_listing_results());
         $this->wpl_properties = $wpl_properties;
 
         if($this->wplraw and $this->method == 'get_markers')

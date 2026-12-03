@@ -245,8 +245,8 @@ class wpl_service_sef
         {
             foreach($gallery as $image)
             {
-				$metaTags['og:image'] = ['content' => $image['url']];
-				$metaTags['twitter:image'] = ['content' => $image['url']];
+				$metaTags['og:image'] = ['content' => wpl_esc::return_attr($image['url'])];
+				$metaTags['twitter:image'] = ['content' => wpl_esc::return_attr($image['url'])];
                 
                 // Only print one og and twitter image (First Image)
                 break;
@@ -340,6 +340,137 @@ class wpl_service_sef
      */
     public function set_property_listing_page_params()
     {
+        $this->check_listing_pagination();
+        $this->set_listing_canonical();
+    }
+
+    /**
+     * Gives paginated and filtered listing pages a self-referencing canonical
+     * (e.g. ?wplpage=5 or ?sf_select_field_3146=1) instead of letting the SEO plugin
+     * point all of them to the first page. Page size, sorting and other parameters
+     * that don't change which listings are shown are dropped.
+     * Unfiltered first pages are left to the SEO plugin / WordPress.
+     * @return void
+     */
+    public function set_listing_canonical()
+    {
+        if(trim(wpl_request::getVar('wplmethod', '', 'GET') ?? '') != '' or trim(wpl_request::getVar('wpl_format', '', 'GET') ?? '') != '') return;
+
+        $args = array();
+        foreach($_GET as $key => $value)
+        {
+            if(strpos((string) $key, 'sf_') !== 0 or is_array($value)) continue;
+
+            $value = trim(wp_unslash((string) $value));
+            if($value === '' or $value === '-1') continue;
+
+            $args[$key] = $value;
+        }
+        ksort($args);
+
+        $page = intval(wpl_request::getVar('wplpage', 1, 'GET'));
+        if($page > 1) $args['wplpage'] = $page;
+
+        $args = apply_filters('wpl_service_sef/listing_canonical/args', $args);
+        if(!is_array($args) or !count($args)) return;
+
+        // REQUEST_URI path already holds any WordPress subdirectory, so only take the origin from home_url()
+        $path = wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+        $home = wp_parse_url(home_url());
+        if(!is_string($path) or $path === '' or empty($home['host'])) return;
+
+        $origin = ($home['scheme'] ?? 'https').'://'.$home['host'].(isset($home['port']) ? ':'.$home['port'] : '');
+
+        $canonical = apply_filters('wpl_service_sef/listing_canonical/url', add_query_arg(array_map('rawurlencode', $args), $origin.$path), $args);
+        if(!$canonical) return;
+
+        wpl_html::$canonical = $canonical;
+
+        // Stop the SEO plugins from printing their own (first page) canonical; their other tags stay
+        $this->remove_seo_plugin_canonical();
+    }
+
+    /**
+     * Removes only the canonical tag printed by the SEO plugins (Yoast, AIOSEO, Rank Math);
+     * their title, description and social tags are kept.
+     * @return void
+     */
+    public function remove_seo_plugin_canonical()
+    {
+        add_filter('wpseo_canonical', '__return_false');
+        add_filter('aioseop_canonical_url', '__return_false');
+        add_filter('aioseo_canonical_url', array($this, 'aioseo_remove_canonical_url'));
+        add_filter('rank_math/frontend/canonical', '__return_false');
+    }
+
+    /**
+     * Returns a 404 for out-of-range pagination (wplpage / limit / start in the URL)
+     * before the listing search runs, so crawlers can't trigger MLS API calls for
+     * pages that can't exist.
+     * AJAX, marker and other format requests are not checked.
+     * @return void
+     */
+    public function check_listing_pagination()
+    {
+        if(trim(wpl_request::getVar('wplmethod', '', 'GET') ?? '') != '' or trim(wpl_request::getVar('wpl_format', '', 'GET') ?? '') != '') return;
+
+        $raw_page = trim((string) wpl_request::getVar('wplpage', '', 'GET'));
+        $raw_limit = trim((string) wpl_request::getVar('limit', '', 'GET'));
+        $raw_start = trim((string) wpl_request::getVar('start', '', 'GET'));
+
+        if($raw_page === '' and $raw_limit === '' and $raw_start === '') return;
+
+        $settings = wpl_global::get_settings();
+        $default_limit = max(1, intval($settings['default_page_size'] ?? 12));
+
+        // Largest page size a visitor can pick: the biggest of the "Page sizes" options and the default page size
+        $page_sizes = array_map('intval', explode(',', (string) ($settings['page_sizes'] ?? '')));
+        $max_limit = (int) apply_filters('wpl_service_sef/listing_pagination/max_limit', max(array_merge($page_sizes, array($default_limit))));
+
+        // Furthest result a visitor can page to (10,000 by default). Real visitors never page this deep.
+        _wpl_import('libraries.pagination');
+        $max_results = wpl_pagination::max_listing_results();
+
+        $invalid = false;
+
+        $page = 1;
+        if($raw_page !== '')
+        {
+            if(!ctype_digit($raw_page) or intval($raw_page) < 1) $invalid = true;
+            else $page = intval($raw_page);
+        }
+
+        $limit = $default_limit;
+        if($raw_limit !== '')
+        {
+            if(!ctype_digit($raw_limit) or intval($raw_limit) < 1 or ($max_limit > 0 and intval($raw_limit) > $max_limit)) $invalid = true;
+            else $limit = intval($raw_limit);
+        }
+
+        if($raw_start !== '')
+        {
+            if(!ctype_digit($raw_start)) $invalid = true;
+            else $start = intval($raw_start);
+        }
+        else $start = ($page - 1) * $limit;
+
+        if(!$invalid and $max_results > 0 and $start >= $max_results) $invalid = true;
+
+        $invalid = apply_filters('wpl_service_sef/listing_pagination/invalid', $invalid, $page, $limit, $start ?? 0);
+        if(!$invalid) return;
+
+        global $wp_query;
+        if($wp_query) $wp_query->set_404();
+
+        status_header(404);
+        nocache_headers();
+        header('X-Robots-Tag: noindex, nofollow', true);
+
+        $template = get_404_template();
+        if($template) include $template;
+        else wpl_esc::html_t('Not Found!');
+
+        exit;
     }
     
     /**
@@ -377,6 +508,10 @@ class wpl_service_sef
 			remove_all_actions('rank_math/head', 10);
 		}
 		add_action( 'wp_head', 'wp_no_robots', 10);
+
+        // Members pages are noindex and every page links to its own login URL (redirect_to=...);
+        // don't let the SEO plugin point all of them to the WPL main page as canonical
+        $this->remove_seo_plugin_canonical();
     }
     
     /**

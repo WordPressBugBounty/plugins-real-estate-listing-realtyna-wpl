@@ -37,6 +37,17 @@ class wpl_pagination
     public $show_total;
     public $max_page;
     public $pagination;
+    public $max_items = 0; // 0 = no cap. Caps how deep the page links go, not the total shown.
+
+    /**
+     * Furthest result a visitor can page to on the frontend property listing.
+     * Pages past it return 404 (see wpl_service_sef::check_listing_pagination) and aren't linked.
+     * @return int 0 = no cap
+     */
+    public static function max_listing_results()
+    {
+        return max(0, (int) apply_filters('wpl_service_sef/listing_pagination/max_results', 10000));
+    }
 
     #Total items
     public function items($value)
@@ -220,7 +231,8 @@ class wpl_pagination
 		/* Setup page vars for display. */
         $prev = $this->page - 1;                            //previous page is page - 1
         $next = $this->page + 1;                            //next page is page + 1
-        $lastpage = ceil($this->total_pages / $this->limit);        //lastpage is = total pages / items per page, rounded up.
+        $linked_items = ($this->max_items > 0) ? min($this->total_pages, $this->max_items) : $this->total_pages;
+        $lastpage = ceil($linked_items / $this->limit);        //lastpage is = total pages / items per page, rounded up.
         $lpm1 = $lastpage - 1;                        //last page minus 1
 		
         /*
@@ -305,12 +317,13 @@ class wpl_pagination
         return true;
     }
 
-    public static function get_pagination($num_result, $page_size = '', $show_options = false, $js_link = 0)
+    public static function get_pagination($num_result, $page_size = '', $show_options = false, $js_link = 0, $max_items = 0)
 	{
         if(!$page_size) $page_size = 20;
 
         $p = new wpl_pagination;
-        
+        $p->max_items = max(0, (int) $max_items);
+
         /** return js function **/
         $p->js_link = $js_link;
         
@@ -329,7 +342,7 @@ class wpl_pagination
         if(!wpl_request::getVar('wplpage')) $p->page = 1;
         else $p->page = wpl_request::getVar('wplpage');
 
-        $p->max_page = ceil($num_result / $page_size);
+        $p->max_page = ceil(($p->max_items > 0 ? min($num_result, $p->max_items) : $num_result) / $page_size);
         if($p->page <= 0 or ($p->page > $p->max_page)) $p->page = 1;
 
         //Query for limit paging

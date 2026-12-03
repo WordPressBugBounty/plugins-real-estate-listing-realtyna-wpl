@@ -107,13 +107,15 @@ function wpl_initialize<?php wpl_esc::js($this->activity_id); ?>()
     /* Check Google Places */
 	if((typeof google_place != 'undefined') && (google_place == 1) && typeof marker != 'undefined')
 	{
-        var request = {
-            location: marker.position,
-            radius: google_place_radius
-        };
-
-		var service = new google.maps.places.PlacesService(wpl_map<?php wpl_esc::js($this->activity_id); ?>);
-		service.search(request, wpl_gplace_callback<?php wpl_esc::js($this->activity_id); ?>);
+        // Place.searchNearby (Places API (New)), with a fallback to the legacy nearbySearch
+        // (PlacesService.search no longer exists in the Maps API)
+        if(typeof wpl_gmaps_nearby_places === 'function')
+        {
+            wpl_gmaps_nearby_places(wpl_map<?php wpl_esc::js($this->activity_id); ?>, marker.position, google_place_radius, function(places)
+            {
+                for(var i = 0; i < places.length; i++) wpl_gplace_marker<?php wpl_esc::js($this->activity_id); ?>(places[i]);
+            });
+        }
 	}
 
     if(typeof wpl_dmgfc_init != 'undefined')
@@ -133,41 +135,112 @@ function wpl_initialize<?php wpl_esc::js($this->activity_id); ?>()
 
     <?php if($this->map_search_status): ?>
     // Search on map
-	wplj('#wpl_map_canvas<?php wpl_esc::js($this->activity_id); ?>').append('<div class="wpl_search_on_map"><input class="wpl_map_search_input" id="wpl_map_search_input<?php wpl_esc::js($this->activity_id); ?>" type="search" /></div>');
-
-    var input = document.getElementById('wpl_map_search_input<?php wpl_esc::js($this->activity_id); ?>');
-	var searchBox = new google.maps.places.SearchBox(input);
-	wpl_map<?php wpl_esc::js($this->activity_id); ?>.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
-
-	wplj('.wpl_search_on_map').click(function()
+    var wpl_map_search_go<?php wpl_esc::js($this->activity_id); ?> = function()
     {
-		wplj('#wpl_map_search_input<?php wpl_esc::js($this->activity_id); ?>').fadeToggle();
-	});
-
-    wplj('#wpl_map_search_input<?php wpl_esc::js($this->activity_id); ?>').on('change', function()
-    {
+        // Turn on "search as I move the map" (APS) so the new area is searched
         if(wplj("#wpl_aps_map_search_toggle_checkbox<?php wpl_esc::js($this->activity_id); ?>").length && !wplj("#wpl_aps_map_search_toggle_checkbox<?php wpl_esc::js($this->activity_id); ?>").is(":checked"))
         {
             wplj("#wpl_aps_map_search_toggle_checkbox<?php wpl_esc::js($this->activity_id); ?>").prop('checked', true);
         }
+    };
 
-        var geocoder = new google.maps.Geocoder();
-        geocoder.geocode({ 'address': this.value }, function(results, status)
+    // Legacy SearchBox, also used when Places API (New) turns out not to be enabled on the API key
+    var wpl_map_search_legacy<?php wpl_esc::js($this->activity_id); ?> = function(text)
+    {
+        wplj('#wpl_map_canvas<?php wpl_esc::js($this->activity_id); ?>').append('<div class="wpl_search_on_map"><input class="wpl_map_search_input" id="wpl_map_search_input<?php wpl_esc::js($this->activity_id); ?>" type="search" /></div>');
+
+        var input = document.getElementById('wpl_map_search_input<?php wpl_esc::js($this->activity_id); ?>');
+        var searchBox = new google.maps.places.SearchBox(input);
+        wpl_map<?php wpl_esc::js($this->activity_id); ?>.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
+
+        wplj('#wpl_map_canvas<?php wpl_esc::js($this->activity_id); ?> .wpl_search_on_map').click(function()
         {
-            if(status == google.maps.GeocoderStatus.OK)
-            {
-                var latitude = results[0].geometry.location.lat();
-                var longitude = results[0].geometry.location.lng();
+            wplj('#wpl_map_search_input<?php wpl_esc::js($this->activity_id); ?>').fadeToggle();
+        });
 
-                // Change the Map Center to searched location
-                if(latitude && longitude && results[0].geometry.bounds)
+        wplj('#wpl_map_search_input<?php wpl_esc::js($this->activity_id); ?>').on('change', function()
+        {
+            wpl_map_search_go<?php wpl_esc::js($this->activity_id); ?>();
+
+            var geocoder = new google.maps.Geocoder();
+            geocoder.geocode({ 'address': this.value }, function(results, status)
+            {
+                if(status == google.maps.GeocoderStatus.OK)
                 {
-                    bounds<?php wpl_esc::js($this->activity_id); ?> = results[0].geometry.bounds;
-                    wpl_map<?php wpl_esc::js($this->activity_id); ?>.fitBounds(bounds<?php wpl_esc::js($this->activity_id); ?>);
+                    var latitude = results[0].geometry.location.lat();
+                    var longitude = results[0].geometry.location.lng();
+
+                    // Change the Map Center to searched location
+                    if(latitude && longitude && results[0].geometry.bounds)
+                    {
+                        bounds<?php wpl_esc::js($this->activity_id); ?> = results[0].geometry.bounds;
+                        wpl_map<?php wpl_esc::js($this->activity_id); ?>.fitBounds(bounds<?php wpl_esc::js($this->activity_id); ?>);
+                    }
+                }
+            });
+        });
+
+        // Switched over while the visitor was typing: keep the text and the box open
+        if(typeof text === 'string')
+        {
+            input.value = text;
+            input.style.display = 'block';
+            input.focus();
+        }
+    };
+
+    if(typeof wpl_gmaps_use_place_autocomplete === 'function' && wpl_gmaps_use_place_autocomplete())
+    {
+        // Places API (New): PlaceAutocompleteElement replaces the legacy SearchBox
+        wplj('#wpl_map_canvas<?php wpl_esc::js($this->activity_id); ?>').append('<div class="wpl_search_on_map"></div>');
+
+        var input = wpl_gmaps_place_autocomplete(
+        {
+            id: 'wpl_map_search_input<?php wpl_esc::js($this->activity_id); ?>',
+            className: 'wpl_map_search_input',
+            onError: function(text)
+            {
+                // Remove the new element and its toggle button, then set up the legacy SearchBox
+                var controls = wpl_map<?php wpl_esc::js($this->activity_id); ?>.controls[google.maps.ControlPosition.TOP_LEFT];
+                controls.forEach(function(control, index)
+                {
+                    if(control === input) controls.removeAt(index);
+                });
+
+                wplj('#wpl_map_canvas<?php wpl_esc::js($this->activity_id); ?> .wpl_search_on_map').off('click').remove();
+                wpl_map_search_legacy<?php wpl_esc::js($this->activity_id); ?>(text);
+            },
+            onSelect: function(place)
+            {
+                wpl_map_search_go<?php wpl_esc::js($this->activity_id); ?>();
+
+                if(place.viewport)
+                {
+                    bounds<?php wpl_esc::js($this->activity_id); ?> = place.viewport;
+                    wpl_map<?php wpl_esc::js($this->activity_id); ?>.fitBounds(place.viewport);
+                }
+                else if(place.location)
+                {
+                    wpl_map<?php wpl_esc::js($this->activity_id); ?>.setCenter(place.location);
+                    wpl_map<?php wpl_esc::js($this->activity_id); ?>.setZoom(15);
                 }
             }
         });
-    });
+
+        // The element sizes itself; drop the fixed height/padding meant for the old text box
+        input.style.cssText = 'display:none;width:300px;max-width:calc(100% - 20px);height:auto;padding:0;';
+        wpl_map<?php wpl_esc::js($this->activity_id); ?>.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
+
+        wplj('#wpl_map_canvas<?php wpl_esc::js($this->activity_id); ?> .wpl_search_on_map').click(function()
+        {
+            var search_box = wplj('#wpl_map_search_input<?php wpl_esc::js($this->activity_id); ?>');
+
+            // A custom element would fade in as "inline", so show it as a block explicitly
+            if(search_box.is(':visible')) search_box.fadeOut(200);
+            else search_box.css({display: 'block', opacity: 0}).animate({opacity: 1}, 200);
+        });
+    }
+    else wpl_map_search_legacy<?php wpl_esc::js($this->activity_id); ?>();
     <?php endif; ?>
 
 	// Resize button
@@ -526,39 +599,35 @@ function wpl_gplace_callback<?php wpl_esc::js($this->activity_id);?>(results, st
 
 function wpl_gplace_marker<?php wpl_esc::js($this->activity_id);?>(place)
 {
-	var placeLoc = place.geometry.location;
-	var image = new google.maps.MarkerImage
-    (
-        place.icon,
-        new google.maps.Size(51, 51),
-        new google.maps.Point(0, 0),
-        new google.maps.Point(17, 34),
-        new google.maps.Size(25, 25)
-    );
+    // Accepts {name, location, icon, types} from wpl_gmaps_nearby_places, or a legacy PlaceResult
+	var location = place.location || (place.geometry ? place.geometry.location : null);
+	if(!location) return;
 
-	// create place types title
-	var title_str = '';
+	var types = place.types || [];
+	var marker_options = {
+		map: wpl_map<?php wpl_esc::js($this->activity_id); ?>,
+		title: types.join(', '),
+		position: location
+	};
 
-	for(var i=0; i<place.types.length; i++)
+	if(place.icon)
 	{
-		title_str = title_str+place.types[i];
-		if((i+1) != place.types.length) title_str = title_str+', ';
+		marker_options.icon = {
+			url: place.icon,
+			scaledSize: new google.maps.Size(22, 22),
+			anchor: new google.maps.Point(11, 11)
+		};
 	}
 
-	var marker = new google.maps.Marker(
-    {
-		map: wpl_map<?php wpl_esc::js($this->activity_id); ?>,
-		icon: image,
-		title: title_str,
-		position: place.geometry.location
-	});
+	var marker = new google.maps.Marker(marker_options);
 
     /** extend the bounds to include each marker's position **/
-  	bounds<?php wpl_esc::js($this->activity_id); ?>.extend(place.geometry.location);
+  	bounds<?php wpl_esc::js($this->activity_id); ?>.extend(location);
 
     google.maps.event.addListener(marker, 'click', function()
 	{
-		infowindow<?php wpl_esc::js($this->activity_id); ?>.setContent('<div class="wpl_gplace_infowindow_container" style="color: #000000;">'+place.name+'</div>');
+		var name = wplj('<div />').text(place.name || '').html();
+		infowindow<?php wpl_esc::js($this->activity_id); ?>.setContent('<div class="wpl_gplace_infowindow_container" style="color: #000000;">'+name+'</div>');
 		infowindow<?php wpl_esc::js($this->activity_id); ?>.open(wpl_map<?php wpl_esc::js($this->activity_id); ?>, this);
 	});
 }

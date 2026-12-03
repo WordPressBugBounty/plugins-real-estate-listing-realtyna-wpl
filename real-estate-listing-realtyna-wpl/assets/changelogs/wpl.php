@@ -4,6 +4,27 @@ defined('_WPLEXEC') or die('Restricted access');
 ?>
 <div>
     <div class="wpl_rev_container">
+		<h4>WPL5.6.0 (<span class="wpl_log_date">12/02/2026</span>)</h4>
+		- Security: Media file deletion only accepts a bare file name, so files outside the listing folder can't be deleted<br>
+		- Security: External gallery image links and video embed codes can no longer inject script into the property page (stored XSS)<br>
+		- Security: Saving a video embed can only update an embed of the listing being edited<br>
+		- Security: Escaped URL fields, the map info window and the nearby places info window<br>
+		- Security: PRO Add-on: escaped the print view and the PDF gallery<br>
+		- Fixed: Draw-on-map search keeps working after Google removed the Drawing library<br>
+		- Fixed: Nearby places on the property page, and marker clusters, work with the current Maps API<br>
+		- Fixed: A file dropped on the listing wizard is only uploaded to the section it was dropped on<br>
+		- Fixed: Videos show the thumbnail or first frame instead of a black player<br>
+		- Fixed: State names no longer replace words inside a street or city name<br>
+		- Fixed: Similar Listings and MLS On The Fly(tm) no longer send an empty property type or a zero price to the API<br>
+		- Added: Places API (New) widgets for location autocomplete, the map search box and nearby places, with an automatic fallback to the legacy widgets when the API key doesn't have "Places API (New)" (filter: wpl_googlemaps_legacy_places)<br>
+		- Added: MLS On The Fly(tm): open house date search (sf_openhouse) and street address matching that tolerates MLS spelling differences<br>
+		- Added: MLS On The Fly(tm): dashboard statistics from Realty Feed<br>
+		- Added: Request a Visit send filter (wpl_functions_controller/request_a_visit_submit/send)<br>
+		- Improved: Out-of-range listing pages return a 404 before any search runs (filter: wpl_service_sef/listing_pagination/max_results)<br>
+		- Improved: Paginated and filtered listing pages get their own canonical URL<br>
+		- Improved: MLS On The Fly(tm): fewer Open House requests<br>
+		- Improved: Default field and category names are translatable; Spanish translations updated<br>
+
 		<h4>WPL5.5.0 (<span class="wpl_log_date">11/01/2026</span>)</h4>
 		- Security: Watch Changes no longer creates or logs in accounts for guests; watching a listing now requires a logged-in user<br>
 		- Security: Listing owner checks no longer match guests against unowned listings (user ID 0)<br>

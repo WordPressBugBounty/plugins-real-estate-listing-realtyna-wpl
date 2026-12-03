@@ -15630,6 +15630,682 @@ msgstr "Plus d'options"
 msgid "Fewer options"
 msgstr "Moins d'options"
 
+#: languages/wpl-dbst-strings.php:15
+msgid "About"
+msgstr "À propos"
+
+#: languages/wpl-dbst-strings.php:16
+msgid "Addon Calendar"
+msgstr "Extension Calendrier"
+
+#: languages/wpl-dbst-strings.php:17
+msgid "Add On Video"
+msgstr "Extension Vidéo"
+
+#: languages/wpl-dbst-strings.php:18
+msgid "Addon Video"
+msgstr "Extension Video"
+
+#: languages/wpl-dbst-strings.php:19
+msgid "Address Location"
+msgstr "Adresse"
+
+#: languages/wpl-dbst-strings.php:20
+msgid "Address Map"
+msgstr "Carte de l'adresse"
+
+#: languages/wpl-dbst-strings.php:21
+msgid "Age"
+msgstr "Âge"
+
+#: languages/wpl-dbst-strings.php:22
+msgid "Agent Name"
+msgstr "Nom de l'agent"
+
+#: languages/wpl-dbst-strings.php:23
+msgid "Age of Listing"
+msgstr "Ancienneté de l'annonce"
+
+#: languages/wpl-dbst-strings.php:24
+msgid "Age Of Listing"
+msgstr "Ancienneté de l'annonce"
+
+#: languages/wpl-dbst-strings.php:25
+msgid "Airport"
+msgstr "Aéroport"
+
+#: languages/wpl-dbst-strings.php:26
+msgid "Alias / Permalink"
+msgstr "Alias / Permalien"
+
+#: languages/wpl-dbst-strings.php:28
+msgid "Attachments"
+msgstr "Pièces jointes"
+
+#: languages/wpl-dbst-strings.php:30
+msgid "Basement"
+msgstr "Sous-sol"
+
+#: languages/wpl-dbst-strings.php:31
+msgid "Basic Details"
+msgstr "Détails de base"
+
+#: languages/wpl-dbst-strings.php:32
+msgid "Basic Info"
+msgstr "Informations de base"
+
+#: languages/wpl-dbst-strings.php:34
+msgid "Beach"
+msgstr "Plage"
+
+#: languages/wpl-dbst-strings.php:36
+msgid "Birthday"
+msgstr "Date de naissance"
+
+#: languages/wpl-dbst-strings.php:38
+msgid "Building Name"
+msgstr "Nom de l'immeuble"
+
+#: languages/wpl-dbst-strings.php:39
+msgid "Built-up Area"
+msgstr "Surface bâtie"
+
+#: languages/wpl-dbst-strings.php:40
+msgid "Built Up Area"
+msgstr "Surface bâtie"
+
+#: languages/wpl-dbst-strings.php:41
+msgid "Built Year"
+msgstr "Année de construction"
+
+#: languages/wpl-dbst-strings.php:42
+msgid "Bus Station"
+msgstr "Station de bus"
+
+#: languages/wpl-dbst-strings.php:43
+msgid "Calendar Addon"
+msgstr "Extension Calendrier"
+
+#: languages/wpl-dbst-strings.php:46
+msgid "CC"
+msgstr "CC"
+
+#: languages/wpl-dbst-strings.php:47
+msgid "CD Player"
+msgstr "Lecteur CD"
+
+#: languages/wpl-dbst-strings.php:48
+msgid "Cinema"
+msgstr "Cinéma"
+
+#: languages/wpl-dbst-strings.php:49
+msgid "Cleaning Service"
+msgstr "Service de nettoyage"
+
+#: languages/wpl-dbst-strings.php:50
+msgid "Coffee Shop"
+msgstr "Café"
+
+#: languages/wpl-dbst-strings.php:52
+msgid "Comments"
+msgstr "Commentaires"
+
+#: languages/wpl-dbst-strings.php:53
+msgid "Company Address"
+msgstr "Adresse de la société"
+
+#: languages/wpl-dbst-strings.php:54
+msgid "Company Data"
+msgstr "Les données de la compagnie"
+
+#: languages/wpl-dbst-strings.php:55
+msgid "Company Logo"
+msgstr "Logo d'entreprise"
+
+#: languages/wpl-dbst-strings.php:56
+msgid "Company Name"
+msgstr "Nom de la compagnie"
+
+#: languages/wpl-dbst-strings.php:57
+msgid "Complex Addon"
+msgstr "Extension Immeuble"
+
+#: languages/wpl-dbst-strings.php:58
+msgid "Complex Description"
+msgstr "Description immeuble"
+
+#: languages/wpl-dbst-strings.php:59
+msgid "Complex Page Title"
+msgstr "Titre de la page de l'immeuble"
+
+#: languages/wpl-dbst-strings.php:60
+msgid "Complex Title"
+msgstr "Titre de l'immeuble"
+
+#: languages/wpl-dbst-strings.php:61
+msgid "Construnction Stage"
+msgstr "Stade de construction"
+
+#: languages/wpl-dbst-strings.php:63
+msgid "Contact Info"
+msgstr "Informations de contact"
+
+#: languages/wpl-dbst-strings.php:64
+msgid "Contact information"
+msgstr "Informations de contact"
+
+#: languages/wpl-dbst-strings.php:66
+msgid "Cooling System"
+msgstr "Système de refroidissement"
+
+#: languages/wpl-dbst-strings.php:68
+msgid "Date Added"
+msgstr "Date d'ajout"
+
+#: languages/wpl-dbst-strings.php:69
+msgid "Days On Market"
+msgstr "Jours sur le marché"
+
+#: languages/wpl-dbst-strings.php:71
+msgid "Description Meta Data"
+msgstr "Description méta données"
+
+#: languages/wpl-dbst-strings.php:73
+msgid "Dishes"
+msgstr "Vaisselle"
+
+#: languages/wpl-dbst-strings.php:74
+msgid "Dishwasher"
+msgstr "Lave-vaisselle"
+
+#: languages/wpl-dbst-strings.php:75
+msgid "Edit Date"
+msgstr "Date de modification"
+
+#: languages/wpl-dbst-strings.php:76
+msgid "Elevator"
+msgstr "Ascenseur"
+
+#: languages/wpl-dbst-strings.php:80
+msgid "Energy Tag Value"
+msgstr "Valeur de l'étiquette d'énergie"
+
+#: languages/wpl-dbst-strings.php:81
+msgid "Events"
+msgstr "Événements"
+
+#: languages/wpl-dbst-strings.php:82
+msgid "Extra 1"
+msgstr "Extra 1"
+
+#: languages/wpl-dbst-strings.php:83
+msgid "Extra 2"
+msgstr "Extra 2"
+
+#: languages/wpl-dbst-strings.php:84
+msgid "Extra 3"
+msgstr "Extra 3"
+
+#: languages/wpl-dbst-strings.php:85
+msgid "Extra 4"
+msgstr "Extra 4"
+
+#: languages/wpl-dbst-strings.php:86
+msgid "Extra 5"
+msgstr "Extra 5"
+
+#: languages/wpl-dbst-strings.php:87
+msgid "Fax"
+msgstr "Fax"
+
+#: languages/wpl-dbst-strings.php:90
+msgid "Fence"
+msgstr "Clôture"
+
+#: languages/wpl-dbst-strings.php:92
+msgid "Finalize Date"
+msgstr "Date de finalisation"
+
+#: languages/wpl-dbst-strings.php:93
+msgid "Fireplace"
+msgstr "Cheminée"
+
+#: languages/wpl-dbst-strings.php:95
+msgid "Floor Number"
+msgstr "Numéro d'étage"
+
+#: languages/wpl-dbst-strings.php:97
+msgid "Franchise Share"
+msgstr "Part de franchise"
+
+#: languages/wpl-dbst-strings.php:98
+msgid "Furnished"
+msgstr "Meublé"
+
+#: languages/wpl-dbst-strings.php:99
+msgid "Gallery"
+msgstr "Galerie"
+
+#: languages/wpl-dbst-strings.php:100
+msgid "Garden"
+msgstr "Jardin"
+
+#: languages/wpl-dbst-strings.php:101
+msgid "Gender"
+msgstr "Genre"
+
+#: languages/wpl-dbst-strings.php:103
+msgid "Group"
+msgstr "Groupe"
+
+#: languages/wpl-dbst-strings.php:104
+msgid "Gymnasium"
+msgstr "Gymnase"
+
+#: languages/wpl-dbst-strings.php:105
+msgid "Hair Dryer"
+msgstr "Sèche-cheveux"
+
+#: languages/wpl-dbst-strings.php:106
+msgid "Half Bathrooms"
+msgstr "Demi salles de bains"
+
+#: languages/wpl-dbst-strings.php:107
+msgid "Heating System"
+msgstr "Système de chauffage"
+
+#: languages/wpl-dbst-strings.php:108
+msgid "High Ceiling"
+msgstr "Haut plafond"
+
+#: languages/wpl-dbst-strings.php:109
+msgid "Hospital"
+msgstr "Hôpital"
+
+#: languages/wpl-dbst-strings.php:110
+msgid "Hot Offer"
+msgstr "Offre exceptionnelle"
+
+#: languages/wpl-dbst-strings.php:111
+msgid "Hot Tub"
+msgstr "Jacuzzi"
+
+#: languages/wpl-dbst-strings.php:114
+msgid "Image Gallery"
+msgstr "Galerie d'images"
+
+#: languages/wpl-dbst-strings.php:115
+msgid "Importer Addon"
+msgstr "Extension Importateur"
+
+#: languages/wpl-dbst-strings.php:116
+msgid "Internet"
+msgstr "Internet"
+
+#: languages/wpl-dbst-strings.php:117
+msgid "Iron"
+msgstr "Fer à repasser"
+
+#: languages/wpl-dbst-strings.php:118
+msgid "Jacuzzi"
+msgstr "Jacuzzi"
+
+#: languages/wpl-dbst-strings.php:119
+msgid "Kitchen"
+msgstr "Cuisine"
+
+#: languages/wpl-dbst-strings.php:120
+msgid "Last Login Date"
+msgstr "Date de dernière connexion"
+
+#: languages/wpl-dbst-strings.php:123
+msgid "Last Visit Date"
+msgstr "Date de dernière visite"
+
+#: languages/wpl-dbst-strings.php:125
+msgid "List Date"
+msgstr "Date de mise en vente"
+
+#: languages/wpl-dbst-strings.php:127
+msgid "Listing Setting"
+msgstr "Réglage Annonce"
+
+#: languages/wpl-dbst-strings.php:128
+msgid "Listings Viewed"
+msgstr "Annonces vues"
+
+#: languages/wpl-dbst-strings.php:132
+msgid "Logins"
+msgstr "Connexions"
+
+#: languages/wpl-dbst-strings.php:135
+msgid "Main Email"
+msgstr "E-mail principal"
+
+#: languages/wpl-dbst-strings.php:136
+msgid "Main View"
+msgstr "Vue principale"
+
+#: languages/wpl-dbst-strings.php:138
+msgid "Marital Status"
+msgstr "État civil"
+
+#: languages/wpl-dbst-strings.php:139
+msgid "Max Adults"
+msgstr "Max Adultes"
+
+#: languages/wpl-dbst-strings.php:140
+msgid "Max Children"
+msgstr "Max Enfants"
+
+#: languages/wpl-dbst-strings.php:145
+msgid "Microwave"
+msgstr "Four micro-ondes"
+
+#: languages/wpl-dbst-strings.php:146
+msgid "MLS Addon"
+msgstr "Extension MLS"
+
+#: languages/wpl-dbst-strings.php:147
+msgid "MLS Agent ID"
+msgstr "MLS Agent ID"
+
+#: languages/wpl-dbst-strings.php:148
+msgid "MLS Field"
+msgstr "Champ MLS"
+
+#: languages/wpl-dbst-strings.php:149
+msgid "MLS On The Fly™"
+msgstr "MLS On The Fly™"
+
+#: languages/wpl-dbst-strings.php:150
+msgid "MLS Value"
+msgstr "Valeur MLS"
+
+#: languages/wpl-dbst-strings.php:152
+msgid "Modification Timestamp"
+msgstr "Horodatage de modification"
+
+#: languages/wpl-dbst-strings.php:154
+msgid "Name and Location"
+msgstr "Nom et lieu"
+
+#: languages/wpl-dbst-strings.php:156
+msgid "Neighborhoods Addon"
+msgstr "Extension Quartiers"
+
+#: languages/wpl-dbst-strings.php:157
+msgid "Neighborhood Title"
+msgstr "Titre du voisinage"
+
+#: languages/wpl-dbst-strings.php:158
+msgid "Office Email"
+msgstr "E-mail de l'agence"
+
+#: languages/wpl-dbst-strings.php:159
+msgid "Office Id"
+msgstr "ID de l'agence"
+
+#: languages/wpl-dbst-strings.php:160
+msgid "Office Logo"
+msgstr "Logo de l'agence"
+
+#: languages/wpl-dbst-strings.php:161
+msgid "Office Name"
+msgstr "Nom Bureau"
+
+#: languages/wpl-dbst-strings.php:162
+msgid "Office Phone"
+msgstr "Téléphone bureau"
+
+#: languages/wpl-dbst-strings.php:163
+msgid "Open House"
+msgstr "Journée portes ouvertes"
+
+#: languages/wpl-dbst-strings.php:164
+msgid "Open House Dates"
+msgstr "Dates portes ouvertes"
+
+#: languages/wpl-dbst-strings.php:165
+msgid "Open Houses Dates"
+msgstr "Dates des portes ouvertes"
+
+#: languages/wpl-dbst-strings.php:167
+msgid "Oven"
+msgstr "Four"
+
+#: languages/wpl-dbst-strings.php:168
+msgid "Page Title"
+msgstr "Titre de la page"
+
+#: languages/wpl-dbst-strings.php:170
+msgid "Park"
+msgstr "Parc"
+
+#: languages/wpl-dbst-strings.php:172
+msgid "Patio"
+msgstr "Patio"
+
+#: languages/wpl-dbst-strings.php:173
+msgid "Personal Data"
+msgstr "Données personnelles"
+
+#: languages/wpl-dbst-strings.php:175
+msgid "Pet Policy Name"
+msgstr "Nom Politique Concernant les Animaux"
+
+#: languages/wpl-dbst-strings.php:176
+msgid "Pet Policy Term"
+msgstr "Terme Politique Concernant les Animaux"
+
+#: languages/wpl-dbst-strings.php:179
+msgid "Phone and Email"
+msgstr "Téléphone et Email"
+
+#: languages/wpl-dbst-strings.php:180
+msgid "Place"
+msgstr "Endroit"
+
+#: languages/wpl-dbst-strings.php:187
+msgid "Property Page Title"
+msgstr "Titre de la page de propriété"
+
+#: languages/wpl-dbst-strings.php:188
+msgid "Property Title"
+msgstr "Titre de la propriété"
+
+#: languages/wpl-dbst-strings.php:191
+msgid "Record ID"
+msgstr "ID de l'enregistrement"
+
+#: languages/wpl-dbst-strings.php:192
+msgid "Ref ID"
+msgstr "Ref ID"
+
+#: languages/wpl-dbst-strings.php:193
+msgid "Refrigerator"
+msgstr "Réfrigérateur"
+
+#: languages/wpl-dbst-strings.php:194
+msgid "Reminders"
+msgstr "Rappels"
+
+#: languages/wpl-dbst-strings.php:196
+msgid "Requests"
+msgstr "Demandes"
+
+#: languages/wpl-dbst-strings.php:197
+msgid "Request Type"
+msgstr "Type de demande"
+
+#: languages/wpl-dbst-strings.php:198
+msgid "Roof Deck"
+msgstr "Toit-terrasse"
+
+#: languages/wpl-dbst-strings.php:200
+msgid "Rooms and Sizes"
+msgstr "Chambres et tailles"
+
+#: languages/wpl-dbst-strings.php:201
+msgid "Rooms And Sizes"
+msgstr "Chambres et tailles"
+
+#: languages/wpl-dbst-strings.php:202
+msgid "Satelite"
+msgstr "Satellite"
+
+#: languages/wpl-dbst-strings.php:205
+msgid "Secondary Email"
+msgstr "Email secondaire"
+
+#: languages/wpl-dbst-strings.php:206
+msgid "Second View"
+msgstr "Deuxième vue"
+
+#: languages/wpl-dbst-strings.php:207
+msgid "Security"
+msgstr "Sécurité"
+
+#: languages/wpl-dbst-strings.php:208
+msgid "Security Deposit"
+msgstr "Dépôt de garantie"
+
+#: languages/wpl-dbst-strings.php:209
+msgid "Setup a Reminder"
+msgstr "Configurer un rappel"
+
+#: languages/wpl-dbst-strings.php:210
+msgid "Sex"
+msgstr "Sexe"
+
+#: languages/wpl-dbst-strings.php:211
+msgid "Share Options"
+msgstr "Options de partage"
+
+#: languages/wpl-dbst-strings.php:212
+msgid "Shopping Center"
+msgstr "Centre commercial"
+
+#: languages/wpl-dbst-strings.php:213
+msgid "Show Address?"
+msgstr "Afficher l'adresse?"
+
+#: languages/wpl-dbst-strings.php:214
+msgid "Show Marker/Pin?"
+msgstr "Afficher marqueur / épingle?"
+
+#: languages/wpl-dbst-strings.php:215
+msgid "Smoking"
+msgstr "Fumeur"
+
+#: languages/wpl-dbst-strings.php:216
+msgid "Specialties"
+msgstr "Spécialités"
+
+#: languages/wpl-dbst-strings.php:217
+msgid "Square Footage"
+msgstr "Mètres carrés"
+
+#: languages/wpl-dbst-strings.php:220
+msgid "Steam"
+msgstr "Vapeur"
+
+#: languages/wpl-dbst-strings.php:222
+msgid "Stove"
+msgstr "Cuisinière"
+
+#: languages/wpl-dbst-strings.php:224
+msgid "Street Number"
+msgstr "Numéro de rue"
+
+#: languages/wpl-dbst-strings.php:225
+msgid "Street Suffix"
+msgstr "Suffixe de rue"
+
+#: languages/wpl-dbst-strings.php:227
+msgid "Suggestion Search"
+msgstr "Recherche de suggestion"
+
+#: languages/wpl-dbst-strings.php:228
+msgid "Swimming Pool"
+msgstr "Piscine"
+
+#: languages/wpl-dbst-strings.php:229
+msgid "System Appliances"
+msgstr "Appareils système"
+
+#: languages/wpl-dbst-strings.php:230
+msgid "System Features"
+msgstr "Caractéristiques du système"
+
+#: languages/wpl-dbst-strings.php:231
+msgid "System Neighborhoods"
+msgstr "Quartiers système"
+
+#: languages/wpl-dbst-strings.php:232
+msgid "System Users"
+msgstr "Utilisateurs du système"
+
+#: languages/wpl-dbst-strings.php:234
+msgid "Telephone"
+msgstr "Téléphone"
+
+#: languages/wpl-dbst-strings.php:236
+msgid "Third View"
+msgstr "Troisième vue"
+
+#: languages/wpl-dbst-strings.php:237
+msgid "Ticket ID"
+msgstr "Ticket ID"
+
+#: languages/wpl-dbst-strings.php:238
+msgid "Ticket Posts"
+msgstr "Messages du ticket"
+
+#: languages/wpl-dbst-strings.php:239
+msgid "Tickets"
+msgstr "Tickets"
+
+#: languages/wpl-dbst-strings.php:242
+msgid "Towels"
+msgstr "Serviettes de bain"
+
+#: languages/wpl-dbst-strings.php:243
+msgid "Train Station"
+msgstr "Gare"
+
+#: languages/wpl-dbst-strings.php:244
+msgid "TV"
+msgstr "TV"
+
+#: languages/wpl-dbst-strings.php:250
+msgid "Washing Machine"
+msgstr "Machine à laver"
+
+#: languages/wpl-dbst-strings.php:251
+msgid "Website"
+msgstr "Site internet"
+
+#: languages/wpl-dbst-strings.php:252
+msgid "Year Built"
+msgstr "Année de construction"
+
+#: languages/wpl-dbst-strings.php:253
+msgid "Zillow Home Value Widget"
+msgstr "Widget Zillow de valeur du logement"
+
+#: languages/wpl-dbst-strings.php:254
+msgid "Zillow Rental Value Widget"
+msgstr "Widget Zillow de valeur locative"
+
+#: languages/wpl-dbst-strings.php:255
+msgid "Zillow Screen Name"
+msgstr "Nom d'utilisateur Zillow"
+
+#: languages/wpl-dbst-strings.php:256
+msgid "Zipcode"
+msgstr "Code postal"
+
 #~ msgid "Field Name"
 #~ msgstr "Nom de domaine"
 
@@ -15773,9 +16449,6 @@ msgstr "Moins d'options"
 #~ msgid "SqFt"
 #~ msgstr "SqFt"
 
-#~ msgid "Year Built"
-#~ msgstr "Année de construction"
-
 #~ msgid "Calculate"
 #~ msgstr "Calculer"
 
@@ -15793,9 +16466,6 @@ msgstr "Moins d'options"
 
 #~ msgid "Property Rooms"
 #~ msgstr "Chambres de la propriété"
-
-#~ msgid "Attachments"
-#~ msgstr "Pièces jointes"
 
 #~ msgid "Agent Info"
 #~ msgstr "Agent Info"
@@ -15901,45 +16571,6 @@ msgstr "Moins d'options"
 #~ msgid "Loft"
 #~ msgstr "Loft"
 
-#~ msgid "Basic Details"
-#~ msgstr "Détails de base"
-
-#~ msgid "Address Map"
-#~ msgstr "Adresse Carte"
-
-#~ msgid "Image Gallery"
-#~ msgstr "Galerie d'images"
-
-#~ msgid "Specialties"
-#~ msgstr "Spécialités"
-
-#~ msgid "MLS Addon"
-#~ msgstr "MLS Extension"
-
-#~ msgid "Importer Addon"
-#~ msgstr "Importateur Extension"
-
-#~ msgid "Calendar Addon"
-#~ msgstr "Calendrier Extension"
-
-#~ msgid "Requests"
-#~ msgstr "Demandes"
-
-#~ msgid "Events"
-#~ msgstr "Événements"
-
-#~ msgid "Tickets"
-#~ msgstr "Tickets"
-
-#~ msgid "Listing Setting"
-#~ msgstr "Réglage Annonce"
-
-#~ msgid "Ref ID"
-#~ msgstr "Ref ID"
-
-#~ msgid "Garden"
-#~ msgstr "Jardin"
-
 #~ msgid "Sea"
 #~ msgstr "Mer"
 
@@ -15948,9 +16579,6 @@ msgstr "Moins d'options"
 
 #~ msgid "Baths Full"
 #~ msgstr "Bains"
-
-#~ msgid "Square Footage"
-#~ msgstr "Mètres carrés"
 
 #~ msgid "Per Year"
 #~ msgstr "Par An"
@@ -15961,62 +16589,8 @@ msgstr "Moins d'options"
 #~ msgid "Baths Half"
 #~ msgstr "Bains"
 
-#~ msgid "List Date"
-#~ msgstr "Date de la liste"
-
-#~ msgid "Alias / Permalink"
-#~ msgstr "Alias / Permalien"
-
-#~ msgid "Address Location"
-#~ msgstr "Adresse Lieu"
-
-#~ msgid "Street Number"
-#~ msgstr "Numéro de rue"
-
-#~ msgid "Building Name"
-#~ msgstr "Nom de l'immeuble"
-
-#~ msgid "Floor Number"
-#~ msgstr "Numéro d'étage"
-
-#~ msgid "Show Address?"
-#~ msgstr "Afficher l'adresse?"
-
-#~ msgid "Street Suffix"
-#~ msgstr "Suffixe de rue"
-
-#~ msgid "Show Marker/Pin?"
-#~ msgstr "Afficher marqueur / épingle?"
-
 #~ msgid "Inherit from global options"
 #~ msgstr "Hériter des options globales"
-
-#~ msgid "Zipcode"
-#~ msgstr "Code postal"
-
-#~ msgid "Hospital"
-#~ msgstr "Hôpital"
-
-#~ msgid "Cinema"
-#~ msgstr "Cinéma"
-
-#~ msgid "Park"
-#~ msgstr "Parc"
-
-#~ msgid "Beach"
-#~ msgstr "Plage"
-
-#~ msgid "Coffee Shop"
-#~ msgstr "Café"
-
-#~ msgid "Airport"
-#~ msgstr "Aéroport"
-
-#~ msgid "Bus Station"
-#~ msgstr "Station de bus"
-
-#~ msgid "Train Station"
-#~ msgstr "Gare"
 
 #~ msgid "School"
 #~ msgstr "École"
@@ -16035,9 +16609,6 @@ msgstr "Moins d'options"
 
 #~ msgid "Tourist Site"
 #~ msgstr "Site touristique"
-
-#~ msgid "Heating System"
-#~ msgstr "Système de chauffage"
 
 #~ msgid "Split"
 #~ msgstr "Divisé"
@@ -16123,21 +16694,6 @@ msgstr "Moins d'options"
 #~ msgid "Pool"
 #~ msgstr "Piscine"
 
-#~ msgid "Jacuzzi"
-#~ msgstr "Jacuzzi"
-
-#~ msgid "Elevator"
-#~ msgstr "Ascenseur"
-
-#~ msgid "Cooling System"
-#~ msgstr "Système de refroidissement"
-
-#~ msgid "Basement"
-#~ msgstr "Sous-sol"
-
-#~ msgid "Fence"
-#~ msgstr "Clôture"
-
 #~ msgid "Pet"
 #~ msgstr "Animal"
 
@@ -16165,9 +16721,6 @@ msgstr "Moins d'options"
 #~ msgid "Monthly pet fee"
 #~ msgstr "Frais mensuel pour animal de compagnie"
 
-#~ msgid "Kitchen"
-#~ msgstr "Cuisine"
-
 #~ msgid "Fully Equipped"
 #~ msgstr "Entièrement équipée"
 
@@ -16176,27 +16729,6 @@ msgstr "Moins d'options"
 
 #~ msgid "Not Equipped"
 #~ msgstr "Non équipée"
-
-#~ msgid "Steam"
-#~ msgstr "Vapeur"
-
-#~ msgid "Gymnasium"
-#~ msgstr "Gymnase"
-
-#~ msgid "Fireplace"
-#~ msgstr "Cheminée"
-
-#~ msgid "Patio"
-#~ msgstr "Patio"
-
-#~ msgid "Roof Deck"
-#~ msgstr "Toit-terrasse"
-
-#~ msgid "High Ceiling"
-#~ msgstr "Haut plafond"
-
-#~ msgid "Furnished"
-#~ msgstr "Meublé"
 
 #~ msgid "Fully Furnished"
 #~ msgstr "Entièrement meublé"
@@ -16222,9 +16754,6 @@ msgstr "Moins d'options"
 #~ msgid "Partially"
 #~ msgstr "Partiellement"
 
-#~ msgid "Security"
-#~ msgstr "Sécurité"
-
 #~ msgid "Watchman"
 #~ msgstr "Gardien"
 
@@ -16240,29 +16769,8 @@ msgstr "Moins d'options"
 #~ msgid "Cctv"
 #~ msgstr "Caméra"
 
-#~ msgid "Refrigerator"
-#~ msgstr "Réfrigérateur"
-
 #~ msgid "Side By Side"
 #~ msgstr "Cote à cote"
-
-#~ msgid "Stove"
-#~ msgstr "Poêle"
-
-#~ msgid "Microwave"
-#~ msgstr "Four micro onde"
-
-#~ msgid "Washing Machine"
-#~ msgstr "Machine à laver"
-
-#~ msgid "TV"
-#~ msgstr "TV"
-
-#~ msgid "CD Player"
-#~ msgstr "Lecteur CD"
-
-#~ msgid "Internet"
-#~ msgstr "Internet"
 
 #~ msgid "Exclusive"
 #~ msgstr "Exclusif"
@@ -16273,137 +16781,11 @@ msgstr "Moins d'options"
 #~ msgid "Wireless"
 #~ msgstr "Sans fil"
 
-#~ msgid "Hair Dryer"
-#~ msgstr "Sèche-cheveux"
-
-#~ msgid "Cleaning Service"
-#~ msgstr "Service de nettoyage"
-
-#~ msgid "Oven"
-#~ msgstr "Four"
-
-#~ msgid "Dishwasher"
-#~ msgstr "Lave-vaisselle"
-
-#~ msgid "Dishes"
-#~ msgstr "Vaisselle"
-
-#~ msgid "Telephone"
-#~ msgstr "Téléphone"
-
-#~ msgid "Towels"
-#~ msgstr "Serviettes de bain"
-
-#~ msgid "Hot Tub"
-#~ msgstr "Jacuzzi"
-
-#~ msgid "Iron"
-#~ msgstr "Fer à repasser"
-
-#~ msgid "Rooms and Sizes"
-#~ msgstr "Chambres et tailles"
-
-#~ msgid "Gallery"
-#~ msgstr "Balcon"
-
-#~ msgid "Description Meta Data"
-#~ msgstr "Description méta données"
-
-#~ msgid "Property Page Title"
-#~ msgstr "Titre de la page de propriété"
-
-#~ msgid "Property Title"
-#~ msgstr "Titre de la propriété"
-
-#~ msgid "Hot Offer"
-#~ msgstr "Offre exceptionnelle"
-
-#~ msgid "Open House"
-#~ msgstr "Journée portes ouvertes"
-
-#~ msgid "Open House Dates"
-#~ msgstr "Dates portes ouvertes"
-
-#~ msgid "Energy Tag Value"
-#~ msgstr "Valeur de l'étiquette d'énergie"
-
-#~ msgid "Add On Video"
-#~ msgstr "Ajouter sur la vidéo"
-
-#~ msgid "System Appliances"
-#~ msgstr "Appareils système"
-
-#~ msgid "System Features"
-#~ msgstr "Caractéristiques du système"
-
-#~ msgid "System Neighborhoods"
-#~ msgstr "Quartiers système"
-
-#~ msgid "System Users"
-#~ msgstr "Utilisateurs du système"
-
-#~ msgid "Neighborhoods Addon"
-#~ msgstr "Voisinage Extension"
-
-#~ msgid "Company Name"
-#~ msgstr "Nom de la compagnie"
-
-#~ msgid "Company Address"
-#~ msgstr "Adresse de la société"
-
-#~ msgid "Website"
-#~ msgstr "Site internet"
-
-#~ msgid "Secondary Email"
-#~ msgstr "Email secondaire"
-
-#~ msgid "Gender"
-#~ msgstr "Genre"
-
 #~ msgid "Male"
 #~ msgstr "Homme"
 
 #~ msgid "Female"
 #~ msgstr "Femme"
-
-#~ msgid "Fax"
-#~ msgstr "Fax"
-
-#~ msgid "Company Logo"
-#~ msgstr "Logo d'entreprise"
-
-#~ msgid "Personal Data"
-#~ msgstr "Données personnelles"
-
-#~ msgid "Company Data"
-#~ msgstr "Les données de la compagnie"
-
-#~ msgid "Contact information"
-#~ msgstr "Informations de contact"
-
-#~ msgid "About"
-#~ msgstr "A propos"
-
-#~ msgid "MLS Agent ID"
-#~ msgstr "MLS Agent ID"
-
-#~ msgid "Main View"
-#~ msgstr "Vue principale"
-
-#~ msgid "Built Year"
-#~ msgstr "Année de construction"
-
-#~ msgid "Half Bathrooms"
-#~ msgstr "Demi salles de bains"
-
-#~ msgid "Second View"
-#~ msgstr "Deuxième vue"
-
-#~ msgid "Third View"
-#~ msgstr "Troisième vue"
-
-#~ msgid "Construnction Stage"
-#~ msgstr "Stage de construction"
 
 #~ msgid "Ready/Built"
 #~ msgstr "Prêt / Construit"
@@ -16416,39 +16798,6 @@ msgstr "Moins d'options"
 
 #~ msgid "Partly Finished"
 #~ msgstr "Partiellement fini"
-
-#~ msgid "Complex Description"
-#~ msgstr "Description immeuble"
-
-#~ msgid "Complex Page Title"
-#~ msgstr "Titre de la page de l'immeuble"
-
-#~ msgid "Complex Title"
-#~ msgstr "Titre de l'immeuble"
-
-#~ msgid "Swimming Pool"
-#~ msgstr "Piscine"
-
-#~ msgid "Satelite"
-#~ msgstr "Satellite"
-
-#~ msgid "Rooms And Sizes"
-#~ msgstr "Chambres et tailles"
-
-#~ msgid "Addon Video"
-#~ msgstr "Extension Video"
-
-#~ msgid "Suggestion Search"
-#~ msgstr "Recherche de suggestion"
-
-#~ msgid "Complex Addon"
-#~ msgstr "Extension Immeuble"
-
-#~ msgid "Addon Calendar"
-#~ msgstr "Extension Calendrier"
-
-#~ msgid "Basic Info"
-#~ msgstr "Informations de base"
 
 #~ msgid "Mr."
 #~ msgstr "Mr."
@@ -16465,12 +16814,6 @@ msgstr "Moins d'options"
 #~ msgid "Prof."
 #~ msgstr "Prof."
 
-#~ msgid "Birthday"
-#~ msgstr "Anniversaire"
-
-#~ msgid "Marital Status"
-#~ msgstr "État civil"
-
 #~ msgid "Married"
 #~ msgstr "Marié"
 
@@ -16479,84 +16822,6 @@ msgstr "Moins d'options"
 
 #~ msgid "Separated"
 #~ msgstr "Séparé"
-
-#~ msgid "Group"
-#~ msgstr "Groupe"
-
-#~ msgid "Contact Info"
-#~ msgstr "Informations de contact"
-
-#~ msgid "Date Added"
-#~ msgstr "Date ajoutée"
-
-#~ msgid "Name and Location"
-#~ msgstr "Nom et lieu"
-
-#~ msgid "Phone and Email"
-#~ msgstr "Téléphone et Email"
-
-#~ msgid "Age"
-#~ msgstr "Âge"
-
-#~ msgid "Logins"
-#~ msgstr "Identifiants"
-
-#~ msgid "Listings Viewed"
-#~ msgstr "Annonces vues"
-
-#~ msgid "Last Login Date"
-#~ msgstr "Date de dernière connexion"
-
-#~ msgid "Request Type"
-#~ msgstr "Type de demande"
-
-#~ msgid "Built-up Area"
-#~ msgstr "Zone bâtie"
-
-#~ msgid "Ticket ID"
-#~ msgstr "Ticket ID"
-
-#~ msgid "CC"
-#~ msgstr "CC"
-
-#~ msgid "Place"
-#~ msgstr "Endroit"
-
-#~ msgid "Setup a Reminder"
-#~ msgstr "Configurer un rappel"
-
-#~ msgid "Share Options"
-#~ msgstr "Options de partage"
-
-#~ msgid "Franchise Share"
-#~ msgstr "Part de franchise"
-
-#~ msgid "Page Title"
-#~ msgstr "Titre de la page"
-
-#~ msgid "Neighborhood Title"
-#~ msgstr "Titre du voisinage"
-
-#~ msgid "Max Adults"
-#~ msgstr "Max Adultes"
-
-#~ msgid "Max Children"
-#~ msgstr "Max Enfants"
-
-#~ msgid "Smoking"
-#~ msgstr "Fumeur"
-
-#~ msgid "Security Deposit"
-#~ msgstr "Dépôt de garantie"
-
-#~ msgid "Comments"
-#~ msgstr "Commentaires"
-
-#~ msgid "Pet Policy Name"
-#~ msgstr "Nom Politique Concernant les Animaux"
-
-#~ msgid "Pet Policy Term"
-#~ msgstr "Terme Politique Concernant les Animaux"
 
 #~ msgid "Annual Rent"
 #~ msgstr "Loyer annuel"
@@ -16950,12 +17215,6 @@ msgstr "Moins d'options"
 
 #~ msgid "Office MLSID"
 #~ msgstr "Bureau MLSID"
-
-#~ msgid "Office Name"
-#~ msgstr "Nom Bureau"
-
-#~ msgid "Office Phone"
-#~ msgstr "Telephone Bureau"
 
 #~ msgid "Long Term"
 #~ msgstr "Long terme"

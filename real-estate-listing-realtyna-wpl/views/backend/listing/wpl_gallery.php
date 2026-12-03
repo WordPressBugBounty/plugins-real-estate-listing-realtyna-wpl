@@ -133,7 +133,15 @@ class wpl_listing_controller extends wpl_controller
         {
             $link = trim($link ?? '', ',; ');
             if(trim($link) == '') continue;
-            
+
+            // Only accept http(s) image URLs; reject javascript:, data:, and other schemes
+            $scheme = strtolower((string) parse_url($link, PHP_URL_SCHEME));
+            if(!in_array($scheme, array('http', 'https'), true)) continue;
+
+            // The link is printed in src/content attributes; esc_url_raw drops quotes and angle brackets
+            $link = esc_url_raw($link, array('http', 'https'));
+            if($link === '') continue;
+
             // get item category with first index
             $index = floatval(wpl_items::get_maximum_index($pid, $type, $kind, $category))+1.00;
             $name = 'external_image'.$index;

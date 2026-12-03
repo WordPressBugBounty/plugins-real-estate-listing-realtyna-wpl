@@ -543,7 +543,7 @@ elseif($type == 'url' and !$done_this) //////////////////////////// URL ////////
 		$urls_list = array();
 		foreach(wpl_render::render_url($value) as $url)
 		{
-			$urls_list[] = '<a href="' . $url . '" target="' . $target . '">' . $title . '</a>';
+			$urls_list[] = '<a href="' . wpl_esc::return_url($url) . '" target="' . wpl_esc::return_attr($target) . '">' . wpl_esc::return_html($title) . '</a>';
 		}
 
 		$return['value'] = implode(', ', $urls_list);

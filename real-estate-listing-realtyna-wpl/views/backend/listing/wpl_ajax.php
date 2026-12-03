@@ -274,6 +274,13 @@ class wpl_listing_controller extends wpl_controller
 		$parent_id = $this->assert_can_edit_property(wpl_request::getVar('item_id', 0));
         $item_type = wpl_request::getVar('item_type', '');
         $item_cat = wpl_request::getVar('item_cat', '');
+
+        /** media items have their own handlers with their own checks; this generic save must not create them **/
+        if(in_array(strtolower(trim((string) $item_type)), array('gallery', 'video', 'attachment'), true))
+        {
+            $this->response(array('success'=>0, 'message'=>wpl_esc::return_html_t('This item type cannot be saved here.'), 'data'=>NULL));
+        }
+
         $item_name = wpl_request::getVar('value', '');
         $item_extra1 = wpl_request::getVar('item_extra1', '');
         $item_extra2 = wpl_request::getVar('item_extra2', '');

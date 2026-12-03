@@ -62,7 +62,7 @@ foreach($this->wpl_properties as $key=>$property)
                 if(isset($image->item_cat) and $image->item_cat != 'external') $image_url = wpl_images::create_gallery_image($image_width, $image_height, $params);
                 else $image_url = $image->item_extra3;
 
-				wpl_esc::e('<a href="'.$property['property_link'].'"><img itemprop="image" id="wpl_gallery_image'.$property_id .'_'.$i.'" src="'.$image_url.'" class="wpl_gallery_image" width="'.$image_width.'" height="'.$image_height.'" style="width: '.$image_width.'px; height: '.$image_height.'px;" alt="'.$image_alt.'" title="'.$image_alt.'" /></a>');
+				wpl_esc::e('<a href="'.wpl_esc::return_url($property['property_link']).'"><img itemprop="image" id="wpl_gallery_image'.$property_id .'_'.$i.'" src="'.wpl_esc::return_url($image_url).'" class="wpl_gallery_image" width="'.$image_width.'" height="'.$image_height.'" style="width: '.$image_width.'px; height: '.$image_height.'px;" alt="'.wpl_esc::return_attr($image_alt).'" title="'.wpl_esc::return_attr($image_alt).'" /></a>');
                 $i++;
 			}
 			else

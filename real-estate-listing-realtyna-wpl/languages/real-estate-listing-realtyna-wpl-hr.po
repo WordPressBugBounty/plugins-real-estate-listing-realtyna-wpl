@@ -1304,9 +1304,8 @@ msgstr "Kontaktiraj Agenta"
 
 #: _ADDONS/CRM/wp-content/plugins/real-estate-listing-realtyna-wpl/views/activities/crm_form/tmpl/default.php:15
 #: _ADDONS/CRM/wp-content/plugins/real-estate-listing-realtyna-wpl/views/frontend/addon_crm/tmpl/form.php:11
-#, fuzzy
 msgid "Request Details"
-msgstr "Više Podataka"
+msgstr "Detalji zahtjeva"
 
 #: _ADDONS/CRM/wp-content/plugins/real-estate-listing-realtyna-wpl/views/activities/crm_form/tmpl/default.php:39
 #: _ADDONS/CRM/wp-content/plugins/real-estate-listing-realtyna-wpl/views/frontend/addon_crm/tmpl/form.php:39
@@ -1725,13 +1724,12 @@ msgstr "Vlasnici"
 #: _ADDONS/PRO/wp-content/plugins/real-estate-listing-realtyna-wpl/views/backend/log_manager/tmpl/default.php:78
 #: _ADDONS/PRO/wp-content/plugins/real-estate-listing-realtyna-wpl/views/backend/log_manager/tmpl/default.php:90
 msgid "Priority"
-msgstr ""
+msgstr "Prioritet"
 
 #: _ADDONS/CRM/wp-content/plugins/real-estate-listing-realtyna-wpl/views/frontend/addon_crm/tmpl/assets/details/tickets.php:73
 #: _ADDONS/MLS/wp-content/plugins/real-estate-listing-realtyna-wpl/widgets/mls_disclaimer/form.php:28
-#, fuzzy
 msgid "Last Update"
-msgstr "Ažuriranje"
+msgstr "Zadnje ažuriranje"
 
 #: _ADDONS/CRM/wp-content/plugins/real-estate-listing-realtyna-wpl/views/frontend/addon_crm/tmpl/assets/events/js.php:42
 #, fuzzy
@@ -5817,9 +5815,8 @@ msgstr "Dodatna Cijena"
 #: _ADDONS/booking/wp-content/plugins/real-estate-listing-realtyna-wpl/libraries/dbst_show/addon_booking.php:13
 #: _ADDONS/booking/wp-content/plugins/real-estate-listing-realtyna-wpl/views/frontend/addon_booking/tmpl/default.php:97
 #: _ADDONS/booking/wp-content/plugins/real-estate-listing-realtyna-wpl/views/frontend/addon_booking/tmpl/default.php:202
-#, fuzzy
 msgid "Cancellation Policy"
-msgstr "Uvjeti za kućne ljubimce"
+msgstr "Pravila otkazivanja"
 
 #: _ADDONS/booking/wp-content/plugins/real-estate-listing-realtyna-wpl/libraries/dbst_show/addon_booking.php:13
 #: _ADDONS/booking/wp-content/plugins/real-estate-listing-realtyna-wpl/libraries/settings_form/addon_booking.php:29
@@ -6237,7 +6234,7 @@ msgstr "Checkout"
 
 #: _ADDONS/booking/wp-content/plugins/real-estate-listing-realtyna-wpl/views/frontend/addon_booking/tmpl/default.php:206
 msgid "House Rules"
-msgstr ""
+msgstr "Kućni red"
 
 #: _ADDONS/booking/wp-content/plugins/real-estate-listing-realtyna-wpl/views/frontend/addon_booking/tmpl/scripts/js.php:31
 #, fuzzy
@@ -7414,8 +7411,6 @@ msgstr "Zemljopisna dužina"
 
 #: _ADDONS/facebook/wp-content/plugins/real-estate-listing-realtyna-wpl/views/backend/addon_facebook/tmpl/dashboard.php:130
 #: libraries/rest_api/src/models/core/Settings/SettingBuilder.php:255
-#, fuzzy
-#| msgid "Neighborhood"
 msgid "Neighborhood"
 msgstr "Susjedstvo"
 
@@ -9490,9 +9485,8 @@ msgstr "Vrsta oglasa"
 
 #: _ADDONS/review/wp-content/plugins/real-estate-listing-realtyna-wpl/views/activities/review/form.php:18
 #: _ADDONS/yelp/wp-content/plugins/real-estate-listing-realtyna-wpl/views/activities/yelp/form.php:16
-#, fuzzy
 msgid "Rating"
-msgstr "Čekanje"
+msgstr "Ocjena"
 
 #: _ADDONS/review/wp-content/plugins/real-estate-listing-realtyna-wpl/views/activities/review/form.php:26
 #: _ADDONS/review/wp-content/plugins/real-estate-listing-realtyna-wpl/views/backend/addon_review/tmpl/reviews.php:45
@@ -10039,14 +10033,12 @@ msgid "10 PM"
 msgstr ""
 
 #: _ADDONS/showing_scheduler/wp-content/plugins/real-estate-listing-realtyna-wpl/views/activities/showing_scheduler/form.php:25
-#, fuzzy
 msgid "Start Time"
-msgstr "Datum Početka"
+msgstr "Vrijeme početka"
 
 #: _ADDONS/showing_scheduler/wp-content/plugins/real-estate-listing-realtyna-wpl/views/activities/showing_scheduler/form.php:33
-#, fuzzy
 msgid "End Time"
-msgstr "Dodaj Novi Vremenski Period"
+msgstr "Vrijeme završetka"
 
 # to check
 #: _ADDONS/showing_scheduler/wp-content/plugins/real-estate-listing-realtyna-wpl/views/activities/showing_scheduler/form.php:41
@@ -10127,15 +10119,13 @@ msgstr "Nekretnina"
 
 #: _ADDONS/showing_scheduler/wp-content/plugins/real-estate-listing-realtyna-wpl/views/backend/addon_showing_scheduler/tmpl/default.php:86
 #: _ADDONS/showing_scheduler/wp-content/plugins/real-estate-listing-realtyna-wpl/views/backend/addon_showing_scheduler/tmpl/default.php:100
-#, fuzzy
 msgid "Date"
-msgstr "Datum Završetka"
+msgstr "Datum"
 
 #: _ADDONS/showing_scheduler/wp-content/plugins/real-estate-listing-realtyna-wpl/views/backend/addon_showing_scheduler/tmpl/default.php:87
 #: _ADDONS/showing_scheduler/wp-content/plugins/real-estate-listing-realtyna-wpl/views/backend/addon_showing_scheduler/tmpl/default.php:101
-#, fuzzy
 msgid "Time"
-msgstr "Dodaj Novi Vremenski Period"
+msgstr "Vrijeme"
 
 #: _ADDONS/showing_scheduler/wp-content/plugins/real-estate-listing-realtyna-wpl/views/backend/addon_showing_scheduler/tmpl/default.php:139
 #, fuzzy
@@ -10404,7 +10394,7 @@ msgstr "Noći"
 
 #: _ADDONS/yelp/wp-content/plugins/real-estate-listing-realtyna-wpl/views/activities/yelp/form.php:50
 msgid "Pets"
-msgstr ""
+msgstr "Kućni ljubimci"
 
 #: _ADDONS/yelp/wp-content/plugins/real-estate-listing-realtyna-wpl/views/activities/yelp/form.php:51
 msgid "Professional Services"
@@ -12571,10 +12561,8 @@ msgstr "Spavaće sobe"
 
 #: libraries/property.php:1297 libraries/property/finalize.php:484
 #: libraries/rest_api/src/models/core/Settings/SettingBuilder.php:253
-#, fuzzy
-#| msgid "Bathroom"
 msgid "Bathrooms"
-msgstr "Kupatilo"
+msgstr "Kupaonice"
 
 #: libraries/rest_api/src/models/core/Properties/Properties.php:107
 #: libraries/rest_api/src/models/core/Properties/Properties.php:113
@@ -16307,6 +16295,682 @@ msgstr "Više opcija"
 msgid "Fewer options"
 msgstr "Više opcija"
 
+#: languages/wpl-dbst-strings.php:15
+msgid "About"
+msgstr "O meni"
+
+#: languages/wpl-dbst-strings.php:16
+msgid "Addon Calendar"
+msgstr "Dodatak Kalendar"
+
+#: languages/wpl-dbst-strings.php:17
+msgid "Add On Video"
+msgstr "Video"
+
+#: languages/wpl-dbst-strings.php:18
+msgid "Addon Video"
+msgstr "Dodatak za Videozapise"
+
+#: languages/wpl-dbst-strings.php:19
+msgid "Address Location"
+msgstr "Adresa Lokacije"
+
+#: languages/wpl-dbst-strings.php:20
+msgid "Address Map"
+msgstr "Karta adrese"
+
+#: languages/wpl-dbst-strings.php:21
+msgid "Age"
+msgstr "Dob"
+
+#: languages/wpl-dbst-strings.php:22
+msgid "Agent Name"
+msgstr "Ime agenta"
+
+#: languages/wpl-dbst-strings.php:23
+msgid "Age of Listing"
+msgstr "Starost oglasa"
+
+#: languages/wpl-dbst-strings.php:24
+msgid "Age Of Listing"
+msgstr "Starost oglasa"
+
+#: languages/wpl-dbst-strings.php:25
+msgid "Airport"
+msgstr "Zračna luka"
+
+#: languages/wpl-dbst-strings.php:26
+msgid "Alias / Permalink"
+msgstr "Alias / Permalink"
+
+#: languages/wpl-dbst-strings.php:28
+msgid "Attachments"
+msgstr "Prilozi"
+
+#: languages/wpl-dbst-strings.php:30
+msgid "Basement"
+msgstr "Podrum"
+
+#: languages/wpl-dbst-strings.php:31
+msgid "Basic Details"
+msgstr "Osnovni podaci"
+
+#: languages/wpl-dbst-strings.php:32
+msgid "Basic Info"
+msgstr "Osnovne informacije"
+
+#: languages/wpl-dbst-strings.php:34
+msgid "Beach"
+msgstr "Plaža"
+
+#: languages/wpl-dbst-strings.php:36
+msgid "Birthday"
+msgstr "Datum rođenja"
+
+#: languages/wpl-dbst-strings.php:38
+msgid "Building Name"
+msgstr "Naziv zgrade"
+
+#: languages/wpl-dbst-strings.php:39
+msgid "Built-up Area"
+msgstr "Izgrađena površina"
+
+#: languages/wpl-dbst-strings.php:40
+msgid "Built Up Area"
+msgstr "Izgrađena površina"
+
+#: languages/wpl-dbst-strings.php:41
+msgid "Built Year"
+msgstr "Godina izgradnje"
+
+#: languages/wpl-dbst-strings.php:42
+msgid "Bus Station"
+msgstr "Autobusna stanica"
+
+#: languages/wpl-dbst-strings.php:43
+msgid "Calendar Addon"
+msgstr "Dodatak za Kalendar"
+
+#: languages/wpl-dbst-strings.php:46
+msgid "CC"
+msgstr "CC"
+
+#: languages/wpl-dbst-strings.php:47
+msgid "CD Player"
+msgstr "CD Player"
+
+#: languages/wpl-dbst-strings.php:48
+msgid "Cinema"
+msgstr "Kino"
+
+#: languages/wpl-dbst-strings.php:49
+msgid "Cleaning Service"
+msgstr "Usluga čišćenja"
+
+#: languages/wpl-dbst-strings.php:50
+msgid "Coffee Shop"
+msgstr "Kafić"
+
+#: languages/wpl-dbst-strings.php:52
+msgid "Comments"
+msgstr "Komentari"
+
+#: languages/wpl-dbst-strings.php:53
+msgid "Company Address"
+msgstr "Adresa Tvrtke"
+
+#: languages/wpl-dbst-strings.php:54
+msgid "Company Data"
+msgstr "Podaci o Tvrtci"
+
+#: languages/wpl-dbst-strings.php:55
+msgid "Company Logo"
+msgstr "Logo Tvrtke"
+
+#: languages/wpl-dbst-strings.php:56
+msgid "Company Name"
+msgstr "Naziv tvrtke"
+
+#: languages/wpl-dbst-strings.php:57
+msgid "Complex Addon"
+msgstr "Dodatak za Kompleks"
+
+#: languages/wpl-dbst-strings.php:58
+msgid "Complex Description"
+msgstr "Opis Kompleksa"
+
+#: languages/wpl-dbst-strings.php:59
+msgid "Complex Page Title"
+msgstr "Naslov stranice kompleksa"
+
+#: languages/wpl-dbst-strings.php:60
+msgid "Complex Title"
+msgstr "Naziv Kompleksa"
+
+#: languages/wpl-dbst-strings.php:61
+msgid "Construnction Stage"
+msgstr "Faza Gradnje"
+
+#: languages/wpl-dbst-strings.php:63
+msgid "Contact Info"
+msgstr "Kontakt podaci"
+
+#: languages/wpl-dbst-strings.php:64
+msgid "Contact information"
+msgstr "Kontakt Podaci"
+
+#: languages/wpl-dbst-strings.php:66
+msgid "Cooling System"
+msgstr "Hlađenje"
+
+#: languages/wpl-dbst-strings.php:68
+msgid "Date Added"
+msgstr "Datum dodavanja"
+
+#: languages/wpl-dbst-strings.php:69
+msgid "Days On Market"
+msgstr "Dana na tržištu"
+
+#: languages/wpl-dbst-strings.php:71
+msgid "Description Meta Data"
+msgstr "Opis Meta Data"
+
+#: languages/wpl-dbst-strings.php:73
+msgid "Dishes"
+msgstr "Posuđe"
+
+#: languages/wpl-dbst-strings.php:74
+msgid "Dishwasher"
+msgstr "Perilica posuđa"
+
+#: languages/wpl-dbst-strings.php:75
+msgid "Edit Date"
+msgstr "Datum izmjene"
+
+#: languages/wpl-dbst-strings.php:76
+msgid "Elevator"
+msgstr "Lift"
+
+#: languages/wpl-dbst-strings.php:80
+msgid "Energy Tag Value"
+msgstr "Oznaka Energetskog Razreda"
+
+#: languages/wpl-dbst-strings.php:81
+msgid "Events"
+msgstr "Događaji"
+
+#: languages/wpl-dbst-strings.php:82
+msgid "Extra 1"
+msgstr "Dodatno 1"
+
+#: languages/wpl-dbst-strings.php:83
+msgid "Extra 2"
+msgstr "Dodatno 2"
+
+#: languages/wpl-dbst-strings.php:84
+msgid "Extra 3"
+msgstr "Dodatno 3"
+
+#: languages/wpl-dbst-strings.php:85
+msgid "Extra 4"
+msgstr "Dodatno 4"
+
+#: languages/wpl-dbst-strings.php:86
+msgid "Extra 5"
+msgstr "Dodatno 5"
+
+#: languages/wpl-dbst-strings.php:87
+msgid "Fax"
+msgstr "Fax"
+
+#: languages/wpl-dbst-strings.php:90
+msgid "Fence"
+msgstr "Ograda"
+
+#: languages/wpl-dbst-strings.php:92
+msgid "Finalize Date"
+msgstr "Datum završetka"
+
+#: languages/wpl-dbst-strings.php:93
+msgid "Fireplace"
+msgstr "Kamin"
+
+#: languages/wpl-dbst-strings.php:95
+msgid "Floor Number"
+msgstr "Kat"
+
+#: languages/wpl-dbst-strings.php:97
+msgid "Franchise Share"
+msgstr "Dijeljenje franšize"
+
+#: languages/wpl-dbst-strings.php:98
+msgid "Furnished"
+msgstr "Namješteno"
+
+#: languages/wpl-dbst-strings.php:99
+msgid "Gallery"
+msgstr "Galerija"
+
+#: languages/wpl-dbst-strings.php:100
+msgid "Garden"
+msgstr "Vrt"
+
+#: languages/wpl-dbst-strings.php:101
+msgid "Gender"
+msgstr "Spol"
+
+#: languages/wpl-dbst-strings.php:103
+msgid "Group"
+msgstr "Grupa"
+
+#: languages/wpl-dbst-strings.php:104
+msgid "Gymnasium"
+msgstr "Teretana"
+
+#: languages/wpl-dbst-strings.php:105
+msgid "Hair Dryer"
+msgstr "Sušilo za kosu"
+
+#: languages/wpl-dbst-strings.php:106
+msgid "Half Bathrooms"
+msgstr "WC-i"
+
+#: languages/wpl-dbst-strings.php:107
+msgid "Heating System"
+msgstr "Grijanje"
+
+#: languages/wpl-dbst-strings.php:108
+msgid "High Ceiling"
+msgstr "Visoki strop"
+
+#: languages/wpl-dbst-strings.php:109
+msgid "Hospital"
+msgstr "Bolnica"
+
+#: languages/wpl-dbst-strings.php:110
+msgid "Hot Offer"
+msgstr "Posebna Ponuda"
+
+#: languages/wpl-dbst-strings.php:111
+msgid "Hot Tub"
+msgstr "Hidromasažna kada"
+
+#: languages/wpl-dbst-strings.php:114
+msgid "Image Gallery"
+msgstr "Galerija slika"
+
+#: languages/wpl-dbst-strings.php:115
+msgid "Importer Addon"
+msgstr "Dodatak za uvoz"
+
+#: languages/wpl-dbst-strings.php:116
+msgid "Internet"
+msgstr "Internet"
+
+#: languages/wpl-dbst-strings.php:117
+msgid "Iron"
+msgstr "Glačalo"
+
+#: languages/wpl-dbst-strings.php:118
+msgid "Jacuzzi"
+msgstr "Hidromasažna kada"
+
+#: languages/wpl-dbst-strings.php:119
+msgid "Kitchen"
+msgstr "Kuhinja"
+
+#: languages/wpl-dbst-strings.php:120
+msgid "Last Login Date"
+msgstr "Datum zadnje prijave"
+
+#: languages/wpl-dbst-strings.php:123
+msgid "Last Visit Date"
+msgstr "Datum zadnjeg posjeta"
+
+#: languages/wpl-dbst-strings.php:125
+msgid "List Date"
+msgstr "Datum Objave"
+
+#: languages/wpl-dbst-strings.php:127
+msgid "Listing Setting"
+msgstr "Postavke Oglasa"
+
+#: languages/wpl-dbst-strings.php:128
+msgid "Listings Viewed"
+msgstr "Pregledani oglasi"
+
+#: languages/wpl-dbst-strings.php:132
+msgid "Logins"
+msgstr "Prijave"
+
+#: languages/wpl-dbst-strings.php:135
+msgid "Main Email"
+msgstr "Glavna e-pošta"
+
+#: languages/wpl-dbst-strings.php:136
+msgid "Main View"
+msgstr "Glavni pogled"
+
+#: languages/wpl-dbst-strings.php:138
+msgid "Marital Status"
+msgstr "Bračni status"
+
+#: languages/wpl-dbst-strings.php:139
+msgid "Max Adults"
+msgstr "Maks. odraslih"
+
+#: languages/wpl-dbst-strings.php:140
+msgid "Max Children"
+msgstr "Maks. djece"
+
+#: languages/wpl-dbst-strings.php:145
+msgid "Microwave"
+msgstr "Mikrovalna"
+
+#: languages/wpl-dbst-strings.php:146
+msgid "MLS Addon"
+msgstr "MLS Dodatak"
+
+#: languages/wpl-dbst-strings.php:147
+msgid "MLS Agent ID"
+msgstr "MLS ID agenta"
+
+#: languages/wpl-dbst-strings.php:148
+msgid "MLS Field"
+msgstr "MLS polje"
+
+#: languages/wpl-dbst-strings.php:149
+msgid "MLS On The Fly™"
+msgstr "MLS On The Fly™"
+
+#: languages/wpl-dbst-strings.php:150
+msgid "MLS Value"
+msgstr "MLS vrijednost"
+
+#: languages/wpl-dbst-strings.php:152
+msgid "Modification Timestamp"
+msgstr "Vrijeme izmjene"
+
+#: languages/wpl-dbst-strings.php:154
+msgid "Name and Location"
+msgstr "Naziv i lokacija"
+
+#: languages/wpl-dbst-strings.php:156
+msgid "Neighborhoods Addon"
+msgstr "Dodatak Susjedstva"
+
+#: languages/wpl-dbst-strings.php:157
+msgid "Neighborhood Title"
+msgstr "Naziv susjedstva"
+
+#: languages/wpl-dbst-strings.php:158
+msgid "Office Email"
+msgstr "E-pošta ureda"
+
+#: languages/wpl-dbst-strings.php:159
+msgid "Office Id"
+msgstr "ID ureda"
+
+#: languages/wpl-dbst-strings.php:160
+msgid "Office Logo"
+msgstr "Logotip ureda"
+
+#: languages/wpl-dbst-strings.php:161
+msgid "Office Name"
+msgstr "Naziv ureda"
+
+#: languages/wpl-dbst-strings.php:162
+msgid "Office Phone"
+msgstr "Telefon ureda"
+
+#: languages/wpl-dbst-strings.php:163
+msgid "Open House"
+msgstr "Dani Otvorenih Vrata"
+
+#: languages/wpl-dbst-strings.php:164
+msgid "Open House Dates"
+msgstr "Datum Dana Otvorenih Vrata"
+
+#: languages/wpl-dbst-strings.php:165
+msgid "Open Houses Dates"
+msgstr "Datumi otvorenih vrata"
+
+#: languages/wpl-dbst-strings.php:167
+msgid "Oven"
+msgstr "Pećnica"
+
+#: languages/wpl-dbst-strings.php:168
+msgid "Page Title"
+msgstr "Naziv Stranice"
+
+#: languages/wpl-dbst-strings.php:170
+msgid "Park"
+msgstr "Park"
+
+#: languages/wpl-dbst-strings.php:172
+msgid "Patio"
+msgstr "Otvoreno Dvorište"
+
+#: languages/wpl-dbst-strings.php:173
+msgid "Personal Data"
+msgstr "Osobni Podaci"
+
+#: languages/wpl-dbst-strings.php:175
+msgid "Pet Policy Name"
+msgstr "Naziv pravila za ljubimce"
+
+#: languages/wpl-dbst-strings.php:176
+msgid "Pet Policy Term"
+msgstr "Uvjeti pravila za ljubimce"
+
+#: languages/wpl-dbst-strings.php:179
+msgid "Phone and Email"
+msgstr "Telefon i e-pošta"
+
+#: languages/wpl-dbst-strings.php:180
+msgid "Place"
+msgstr "Mjesto"
+
+#: languages/wpl-dbst-strings.php:187
+msgid "Property Page Title"
+msgstr "Naziv stranice Nekretnine"
+
+#: languages/wpl-dbst-strings.php:188
+msgid "Property Title"
+msgstr "Naziv Nekretnine"
+
+#: languages/wpl-dbst-strings.php:191
+msgid "Record ID"
+msgstr "ID zapisa"
+
+#: languages/wpl-dbst-strings.php:192
+msgid "Ref ID"
+msgstr "Referentni ID"
+
+#: languages/wpl-dbst-strings.php:193
+msgid "Refrigerator"
+msgstr "Hladnjak"
+
+#: languages/wpl-dbst-strings.php:194
+msgid "Reminders"
+msgstr "Podsjetnici"
+
+#: languages/wpl-dbst-strings.php:196
+msgid "Requests"
+msgstr "Zahtjevi"
+
+#: languages/wpl-dbst-strings.php:197
+msgid "Request Type"
+msgstr "Vrsta zahtjeva"
+
+#: languages/wpl-dbst-strings.php:198
+msgid "Roof Deck"
+msgstr "Krovna terasa"
+
+#: languages/wpl-dbst-strings.php:200
+msgid "Rooms and Sizes"
+msgstr "Prostorije i veličine"
+
+#: languages/wpl-dbst-strings.php:201
+msgid "Rooms And Sizes"
+msgstr "Prostorije i površine"
+
+#: languages/wpl-dbst-strings.php:202
+msgid "Satelite"
+msgstr "Satelitska"
+
+#: languages/wpl-dbst-strings.php:205
+msgid "Secondary Email"
+msgstr "Sekundarni Email"
+
+#: languages/wpl-dbst-strings.php:206
+msgid "Second View"
+msgstr "Drugi pogled"
+
+#: languages/wpl-dbst-strings.php:207
+msgid "Security"
+msgstr "Sigurnost"
+
+#: languages/wpl-dbst-strings.php:208
+msgid "Security Deposit"
+msgstr "Sigurnosni polog"
+
+#: languages/wpl-dbst-strings.php:209
+msgid "Setup a Reminder"
+msgstr "Postavi podsjetnik"
+
+#: languages/wpl-dbst-strings.php:210
+msgid "Sex"
+msgstr "Spol"
+
+#: languages/wpl-dbst-strings.php:211
+msgid "Share Options"
+msgstr "Opcije dijeljenja"
+
+#: languages/wpl-dbst-strings.php:212
+msgid "Shopping Center"
+msgstr "Trgovački centar"
+
+#: languages/wpl-dbst-strings.php:213
+msgid "Show Address?"
+msgstr "Prikaži Adresu?"
+
+#: languages/wpl-dbst-strings.php:214
+msgid "Show Marker/Pin?"
+msgstr "Prikaži oznaku?"
+
+#: languages/wpl-dbst-strings.php:215
+msgid "Smoking"
+msgstr "Pušenje"
+
+#: languages/wpl-dbst-strings.php:216
+msgid "Specialties"
+msgstr "Specijalnosti"
+
+#: languages/wpl-dbst-strings.php:217
+msgid "Square Footage"
+msgstr "Kvadratura"
+
+#: languages/wpl-dbst-strings.php:220
+msgid "Steam"
+msgstr "Sauna"
+
+#: languages/wpl-dbst-strings.php:222
+msgid "Stove"
+msgstr "Štednjak/Ploča za kuhanje"
+
+#: languages/wpl-dbst-strings.php:224
+msgid "Street Number"
+msgstr "Kućni Broj"
+
+#: languages/wpl-dbst-strings.php:225
+msgid "Street Suffix"
+msgstr "Sufiks ulice"
+
+#: languages/wpl-dbst-strings.php:227
+msgid "Suggestion Search"
+msgstr "Prijedlozi pretrage"
+
+#: languages/wpl-dbst-strings.php:228
+msgid "Swimming Pool"
+msgstr "Bazen"
+
+#: languages/wpl-dbst-strings.php:229
+msgid "System Appliances"
+msgstr "Uređaji Sustava"
+
+#: languages/wpl-dbst-strings.php:230
+msgid "System Features"
+msgstr "Značajke Sustava"
+
+#: languages/wpl-dbst-strings.php:231
+msgid "System Neighborhoods"
+msgstr "Sustav Četvrti"
+
+#: languages/wpl-dbst-strings.php:232
+msgid "System Users"
+msgstr "Korisnici Sustava"
+
+#: languages/wpl-dbst-strings.php:234
+msgid "Telephone"
+msgstr "Telefon"
+
+#: languages/wpl-dbst-strings.php:236
+msgid "Third View"
+msgstr "Treći pogled"
+
+#: languages/wpl-dbst-strings.php:237
+msgid "Ticket ID"
+msgstr "ID zahtjeva"
+
+#: languages/wpl-dbst-strings.php:238
+msgid "Ticket Posts"
+msgstr "Poruke zahtjeva"
+
+#: languages/wpl-dbst-strings.php:239
+msgid "Tickets"
+msgstr "Zahtjevi za podršku"
+
+#: languages/wpl-dbst-strings.php:242
+msgid "Towels"
+msgstr "Ručnici"
+
+#: languages/wpl-dbst-strings.php:243
+msgid "Train Station"
+msgstr "Željeznički kolodvor"
+
+#: languages/wpl-dbst-strings.php:244
+msgid "TV"
+msgstr "TV"
+
+#: languages/wpl-dbst-strings.php:250
+msgid "Washing Machine"
+msgstr "Perilica rublja"
+
+#: languages/wpl-dbst-strings.php:251
+msgid "Website"
+msgstr "Web stranica"
+
+#: languages/wpl-dbst-strings.php:252
+msgid "Year Built"
+msgstr "Godina izgradnje"
+
+#: languages/wpl-dbst-strings.php:253
+msgid "Zillow Home Value Widget"
+msgstr "Zillow widget vrijednosti doma"
+
+#: languages/wpl-dbst-strings.php:254
+msgid "Zillow Rental Value Widget"
+msgstr "Zillow widget vrijednosti najma"
+
+#: languages/wpl-dbst-strings.php:255
+msgid "Zillow Screen Name"
+msgstr "Zillow korisničko ime"
+
+#: languages/wpl-dbst-strings.php:256
+msgid "Zipcode"
+msgstr "Poštanski broj"
+
 #, fuzzy
 #~ msgid "Field Name"
 #~ msgstr "Puno Ime"
@@ -16447,10 +17111,6 @@ msgstr "Više opcija"
 #~ msgstr "Kupatila"
 
 #, fuzzy
-#~ msgid "Year Built"
-#~ msgstr "Spremno/izgrađeno"
-
-#, fuzzy
 #~| msgid "Before"
 #~ msgid "beforeLoad"
 #~ msgstr "Prije"
@@ -16465,9 +17125,6 @@ msgstr "Više opcija"
 
 #~ msgid "Property Rooms"
 #~ msgstr "Prostorije Nekretnine"
-
-#~ msgid "Attachments"
-#~ msgstr "Prilozi"
 
 #~ msgid "Agent Info"
 #~ msgstr "Informacije o Agentu"
@@ -16584,47 +17241,6 @@ msgstr "Više opcija"
 #~ msgid "Office"
 #~ msgstr "Ured"
 
-#~ msgid "Basic Details"
-#~ msgstr "Osnovni podaci"
-
-#~ msgid "Address Map"
-#~ msgstr "Podaci o Adresi"
-
-#~ msgid "Image Gallery"
-#~ msgstr "Galerija slika"
-
-# to check
-#, fuzzy
-#~| msgid "Specificable"
-#~ msgid "Specialties"
-#~ msgstr "Odredivo"
-
-#~ msgid "MLS Addon"
-#~ msgstr "MLS Dodatak"
-
-#~ msgid "Importer Addon"
-#~ msgstr "Dodatak za uvoz"
-
-#~ msgid "Calendar Addon"
-#~ msgstr "Dodatak za Kalendar"
-
-#, fuzzy
-#~ msgid "Requests"
-#~ msgstr "Više Podataka"
-
-#, fuzzy
-#~ msgid "Events"
-#~ msgstr "Agenti"
-
-#~ msgid "Listing Setting"
-#~ msgstr "Postavke Oglasa"
-
-#~ msgid "Ref ID"
-#~ msgstr "Referentni ID"
-
-#~ msgid "Garden"
-#~ msgstr "Vrt"
-
 #~ msgid "Sea"
 #~ msgstr "More"
 
@@ -16632,11 +17248,6 @@ msgstr "Više opcija"
 #~| msgid "Bathrooms"
 #~ msgid "Baths Full"
 #~ msgstr "Kupatila"
-
-#, fuzzy
-#~| msgid "Share on Facebook"
-#~ msgid "Square Footage"
-#~ msgstr "Podijeli na Facebooku"
 
 #~ msgid "Per Year"
 #~ msgstr "Godišnje"
@@ -16649,70 +17260,9 @@ msgstr "Više opcija"
 #~ msgid "Baths Half"
 #~ msgstr "Kupatila"
 
-# to check
-#~ msgid "List Date"
-#~ msgstr "Datum Objave"
-
-#~ msgid "Alias / Permalink"
-#~ msgstr "Alias / Permalink"
-
-#~ msgid "Address Location"
-#~ msgstr "Adresa Lokacije"
-
-# To check
-#~ msgid "Street Number"
-#~ msgstr "Kućni Broj"
-
-#, fuzzy
-#~| msgid "Building Name"
-#~ msgid "Building Name"
-#~ msgstr "Naziv zgrade"
-
-#~ msgid "Floor Number"
-#~ msgstr "Broj Etaža"
-
-#~ msgid "Show Address?"
-#~ msgstr "Prikaži Adresu?"
-
-#, fuzzy
-#~| msgid "Street View"
-#~ msgid "Street Suffix"
-#~ msgstr "Prikaz Ulice"
-
-#, fuzzy
-#~ msgid "Show Marker/Pin?"
-#~ msgstr "Prikaži usporedbu"
-
 #, fuzzy
 #~ msgid "Inherit from global options"
 #~ msgstr "Ukloni s liste"
-
-#~ msgid "Zipcode"
-#~ msgstr "Poštanski broj"
-
-#~ msgid "Hospital"
-#~ msgstr "Bolnica"
-
-#~ msgid "Cinema"
-#~ msgstr "Kino"
-
-#~ msgid "Park"
-#~ msgstr "Park"
-
-#~ msgid "Beach"
-#~ msgstr "Plaža"
-
-#~ msgid "Coffee Shop"
-#~ msgstr "Caffee bar"
-
-#~ msgid "Airport"
-#~ msgstr "Zračna luka"
-
-#~ msgid "Bus Station"
-#~ msgstr "Autobusna stanica"
-
-#~ msgid "Train Station"
-#~ msgstr "Željeznički kolodvor"
 
 #~ msgid "School"
 #~ msgstr "Škola"
@@ -16731,9 +17281,6 @@ msgstr "Više opcija"
 
 #~ msgid "Tourist Site"
 #~ msgstr "Turistička atrakcija"
-
-#~ msgid "Heating System"
-#~ msgstr "Grijanje"
 
 #~ msgid "Split"
 #~ msgstr "Klima uređaj"
@@ -16768,21 +17315,6 @@ msgstr "Više opcija"
 #~ msgid "Baseboard"
 #~ msgstr "Nadzorna ploča"
 
-#~ msgid "Jacuzzi"
-#~ msgstr "Hidromasažna kada"
-
-#~ msgid "Elevator"
-#~ msgstr "Lift"
-
-#~ msgid "Cooling System"
-#~ msgstr "Hlađenje"
-
-#~ msgid "Basement"
-#~ msgstr "Podrum"
-
-#~ msgid "Fence"
-#~ msgstr "Ograda"
-
 #, fuzzy
 #~| msgid "Peru"
 #~ msgid "Pet"
@@ -16813,9 +17345,6 @@ msgstr "Više opcija"
 #~ msgid "Monthly pet fee"
 #~ msgstr "Mjesečno Plaćanje"
 
-#~ msgid "Kitchen"
-#~ msgstr "Kuhinja"
-
 #~ msgid "Fully Equipped"
 #~ msgstr "Potpuno opremljeno"
 
@@ -16824,27 +17353,6 @@ msgstr "Više opcija"
 
 #~ msgid "Not Equipped"
 #~ msgstr "Ne opremljeno"
-
-#~ msgid "Steam"
-#~ msgstr "Sauna"
-
-#~ msgid "Gymnasium"
-#~ msgstr "Teretana"
-
-#~ msgid "Fireplace"
-#~ msgstr "Kamin"
-
-#~ msgid "Patio"
-#~ msgstr "Otvoreno Dvorište"
-
-#~ msgid "Roof Deck"
-#~ msgstr "Krovna terasa"
-
-#~ msgid "High Ceiling"
-#~ msgstr "Visoki strop"
-
-#~ msgid "Furnished"
-#~ msgstr "Namješteno"
 
 #~ msgid "Fully Furnished"
 #~ msgstr "Potpuno namješteno"
@@ -16864,9 +17372,6 @@ msgstr "Više opcija"
 #~ msgid "Optional"
 #~ msgstr "Opcija"
 
-#~ msgid "Security"
-#~ msgstr "Sigurnost"
-
 #~ msgid "Watchman"
 #~ msgstr "Čuvar"
 
@@ -16882,32 +17387,10 @@ msgstr "Više opcija"
 #~ msgid "Cctv"
 #~ msgstr "Video nadzor (cctv)"
 
-#~ msgid "Refrigerator"
-#~ msgstr "Hladnjak"
-
 # Side by side
 # to check
 #~ msgid "Side By Side"
 #~ msgstr "Uporedo"
-
-# To check
-#~ msgid "Stove"
-#~ msgstr "Štednjak/Ploča za kuhanje"
-
-#~ msgid "Microwave"
-#~ msgstr "Mikrovalna"
-
-#~ msgid "Washing Machine"
-#~ msgstr "Perilica rublja"
-
-#~ msgid "TV"
-#~ msgstr "TV"
-
-#~ msgid "CD Player"
-#~ msgstr "CD Player"
-
-#~ msgid "Internet"
-#~ msgstr "Internet"
 
 #~ msgid "Exclusive"
 #~ msgstr "Ekskluzivno"
@@ -16918,151 +17401,11 @@ msgstr "Više opcija"
 #~ msgid "Wireless"
 #~ msgstr "Bežično"
 
-#~ msgid "Hair Dryer"
-#~ msgstr "Sušilo za kosu"
-
-#, fuzzy
-#~| msgid "Cleaning Service"
-#~ msgid "Cleaning Service"
-#~ msgstr "Servis za Čišćenje"
-
-#~ msgid "Oven"
-#~ msgstr "Pećnica"
-
-#~ msgid "Dishwasher"
-#~ msgstr "Perilica posuđa"
-
-#~ msgid "Dishes"
-#~ msgstr "Posuđe"
-
-#~ msgid "Telephone"
-#~ msgstr "Telefon"
-
-#~ msgid "Towels"
-#~ msgstr "Ručnici"
-
-#~ msgid "Hot Tub"
-#~ msgstr "Hot Tub"
-
-#~ msgid "Iron"
-#~ msgstr "Glačalo"
-
-#, fuzzy
-#~ msgid "Rooms and Sizes"
-#~ msgstr "Prostorije i površine"
-
-#~ msgid "Gallery"
-#~ msgstr "Galerija"
-
-#~ msgid "Description Meta Data"
-#~ msgstr "Opis Meta Data"
-
-#~ msgid "Property Page Title"
-#~ msgstr "Naziv stranice Nekretnine"
-
-# To check
-#~ msgid "Property Title"
-#~ msgstr "Naziv Nekretnine"
-
-# To check
-#~ msgid "Hot Offer"
-#~ msgstr "Posebna Ponuda"
-
-#~ msgid "Open House"
-#~ msgstr "Dani Otvorenih Vrata"
-
-#~ msgid "Open House Dates"
-#~ msgstr "Datum Dana Otvorenih Vrata"
-
-#~ msgid "Energy Tag Value"
-#~ msgstr "Oznaka Energetskog Razreda"
-
-#, fuzzy
-#~ msgid "Add On Video"
-#~ msgstr "Dodatak za Videozapise"
-
-#~ msgid "System Appliances"
-#~ msgstr "Uređaji Sustava"
-
-#~ msgid "System Features"
-#~ msgstr "Značajke Sustava"
-
-# to check
-#~ msgid "System Neighborhoods"
-#~ msgstr "Sustav Četvrti"
-
-#~ msgid "System Users"
-#~ msgstr "Korisnici Sustava"
-
-#, fuzzy
-#~ msgid "Neighborhoods Addon"
-#~ msgstr "Susjedstvo"
-
-#, fuzzy
-#~| msgid "Company Name"
-#~ msgid "Company Name"
-#~ msgstr "Naziv tvrtke"
-
-#~ msgid "Company Address"
-#~ msgstr "Adresa Tvrtke"
-
-#~ msgid "Website"
-#~ msgstr "Web stranica"
-
-#~ msgid "Secondary Email"
-#~ msgstr "Sekundarni Email"
-
-#~ msgid "Gender"
-#~ msgstr "Spol"
-
 #~ msgid "Male"
 #~ msgstr "Muško"
 
 #~ msgid "Female"
 #~ msgstr "Žensko"
-
-#~ msgid "Fax"
-#~ msgstr "Fax"
-
-#~ msgid "Company Logo"
-#~ msgstr "Logo Tvrtke"
-
-#~ msgid "Personal Data"
-#~ msgstr "Osobni Podaci"
-
-#~ msgid "Company Data"
-#~ msgstr "Podaci o Tvrtci"
-
-#~ msgid "Contact information"
-#~ msgstr "Kontakt Podaci"
-
-#~ msgid "About"
-#~ msgstr "O"
-
-#, fuzzy
-#~ msgid "MLS Agent ID"
-#~ msgstr "Informacije o Agentu"
-
-# to check
-#~ msgid "Main View"
-#~ msgstr "Main View"
-
-#~ msgid "Built Year"
-#~ msgstr "Godina izgradnje"
-
-#~ msgid "Half Bathrooms"
-#~ msgstr "WC-i"
-
-# to check
-#~ msgid "Second View"
-#~ msgstr "Second View"
-
-# to check
-#~ msgid "Third View"
-#~ msgstr "Third View"
-
-#~ msgid "Construnction Stage"
-#~ msgstr "Faza Gradnje"
 
 #~ msgid "Ready/Built"
 #~ msgstr "Spremno/izgrađeno"
@@ -17078,145 +17421,13 @@ msgstr "Više opcija"
 #~ msgid "Partly Finished"
 #~ msgstr "Djelomično Dovršeno"
 
-#~ msgid "Complex Description"
-#~ msgstr "Opis Kompleksa"
-
-#, fuzzy
-#~| msgid "Complex Title"
-#~ msgid "Complex Page Title"
-#~ msgstr "Naziv Kompleksa"
-
-#~ msgid "Complex Title"
-#~ msgstr "Naziv Kompleksa"
-
-#~ msgid "Swimming Pool"
-#~ msgstr "Bazen"
-
-#~ msgid "Satelite"
-#~ msgstr "Satelitska"
-
-#~ msgid "Rooms And Sizes"
-#~ msgstr "Prostorije i površine"
-
-#~ msgid "Addon Video"
-#~ msgstr "Dodatak za Videozapise"
-
-#, fuzzy
-#~ msgid "Suggestion Search"
-#~ msgstr "Spremljene Pretrage"
-
-# to check
-#~ msgid "Complex Addon"
-#~ msgstr "Dodatak za Kompleks"
-
-#~ msgid "Addon Calendar"
-#~ msgstr "Dodatak Kalendar"
-
-#, fuzzy
-#~ msgid "Basic Info"
-#~ msgstr "Osnovno"
-
 #, fuzzy
 #~ msgid "Prof."
 #~ msgstr "Profil"
 
-#~ msgid "Marital Status"
-#~ msgstr "Bračni status"
-
 #, fuzzy
 #~ msgid "Separated"
 #~ msgstr "Separator"
-
-#, fuzzy
-#~ msgid "Contact Info"
-#~ msgstr "Kontakt"
-
-#, fuzzy
-#~ msgid "Date Added"
-#~ msgstr "Datum uvrštenja"
-
-#, fuzzy
-#~ msgid "Name and Location"
-#~ msgstr "Lokacija"
-
-#, fuzzy
-#~ msgid "Phone and Email"
-#~ msgstr "Korisničko ime ili Email"
-
-#, fuzzy
-#~ msgid "Age"
-#~ msgstr "Agent"
-
-#, fuzzy
-#~ msgid "Logins"
-#~ msgstr "Prijava"
-
-#, fuzzy
-#~ msgid "Listings Viewed"
-#~ msgstr "Oglasi uvezeni"
-
-# to check
-#, fuzzy
-#~ msgid "Last Login Date"
-#~ msgstr "Datum Objave"
-
-#, fuzzy
-#~ msgid "Request Type"
-#~ msgstr "Prikaz Ulice"
-
-#, fuzzy
-#~ msgid "Built-up Area"
-#~ msgstr "Izgrađena Površina"
-
-#, fuzzy
-#~ msgid "Setup a Reminder"
-#~ msgstr "Spol"
-
-#, fuzzy
-#~| msgid "Sort Options"
-#~ msgid "Share Options"
-#~ msgstr "Opcije Sortiranja"
-
-#, fuzzy
-#~ msgid "Franchise Share"
-#~ msgstr "Postavke plaćanja"
-
-#~ msgid "Page Title"
-#~ msgstr "Naziv Stranice"
-
-#, fuzzy
-#~ msgid "Neighborhood Title"
-#~ msgstr "Naziv Susjedstva"
-
-#, fuzzy
-#~ msgid "Max Adults"
-#~ msgstr "Max datum"
-
-#, fuzzy
-#~ msgid "Max Children"
-#~ msgstr "Max datum"
-
-#, fuzzy
-#~ msgid "Smoking"
-#~ msgstr "Rezervacija"
-
-#, fuzzy
-#~ msgid "Security Deposit"
-#~ msgstr "Sigurnost"
-
-#, fuzzy
-#~ msgid "Comments"
-#~ msgstr "Komentar"
-
-# To check
-#, fuzzy
-#~ msgid "Pet Policy Name"
-#~ msgstr "Uvjeti za kućne ljubimce"
-
-# To check
-#, fuzzy
-#~ msgid "Pet Policy Term"
-#~ msgstr "Uvjeti za kućne ljubimce"
 
 #, fuzzy
 #~| msgid "Appliances"
@@ -17636,16 +17847,6 @@ msgstr "Više opcija"
 #, fuzzy
 #~| msgid "Office"
 #~ msgid "Office MLSID"
-#~ msgstr "Ured"
-
-#, fuzzy
-#~| msgid "Office"
-#~ msgid "Office Name"
-#~ msgstr "Ured"
-
-#, fuzzy
-#~| msgid "Office"
-#~ msgid "Office Phone"
 #~ msgstr "Ured"
 
 #, fuzzy

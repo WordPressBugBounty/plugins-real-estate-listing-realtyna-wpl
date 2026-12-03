@@ -32,14 +32,25 @@ class wpl_listing_controller extends wpl_controller
 		elseif($function == 'change_status') wpl_items::update_file(wpl_request::getVar('video'), wpl_request::getVar('pid'),  array('enabled'=>wpl_request::getVar('enabled')));
 		elseif($function == 'embed_video')
 		{
-			$embed = stripslashes(wpl_request::getVar('embedcode'));
+			/** the embed code is printed raw on the property page, so only users trusted with unfiltered HTML may store more than iframe/video markup **/
+			$embed = stripslashes((string) wpl_request::getVar('embedcode'));
+			if(!current_user_can('unfiltered_html')) $embed = wpl_items::sanitize_embed($embed);
+			$thumbnail = esc_url_raw((string) wpl_request::getVar('thumbnail'), array('http', 'https'));
+
 			if(wpl_request::getVar('item_id') != -1)
-				wpl_items::update(wpl_request::getVar('item_id'),[
+			{
+				/** item_id came from the request: it must be an embed of the listing checked above **/
+				$embed_item_id = (int) wpl_request::getVar('item_id');
+				$owned = wpl_db::select(wpl_db::prepare("SELECT `id` FROM `#__wpl_items` WHERE `id` = %d AND `parent_id` = %d AND `parent_kind` = %d AND `item_type` = 'video' AND `item_cat` = 'video_embed'", $embed_item_id, wpl_request::getVar('pid'), wpl_request::getVar('kind', 0)), 'loadResult');
+				if(!$owned) exit;
+
+				wpl_items::update($embed_item_id,[
 					'item_name'=>wpl_request::getVar('title'),
 					'item_extra1'=>wpl_request::getVar('desc'),
 					'item_extra2'=>$embed,
-					'item_extra3'=>wpl_request::getVar('thumbnail')
+					'item_extra3'=>$thumbnail
 				]);
+			}
 			else
 			{
 				$item = [
@@ -51,7 +62,7 @@ class wpl_listing_controller extends wpl_controller
 					'creation_date'=>gmdate("Y-m-d H:i:s"),
 					'item_extra1'=>wpl_request::getVar('desc'),
 					'item_extra2'=>$embed,
-					'item_extra3'=>wpl_request::getVar('thumbnail'),
+					'item_extra3'=>$thumbnail,
 					'index'=>'1.00'
 				];
 				$id = wpl_items::save($item);

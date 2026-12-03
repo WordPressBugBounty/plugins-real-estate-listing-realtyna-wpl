@@ -307,17 +307,20 @@ class wpl_carousel_widget extends wpl_widget
                     }
                 }
                 
-                if(isset($data['sml_inc_property_type']) and $data['sml_inc_property_type']) $sml_where['sf_select_property_type'] = $property_data['property_type'];
+                // Skip the property type filter when the current listing has none (0 / empty), otherwise it becomes "PropertyType eq 0"
+                if(isset($data['sml_inc_property_type']) and $data['sml_inc_property_type'] and (int) ($property_data['property_type'] ?? 0) > 0) $sml_where['sf_select_property_type'] = $property_data['property_type'];
                 if(isset($data['sml_inc_agent']) and $data['sml_inc_agent']) $sml_where['sf_select_user_id'] = $property_data['user_id'];
 
-                if(isset($data['sml_inc_price']) and $data['sml_inc_price'])
+                // Skip the price range when the current listing has no price, otherwise it becomes a 0 to 0 range
+                $current_price_si = (float) ($property_data['price_si'] ?? 0);
+                if(isset($data['sml_inc_price']) and $data['sml_inc_price'] and $current_price_si > 0)
                 {
                     $down_rate = $data['sml_price_down_rate'] ?: 0.8;
                     $up_rate = $data['sml_price_up_rate'] ?: 1.2;
 
-                    $price_down_range = $property_data['price_si']*$down_rate;
-                    $price_up_range = $property_data['price_si']*$up_rate;
-                    
+                    $price_down_range = $current_price_si*$down_rate;
+                    $price_up_range = $current_price_si*$up_rate;
+
                     $sml_where['sf_tmin_price_si'] = $price_down_range;
                     $sml_where['sf_tmax_price_si'] = $price_up_range;
                 }

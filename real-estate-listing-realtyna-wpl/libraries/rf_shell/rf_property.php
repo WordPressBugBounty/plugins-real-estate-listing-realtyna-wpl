@@ -8,6 +8,9 @@ class wpl_rf_property
 
 	const RF_ENTITY_CACHE_TTL = 21600;
 
+	/** Most ListingKeys the sf_openhouse search is limited to **/
+	const OPENHOUSE_SEARCH_MAX_KEYS = 150;
+
 	public $total = 0;
 	public $searched = false;
 	public $query = [];
@@ -16,6 +19,12 @@ class wpl_rf_property
 	private static $cached = [];
 
 	private static $nearest_open_dates = [];
+
+	/** Kind => whether its listing cards show the Open House tag **/
+	private static $openhouse_ribbon = [];
+
+	/** Set while search() runs, the one query whose listings are shown as cards **/
+	private $tag_open_houses = false;
 
 	public static function getInstance()
 	{
@@ -320,11 +329,22 @@ class wpl_rf_property
 						}
 
 					}
+					// Drop 0 / -1 / unknown IDs so they don't reach the API as "PropertyType eq 0"
+					$correct_values = array_filter($correct_values, function ($item) {
+						$item = trim((string) $item);
+						return $item !== '' && $item !== '0' && $item !== '-1';
+					});
 					$value = implode(',', $correct_values);
 				} else {
 					if (intval($value)) {
 						$value = $this->get_property_type_name($value);
 					}
+				}
+
+				// No usable property type (0, -1 or an ID with no name): skip the condition
+				$value = trim((string) $value);
+				if ($value === '' || $value === '0' || $value === '-1') {
+					continue;
 				}
 			} elseif ($this->endsWith($key, '_listing')) {
 				if (($value == 9 || $value == 10)) {
@@ -847,14 +867,26 @@ class wpl_rf_property
 	 *
 	 * A value the mapping does supply is left alone.
 	 *
+	 * Only listing cards show the tag, so only search() asks for this (see $tag_open_houses), and
+	 * only for listing kinds whose Open House tag is shown as a ribbon. Every other MOF query
+	 * (totals, markers, single listings, imports) skips it, as each would otherwise cost an
+	 * OpenHouse request for a tag nobody sees.
+	 *
 	 * @param array $posts
 	 * @return void
 	 */
 	private function apply_openhouse_tag(&$posts)
 	{
+		if (!$this->tag_open_houses) {
+			return;
+		}
+
 		$refIds = [];
 		foreach ($posts as $post) {
 			if (empty($post->meta_data) or !empty($post->meta_data['sp_openhouse'])) {
+				continue;
+			}
+			if (!static::openhouse_ribbon_enabled($post->meta_data['kind'] ?? 0)) {
 				continue;
 			}
 			$refId = $post->meta_data['ref_id'] ?? '';
@@ -885,6 +917,34 @@ class wpl_rf_property
 			}
 		}
 		unset($post);
+	}
+
+	/**
+	 * Whether listing cards of a kind show the Open House tag, which they do only when the
+	 * sp_openhouse tag field is enabled with its ribbon on (see wpl_activity_main_listing_gallery::tags()).
+	 *
+	 * @param int $kind
+	 * @return boolean
+	 */
+	private static function openhouse_ribbon_enabled($kind)
+	{
+		$kind = (int)$kind;
+		if (!isset(static::$openhouse_ribbon[$kind])) {
+			$enabled = false;
+			foreach (wpl_flex::get_tag_fields($kind) as $tag) {
+				if (($tag->table_column ?? '') !== 'sp_openhouse') {
+					continue;
+				}
+				$options = json_decode($tag->options ?? '', true);
+				if (!empty($options['ribbon'])) {
+					$enabled = true;
+					break;
+				}
+			}
+			static::$openhouse_ribbon[$kind] = apply_filters('wpl_rf_property/openhouse_tag/enabled', $enabled, $kind);
+		}
+
+		return static::$openhouse_ribbon[$kind];
 	}
 
 	public function openhouse_tag_html($html, $tag, $property)
@@ -926,41 +986,50 @@ class wpl_rf_property
 	}
 
 	/**
-	 * Open dates of several listings, from the cache where possible and one request for the rest.
+	 * Open dates of several listings: from the cache when it holds all of them, otherwise one
+	 * request for the whole set.
+	 *
+	 * The request always names the whole set, sorted, rather than only the listings missing from
+	 * the cache. Each listing's cache entry expires on its own clock, so asking for just the
+	 * missing ones gave a different ListingKey list on almost every view of the same page, and
+	 * MOF's own response cache, keyed on the exact filter, could never answer it.
 	 *
 	 * @param array $refIds ListingKey values
 	 * @return array Open dates keyed by ListingKey; listings without any map to an empty array
 	 */
 	private function preload_open_dates($refIds)
 	{
+		$refIds = array_values(array_unique(array_map('strval', $refIds)));
+		sort($refIds, SORT_STRING);
+
 		$result = [];
-		$missing = [];
+		$allCached = true;
 		foreach ($refIds as $refId) {
 			$found = wp_cache_get("wpl-openhouse-$refId", 'wpl_rf_property');
 			if (!empty($found) && !empty($found['timestamp']) && time() - $found['timestamp'] < 7200) {
 				$result[$refId] = $found['result'];
 			} else {
-				$missing[] = $refId;
+				$allCached = false;
 			}
 		}
 
-		if (empty($missing)) {
+		if ($allCached) {
 			return $result;
 		}
 
 		/** A listing rarely has more than a handful of upcoming open houses **/
-		$top = min(200, count($missing) * 10);
+		$top = min(200, count($refIds) * 10);
 
 		try {
 			$items = $this->doRfRequest('OpenHouse', [
-				['method' => 'in', 'field' => 'ListingKey', 'operator' => 'in', 'value' => $missing],
+				['method' => 'in', 'field' => 'ListingKey', 'operator' => 'in', 'value' => $refIds],
 				['method' => 'where', 'field' => 'OpenHouseDate', 'operator' => 'ge', 'value' => gmdate('Y-m-d', strtotime('-1 day'))],
 			], [], ['ALL'], $top);
 		} catch (Exception $e) {
 			return $result;
 		}
 
-		$grouped = array_fill_keys($missing, []);
+		$grouped = array_fill_keys($refIds, []);
 		foreach ($items as $item) {
 			$key = (string)($item->ListingKey ?? '');
 			if (isset($grouped[$key])) {
@@ -981,6 +1050,77 @@ class wpl_rf_property
 		}
 
 		return $result;
+	}
+
+	/**
+	 * ListingKeys with an open house within a date window, soonest first, for the sf_openhouse search.
+	 *
+	 * @param string $startDate Window start, Y-m-d
+	 * @param string $endDate Window end, Y-m-d
+	 * @return string[]|null Unique ListingKeys, or null when the request failed
+	 */
+	public function get_openhouse_listing_keys($startDate, $endDate)
+	{
+		$cacheKey = 'wpl_rf_oh_keys_' . md5($startDate . '|' . $endDate);
+		$cached = get_transient($cacheKey);
+		if (is_array($cached)) {
+			return $cached;
+		}
+
+		$max = (int)apply_filters('wpl_rf_property/openhouse_search/max_keys', static::OPENHOUSE_SEARCH_MAX_KEYS);
+		$keys = [];
+
+		try {
+			$rf = \Realtyna\MlsOnTheFly\Boot\App::get(\Realtyna\MlsOnTheFly\Components\CloudPost\SubComponents\RFClient\SDK\RF\RF::class);
+			$pageSize = 200;
+
+			for ($page = 0; $page < 10; $page++) {
+				$RFQuery = new \Realtyna\MlsOnTheFly\Components\CloudPost\SubComponents\RFClient\SDK\RF\RFQuery();
+				$RFQuery->set_entity('OpenHouse');
+				$RFQuery->set_select(['ListingKey', 'OpenHouseDate']);
+				$RFQuery->set_top($pageSize);
+				$RFQuery->set_skip($page * $pageSize);
+				$RFQuery->set_order(['OpenHouseDate', 'asc']);
+				$RFQuery->add_filter('where', 'OpenHouseDate', 'ge', $startDate);
+				$RFQuery->add_filter('where', 'OpenHouseDate', 'le', $endDate);
+
+				$response = $rf->get($RFQuery, [
+					'expand' => false,
+					'ignore_global_filter' => true,
+					'ignore_featured_properties' => true,
+					'count' => false,
+				]);
+				if (!$response or !$response->success) {
+					return null;
+				}
+				if (empty($response->items)) {
+					break;
+				}
+
+				foreach ($response->items as $item) {
+					$key = (string)($item->ListingKey ?? '');
+					if ($key !== '') {
+						$keys[$key] = true;
+					}
+					if (count($keys) >= $max) {
+						break 2;
+					}
+				}
+
+				if (count($response->items) < $pageSize) {
+					break;
+				}
+			}
+		} catch (Exception $e) {
+			return null;
+		} catch (Error $e) {
+			return null;
+		}
+
+		$keys = array_keys($keys);
+		set_transient($cacheKey, $keys, 600);
+
+		return $keys;
 	}
 
 	public function fetch_agent_info($property)
@@ -1287,7 +1427,14 @@ class wpl_rf_property
 		if (!empty($this->query)) {
 			$args['meta_query'] = $this->query;
 		}
-		$result = $this->rf_query($args);
+
+		/** Marker queries select a few columns and render no cards, so they need no Open House tag **/
+		$this->tag_open_houses = empty($this->columns);
+		try {
+			$result = $this->rf_query($args);
+		} finally {
+			$this->tag_open_houses = false;
+		}
 		$this->total = $result->found_posts;
 		$this->searched = true;
 		$properties = [];
@@ -1455,6 +1602,70 @@ class wpl_rf_property
 			$return[] = $item[$mapped[$level]];
 		}
 		return apply_filters('wpl_rf_property/get_location_names', $return, $level);
+	}
+
+	/**
+	 * Counts the RealtyFeed listings per listing type or per property type, for the dashboard statistics.
+	 * The feed is grouped by PropertyType in one aggregate request (global filters apply); listing type is
+	 * derived from PropertyType the same way the wpl_listing meta mapping does it (contains "Lease" => For Rent).
+	 * @param string $field listing|property_type
+	 * @return array rows of ['count' => int, $field => WPL listing/property type id]
+	 */
+	public function get_stats($field)
+	{
+		if (!in_array($field, ['listing', 'property_type'])) {
+			return [];
+		}
+
+		$cacheKey = "get_stats-$field";
+		$found = wp_cache_get($cacheKey, 'wpl_rf_property');
+		if (is_array($found)) {
+			return $found;
+		}
+
+		$rf = \Realtyna\MlsOnTheFly\Boot\App::get(\Realtyna\MlsOnTheFly\Components\CloudPost\SubComponents\RFClient\SDK\RF\RF::class);
+		$RFQuery = new \Realtyna\MlsOnTheFly\Components\CloudPost\SubComponents\RFClient\SDK\RF\RFQuery();
+		$RFQuery->set_entity('Property');
+		$RFQuery->set_top(1000);
+		$RFQuery->set_groups(['PropertyType', 'aggregate($count as PropertyTypeCount)']);
+
+		try {
+			$RFResponse = $rf->get($RFQuery);
+		} catch (\Throwable $e) {
+			return [];
+		}
+
+		$counts = [];
+		foreach ((array)($RFResponse->items ?? []) as $item) {
+			$item = (array)$item;
+			$property_type = trim((string)($item['PropertyType'] ?? ''));
+			$count = intval($item['PropertyTypeCount'] ?? 0);
+			if ($property_type === '' || $count <= 0) {
+				continue;
+			}
+
+			if ($field == 'listing') {
+				$name = stripos($property_type, 'Lease') !== false ? 'For Rent' : 'For Sale';
+				$name = apply_filters('wpl_rf_property/get_stats/listing_name', $name, $property_type);
+				$id = $this->map_listing($name);
+			} else {
+				$id = $this->map_property_type($property_type);
+			}
+
+			if (!$id) {
+				continue;
+			}
+			$counts[$id] = ($counts[$id] ?? 0) + $count;
+		}
+
+		$stats = [];
+		foreach ($counts as $id => $count) {
+			$stats[] = ['count' => $count, $field => $id];
+		}
+
+		$stats = apply_filters('wpl_rf_property/get_stats', $stats, $field);
+		wp_cache_set($cacheKey, $stats, 'wpl_rf_property', static::CACHE_TTL);
+		return $stats;
 	}
 
 	public function get_total($conditions = [])

@@ -2504,35 +2504,42 @@ class wpl_global
     {
         $enabled = wpl_global::get_setting('load_gmap_js_libraries');
         if(is_null($enabled)) $enabled = 1;
-        
+
+        // Compatibility layer: replaces the removed Drawing library (APS addon only) and provides the new Places widgets.
+        // Loaded even when another plugin/theme loads the Maps API, so WPL's drawing tools keep working.
+        $compat = (object) array('param1'=>'wpl-gmaps-compat', 'param2'=>'js/libraries/wpl.gmaps.compat.js', 'param4'=>'1');
+        wpl_extensions::import_javascript($compat);
+
+        // Drawing tools (draw on map search) are only enabled when the APS addon is installed
+        $drawing = (bool) apply_filters('wpl_googlemaps_drawing', wpl_global::check_addon('aps'));
+
+        // Keep the legacy Places SearchBox / Autocomplete (e.g. API keys without "Places API (New)" enabled)
+        $legacy_places = (bool) apply_filters('wpl_googlemaps_legacy_places', false);
+        wp_add_inline_script('wpl-gmaps-compat', 'var wpl_gmaps_drawing = '.($drawing ? 'true' : 'false').'; var wpl_gmaps_legacy_places = '.($legacy_places ? 'true' : 'false').';', 'before');
+
         // WPL Google Maps libraries is disabled. They should include by other third party plugins/themes.
         if(!$enabled and !is_admin()) return false;
-        
+
         // Google API Key
         $API_key = wpl_global::get_setting('google_api_key');
 
         // Apply Filters
         @extract(wpl_filters::apply('wpl_googlemaps_api_key', array('API_key'=>$API_key)));
 
-        // Include Google Maps Library
-        $libraries = array('places');
-        $version = '';
-
-        if(wpl_global::check_addon('aps'))
-        {
-            $libraries[] = 'drawing';
-            $version = apply_filters('wpl_googlemaps_api_version', '3.64');
-        }
+        // Include Google Maps Library. The Drawing library was removed by Google; wpl.gmaps.compat.js replaces it,
+        // so no version pin is needed.
+        $libraries = array('places', 'geometry');
+        $version = apply_filters('wpl_googlemaps_api_version', '');
 
         $libraries = apply_filters('wpl_googlemaps_api_libraries', $libraries);
 
         $url = 'http'.(stristr(wpl_global::get_full_url(), 'https://') != '' ? 's' : '').'://maps.googleapis.com/maps/api/js'
             .'?libraries='.implode(',', $libraries)
-            .'&loading=async&callback=wpl_do_googlemaps_callbacks'
+            .'&loading=async&callback=wpl_googlemaps_loaded'
             .(trim($version ?? '') != '' ? '&v='.rawurlencode($version) : '')
             .(trim($API_key ?? "") != '' ? '&key='.$API_key : '');
 
-        $javascript = (object) array('param1'=>'google-maps-wpl', 'param2'=>$url, 'param4'=>'1', 'external'=>true);
+        $javascript = (object) array('param1'=>'google-maps-wpl', 'param2'=>$url, 'param3'=>'wpl-gmaps-compat', 'param4'=>'1', 'external'=>true);
         wpl_extensions::import_javascript($javascript);
 
         return true;

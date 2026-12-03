@@ -114,7 +114,7 @@ $this->_wpl_import($this->tpl_path.'.scripts.js', true, true);
                     if(isset($this->wpl_properties['current']['data'][$description_column]) and $this->wpl_properties['current']['data'][$description_column]):
                 ?>
                 <div class="wpl_prp_show_detail_boxes wpl_category_description">
-                    <div class="wpl_prp_show_detail_boxes_title"><?php wpl_esc::html(wpl_flex::get_dbst_key('name', wpl_flex::get_dbst_id('field_308', $this->kind))) ?></div>
+                    <div class="wpl_prp_show_detail_boxes_title"><?php wpl_esc::html_t(wpl_flex::get_dbst_key('name', wpl_flex::get_dbst_id('field_308', $this->kind))) ?></div>
                     <div class="wpl_prp_show_detail_boxes_cont" <?php wpl_esc::item_prop($this->microdata, 'description'); ?>>
                         <?php wpl_esc::e(apply_filters('the_content', stripslashes($this->wpl_properties['current']['data'][$description_column] ?? ''))); ?>
                     </div>
@@ -134,7 +134,7 @@ $this->_wpl_import($this->tpl_path.'.scripts.js', true, true);
 					if($values['self']['prefix'] == 'ad' and $this->location_visibility !== true) continue;
                     ?>
 					<div class="wpl_prp_show_detail_boxes wpl_category_<?php wpl_esc::attr($values['self']['id']); ?>">
-						<div class="wpl_prp_show_detail_boxes_title"><span><?php wpl_esc::html($values['self']['name']); ?></span></div>
+						<div class="wpl_prp_show_detail_boxes_title"><span><?php wpl_esc::html_t($values['self']['name']); ?></span></div>
 						<dl class="wpl-small-up-1 wpl-medium-up-1 wpl-large-up-<?php wpl_esc::attr($this->fields_columns); ?> wpl_prp_show_detail_boxes_cont">
 					<?php
                     foreach($values['data'] as $key => $value)
@@ -145,7 +145,7 @@ $this->_wpl_import($this->tpl_path.'.scripts.js', true, true);
                         {
 						?>
 							<div id="wpl-dbst-show<?php wpl_esc::attr($value['field_id']); ?>" class="wpl-column rows neighborhood">
-								<dt><?php wpl_esc::html($value['name']); ?></dt>
+								<dt><?php wpl_esc::html_t($value['name']); ?></dt>
 								<?php if(isset($value['distance'])): ?>
 									<span class="<?php wpl_esc::attr($value['vehicle_type']); ?>"><?php wpl_esc::html($value['distance']); ?> <?php wpl_esc::html_t('Minutes'); ?></span>
 								<?php endif; ?>

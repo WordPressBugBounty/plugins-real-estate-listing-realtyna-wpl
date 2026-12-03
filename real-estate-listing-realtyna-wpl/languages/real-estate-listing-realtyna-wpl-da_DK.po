@@ -1696,9 +1696,8 @@ msgstr "Prioritet"
 
 #: _ADDONS/CRM/wp-content/plugins/real-estate-listing-realtyna-wpl/views/frontend/addon_crm/tmpl/assets/details/tickets.php:73
 #: _ADDONS/MLS/wp-content/plugins/real-estate-listing-realtyna-wpl/widgets/mls_disclaimer/form.php:28
-#, fuzzy
 msgid "Last Update"
-msgstr "Opdatering"
+msgstr "Seneste opdatering"
 
 #: _ADDONS/CRM/wp-content/plugins/real-estate-listing-realtyna-wpl/views/frontend/addon_crm/tmpl/assets/events/js.php:42
 msgid "Are you sure you want to delete this event?"
@@ -7286,8 +7285,6 @@ msgstr "Længdegrad"
 
 #: _ADDONS/facebook/wp-content/plugins/real-estate-listing-realtyna-wpl/views/backend/addon_facebook/tmpl/dashboard.php:130
 #: libraries/rest_api/src/models/core/Settings/SettingBuilder.php:255
-#, fuzzy
-#| msgid "Neighborhood"
 msgid "Neighborhood"
 msgstr "Kvarter"
 
@@ -12437,10 +12434,8 @@ msgstr "Soveværelser"
 
 #: libraries/property.php:1297 libraries/property/finalize.php:484
 #: libraries/rest_api/src/models/core/Settings/SettingBuilder.php:253
-#, fuzzy
-#| msgid "Bathroom"
 msgid "Bathrooms"
-msgstr "Badeværelse"
+msgstr "Badeværelser"
 
 #: libraries/rest_api/src/models/core/Properties/Properties.php:107
 #: libraries/rest_api/src/models/core/Properties/Properties.php:113
@@ -16085,6 +16080,682 @@ msgstr "Flere valgmuligheder"
 msgid "Fewer options"
 msgstr "Færre valgmuligheder"
 
+#: languages/wpl-dbst-strings.php:15
+msgid "About"
+msgstr "Om"
+
+#: languages/wpl-dbst-strings.php:16
+msgid "Addon Calendar"
+msgstr "Tilføjelse Kalender"
+
+#: languages/wpl-dbst-strings.php:17
+msgid "Add On Video"
+msgstr "Tilføjelse Video"
+
+#: languages/wpl-dbst-strings.php:18
+msgid "Addon Video"
+msgstr "Tilføjelse Video"
+
+#: languages/wpl-dbst-strings.php:19
+msgid "Address Location"
+msgstr "Adressens beliggenhed"
+
+#: languages/wpl-dbst-strings.php:20
+msgid "Address Map"
+msgstr "Adressekort"
+
+#: languages/wpl-dbst-strings.php:21
+msgid "Age"
+msgstr "Alder"
+
+#: languages/wpl-dbst-strings.php:22
+msgid "Agent Name"
+msgstr "Mæglerens navn"
+
+#: languages/wpl-dbst-strings.php:23
+msgid "Age of Listing"
+msgstr "Annoncens alder"
+
+#: languages/wpl-dbst-strings.php:24
+msgid "Age Of Listing"
+msgstr "Annoncens alder"
+
+#: languages/wpl-dbst-strings.php:25
+msgid "Airport"
+msgstr "Lufthavn"
+
+#: languages/wpl-dbst-strings.php:26
+msgid "Alias / Permalink"
+msgstr "Alias / Permalink"
+
+#: languages/wpl-dbst-strings.php:28
+msgid "Attachments"
+msgstr "Vedhæftede filer"
+
+#: languages/wpl-dbst-strings.php:30
+msgid "Basement"
+msgstr "Kælder"
+
+#: languages/wpl-dbst-strings.php:31
+msgid "Basic Details"
+msgstr "Grundlæggende oplysninger"
+
+#: languages/wpl-dbst-strings.php:32
+msgid "Basic Info"
+msgstr "Grundlæggende info"
+
+#: languages/wpl-dbst-strings.php:34
+msgid "Beach"
+msgstr "Strand"
+
+#: languages/wpl-dbst-strings.php:36
+msgid "Birthday"
+msgstr "Fødselsdag"
+
+#: languages/wpl-dbst-strings.php:38
+msgid "Building Name"
+msgstr "Bygningens navn"
+
+#: languages/wpl-dbst-strings.php:39
+msgid "Built-up Area"
+msgstr "Bebygget areal"
+
+#: languages/wpl-dbst-strings.php:40
+msgid "Built Up Area"
+msgstr "Bebygget areal"
+
+#: languages/wpl-dbst-strings.php:41
+msgid "Built Year"
+msgstr "Byggeår"
+
+#: languages/wpl-dbst-strings.php:42
+msgid "Bus Station"
+msgstr "Bus-holdeplads"
+
+#: languages/wpl-dbst-strings.php:43
+msgid "Calendar Addon"
+msgstr "Kalendertilføjelse"
+
+#: languages/wpl-dbst-strings.php:46
+msgid "CC"
+msgstr "CC"
+
+#: languages/wpl-dbst-strings.php:47
+msgid "CD Player"
+msgstr "CD-afspiller"
+
+#: languages/wpl-dbst-strings.php:48
+msgid "Cinema"
+msgstr "Biograf"
+
+#: languages/wpl-dbst-strings.php:49
+msgid "Cleaning Service"
+msgstr "Rengøringsservice"
+
+#: languages/wpl-dbst-strings.php:50
+msgid "Coffee Shop"
+msgstr "Café"
+
+#: languages/wpl-dbst-strings.php:52
+msgid "Comments"
+msgstr "Bemærkninger"
+
+#: languages/wpl-dbst-strings.php:53
+msgid "Company Address"
+msgstr "Firmaadresse"
+
+#: languages/wpl-dbst-strings.php:54
+msgid "Company Data"
+msgstr "Firmaoplysninger"
+
+#: languages/wpl-dbst-strings.php:55
+msgid "Company Logo"
+msgstr "Firmalogo"
+
+#: languages/wpl-dbst-strings.php:56
+msgid "Company Name"
+msgstr "Firmanavn"
+
+#: languages/wpl-dbst-strings.php:57
+msgid "Complex Addon"
+msgstr "Komplex-tilføjelse"
+
+#: languages/wpl-dbst-strings.php:58
+msgid "Complex Description"
+msgstr "Beskrivelse af komplexet"
+
+#: languages/wpl-dbst-strings.php:59
+msgid "Complex Page Title"
+msgstr "Komplekssidens titel"
+
+#: languages/wpl-dbst-strings.php:60
+msgid "Complex Title"
+msgstr "Komplex-titel"
+
+#: languages/wpl-dbst-strings.php:61
+msgid "Construnction Stage"
+msgstr "Byggestadie"
+
+#: languages/wpl-dbst-strings.php:63
+msgid "Contact Info"
+msgstr "Kontaktinfo"
+
+#: languages/wpl-dbst-strings.php:64
+msgid "Contact information"
+msgstr "Kontaktoplysninger"
+
+#: languages/wpl-dbst-strings.php:66
+msgid "Cooling System"
+msgstr "Kølesystem"
+
+#: languages/wpl-dbst-strings.php:68
+msgid "Date Added"
+msgstr "Dato tilføjet"
+
+#: languages/wpl-dbst-strings.php:69
+msgid "Days On Market"
+msgstr "Dage på markedet"
+
+#: languages/wpl-dbst-strings.php:71
+msgid "Description Meta Data"
+msgstr "Beskrivelse-metadata"
+
+#: languages/wpl-dbst-strings.php:73
+msgid "Dishes"
+msgstr "Køkkentøj"
+
+#: languages/wpl-dbst-strings.php:74
+msgid "Dishwasher"
+msgstr "Opvaskemaskine"
+
+#: languages/wpl-dbst-strings.php:75
+msgid "Edit Date"
+msgstr "Redigeringsdato"
+
+#: languages/wpl-dbst-strings.php:76
+msgid "Elevator"
+msgstr "Elevator"
+
+#: languages/wpl-dbst-strings.php:80
+msgid "Energy Tag Value"
+msgstr "Energimærke-værdi"
+
+#: languages/wpl-dbst-strings.php:81
+msgid "Events"
+msgstr "Events"
+
+#: languages/wpl-dbst-strings.php:82
+msgid "Extra 1"
+msgstr "Ekstra 1"
+
+#: languages/wpl-dbst-strings.php:83
+msgid "Extra 2"
+msgstr "Ekstra 2"
+
+#: languages/wpl-dbst-strings.php:84
+msgid "Extra 3"
+msgstr "Ekstra 3"
+
+#: languages/wpl-dbst-strings.php:85
+msgid "Extra 4"
+msgstr "Ekstra 4"
+
+#: languages/wpl-dbst-strings.php:86
+msgid "Extra 5"
+msgstr "Ekstra 5"
+
+#: languages/wpl-dbst-strings.php:87
+msgid "Fax"
+msgstr "Fax"
+
+#: languages/wpl-dbst-strings.php:90
+msgid "Fence"
+msgstr "Hegn"
+
+#: languages/wpl-dbst-strings.php:92
+msgid "Finalize Date"
+msgstr "Afslutningsdato"
+
+#: languages/wpl-dbst-strings.php:93
+msgid "Fireplace"
+msgstr "Pejs/brændeovn"
+
+#: languages/wpl-dbst-strings.php:95
+msgid "Floor Number"
+msgstr "Etagenr."
+
+#: languages/wpl-dbst-strings.php:97
+msgid "Franchise Share"
+msgstr "Franchisedeling"
+
+#: languages/wpl-dbst-strings.php:98
+msgid "Furnished"
+msgstr "Møbleret"
+
+#: languages/wpl-dbst-strings.php:99
+msgid "Gallery"
+msgstr "Galleri"
+
+#: languages/wpl-dbst-strings.php:100
+msgid "Garden"
+msgstr "Have"
+
+#: languages/wpl-dbst-strings.php:101
+msgid "Gender"
+msgstr "Køn"
+
+#: languages/wpl-dbst-strings.php:103
+msgid "Group"
+msgstr "Gruppe"
+
+#: languages/wpl-dbst-strings.php:104
+msgid "Gymnasium"
+msgstr "Gymnastiksal"
+
+#: languages/wpl-dbst-strings.php:105
+msgid "Hair Dryer"
+msgstr "Hårtørrer"
+
+#: languages/wpl-dbst-strings.php:106
+msgid "Half Bathrooms"
+msgstr "Halv badeværelse"
+
+#: languages/wpl-dbst-strings.php:107
+msgid "Heating System"
+msgstr "Opvarmning"
+
+#: languages/wpl-dbst-strings.php:108
+msgid "High Ceiling"
+msgstr "Højt til loftet"
+
+#: languages/wpl-dbst-strings.php:109
+msgid "Hospital"
+msgstr "Hospital"
+
+#: languages/wpl-dbst-strings.php:110
+msgid "Hot Offer"
+msgstr "Varmt tilbud"
+
+#: languages/wpl-dbst-strings.php:111
+msgid "Hot Tub"
+msgstr "Boblebad"
+
+#: languages/wpl-dbst-strings.php:114
+msgid "Image Gallery"
+msgstr "Billedgalleri"
+
+#: languages/wpl-dbst-strings.php:115
+msgid "Importer Addon"
+msgstr "Importørtilføjelse"
+
+#: languages/wpl-dbst-strings.php:116
+msgid "Internet"
+msgstr "Internet"
+
+#: languages/wpl-dbst-strings.php:117
+msgid "Iron"
+msgstr "Strygejern"
+
+#: languages/wpl-dbst-strings.php:118
+msgid "Jacuzzi"
+msgstr "Jacuzzi"
+
+#: languages/wpl-dbst-strings.php:119
+msgid "Kitchen"
+msgstr "Køkken"
+
+#: languages/wpl-dbst-strings.php:120
+msgid "Last Login Date"
+msgstr "Seneste login"
+
+#: languages/wpl-dbst-strings.php:123
+msgid "Last Visit Date"
+msgstr "Seneste besøg"
+
+#: languages/wpl-dbst-strings.php:125
+msgid "List Date"
+msgstr "Liste-dato"
+
+#: languages/wpl-dbst-strings.php:127
+msgid "Listing Setting"
+msgstr "Listingsindstillinger"
+
+#: languages/wpl-dbst-strings.php:128
+msgid "Listings Viewed"
+msgstr "Sete listings"
+
+#: languages/wpl-dbst-strings.php:132
+msgid "Logins"
+msgstr "Logins"
+
+#: languages/wpl-dbst-strings.php:135
+msgid "Main Email"
+msgstr "Primær e-mail"
+
+#: languages/wpl-dbst-strings.php:136
+msgid "Main View"
+msgstr "Primær udsigt"
+
+#: languages/wpl-dbst-strings.php:138
+msgid "Marital Status"
+msgstr "Civilstand"
+
+#: languages/wpl-dbst-strings.php:139
+msgid "Max Adults"
+msgstr "Højest antal voksne"
+
+#: languages/wpl-dbst-strings.php:140
+msgid "Max Children"
+msgstr "Højest antal børn"
+
+#: languages/wpl-dbst-strings.php:145
+msgid "Microwave"
+msgstr "Mikrobølgeovn"
+
+#: languages/wpl-dbst-strings.php:146
+msgid "MLS Addon"
+msgstr "MLS-tilføjelse"
+
+#: languages/wpl-dbst-strings.php:147
+msgid "MLS Agent ID"
+msgstr "MLS-mægler-ID"
+
+#: languages/wpl-dbst-strings.php:148
+msgid "MLS Field"
+msgstr "MLS-felt"
+
+#: languages/wpl-dbst-strings.php:149
+msgid "MLS On The Fly™"
+msgstr "MLS On The Fly™"
+
+#: languages/wpl-dbst-strings.php:150
+msgid "MLS Value"
+msgstr "MLS-værdi"
+
+#: languages/wpl-dbst-strings.php:152
+msgid "Modification Timestamp"
+msgstr "Ændringstidspunkt"
+
+#: languages/wpl-dbst-strings.php:154
+msgid "Name and Location"
+msgstr "Navn og beliggenhed"
+
+#: languages/wpl-dbst-strings.php:156
+msgid "Neighborhoods Addon"
+msgstr "Tilføjelse Kvarterer"
+
+#: languages/wpl-dbst-strings.php:157
+msgid "Neighborhood Title"
+msgstr "Kvarterets titel"
+
+#: languages/wpl-dbst-strings.php:158
+msgid "Office Email"
+msgstr "Kontorets e-mail"
+
+#: languages/wpl-dbst-strings.php:159
+msgid "Office Id"
+msgstr "Kontor-ID"
+
+#: languages/wpl-dbst-strings.php:160
+msgid "Office Logo"
+msgstr "Kontorets logo"
+
+#: languages/wpl-dbst-strings.php:161
+msgid "Office Name"
+msgstr "Kontorets navn"
+
+#: languages/wpl-dbst-strings.php:162
+msgid "Office Phone"
+msgstr "Kontorets telefon"
+
+#: languages/wpl-dbst-strings.php:163
+msgid "Open House"
+msgstr "Åbent hus"
+
+#: languages/wpl-dbst-strings.php:164
+msgid "Open House Dates"
+msgstr "Åbent-hus datoer"
+
+#: languages/wpl-dbst-strings.php:165
+msgid "Open Houses Dates"
+msgstr "Datoer for åbent hus"
+
+#: languages/wpl-dbst-strings.php:167
+msgid "Oven"
+msgstr "Ovn"
+
+#: languages/wpl-dbst-strings.php:168
+msgid "Page Title"
+msgstr "Sidetitel"
+
+#: languages/wpl-dbst-strings.php:170
+msgid "Park"
+msgstr "Park"
+
+#: languages/wpl-dbst-strings.php:172
+msgid "Patio"
+msgstr "Gårdhave"
+
+#: languages/wpl-dbst-strings.php:173
+msgid "Personal Data"
+msgstr "Personoplysninger"
+
+#: languages/wpl-dbst-strings.php:175
+msgid "Pet Policy Name"
+msgstr "Kæledyrspolitik-navn"
+
+#: languages/wpl-dbst-strings.php:176
+msgid "Pet Policy Term"
+msgstr "Kæledyrspolitik-gyldighed"
+
+#: languages/wpl-dbst-strings.php:179
+msgid "Phone and Email"
+msgstr "Tlf. og e-mail"
+
+#: languages/wpl-dbst-strings.php:180
+msgid "Place"
+msgstr "Sted"
+
+#: languages/wpl-dbst-strings.php:187
+msgid "Property Page Title"
+msgstr "Ejendomssidens titel"
+
+#: languages/wpl-dbst-strings.php:188
+msgid "Property Title"
+msgstr "Ejendommens titel"
+
+#: languages/wpl-dbst-strings.php:191
+msgid "Record ID"
+msgstr "Post-ID"
+
+#: languages/wpl-dbst-strings.php:192
+msgid "Ref ID"
+msgstr "Ref. ID"
+
+#: languages/wpl-dbst-strings.php:193
+msgid "Refrigerator"
+msgstr "Køleskab"
+
+#: languages/wpl-dbst-strings.php:194
+msgid "Reminders"
+msgstr "Påmindelser"
+
+#: languages/wpl-dbst-strings.php:196
+msgid "Requests"
+msgstr "Anmodninger"
+
+#: languages/wpl-dbst-strings.php:197
+msgid "Request Type"
+msgstr "Forespørgselstype"
+
+#: languages/wpl-dbst-strings.php:198
+msgid "Roof Deck"
+msgstr "Tagdæk"
+
+#: languages/wpl-dbst-strings.php:200
+msgid "Rooms and Sizes"
+msgstr "Værelser og størrelser"
+
+#: languages/wpl-dbst-strings.php:201
+msgid "Rooms And Sizes"
+msgstr "Værelser og størrelser"
+
+#: languages/wpl-dbst-strings.php:202
+msgid "Satelite"
+msgstr "Satellit"
+
+#: languages/wpl-dbst-strings.php:205
+msgid "Secondary Email"
+msgstr "Alternativ e-mail"
+
+#: languages/wpl-dbst-strings.php:206
+msgid "Second View"
+msgstr "Anden udsigt"
+
+#: languages/wpl-dbst-strings.php:207
+msgid "Security"
+msgstr "Sikkerhed"
+
+#: languages/wpl-dbst-strings.php:208
+msgid "Security Deposit"
+msgstr "Depositum"
+
+#: languages/wpl-dbst-strings.php:209
+msgid "Setup a Reminder"
+msgstr "Opret påmindelse"
+
+#: languages/wpl-dbst-strings.php:210
+msgid "Sex"
+msgstr "Køn"
+
+#: languages/wpl-dbst-strings.php:211
+msgid "Share Options"
+msgstr "Delingsindstillinger"
+
+#: languages/wpl-dbst-strings.php:212
+msgid "Shopping Center"
+msgstr "Indkøbscenter"
+
+#: languages/wpl-dbst-strings.php:213
+msgid "Show Address?"
+msgstr "Vis adresse?"
+
+#: languages/wpl-dbst-strings.php:214
+msgid "Show Marker/Pin?"
+msgstr "Vis markør?"
+
+#: languages/wpl-dbst-strings.php:215
+msgid "Smoking"
+msgstr "Rygning"
+
+#: languages/wpl-dbst-strings.php:216
+msgid "Specialties"
+msgstr "Specialer"
+
+#: languages/wpl-dbst-strings.php:217
+msgid "Square Footage"
+msgstr "Kvadratmeter"
+
+#: languages/wpl-dbst-strings.php:220
+msgid "Steam"
+msgstr "Damp"
+
+#: languages/wpl-dbst-strings.php:222
+msgid "Stove"
+msgstr "Komfur"
+
+#: languages/wpl-dbst-strings.php:224
+msgid "Street Number"
+msgstr "Vej/Gade-nr."
+
+#: languages/wpl-dbst-strings.php:225
+msgid "Street Suffix"
+msgstr "Gadesuffiks"
+
+#: languages/wpl-dbst-strings.php:227
+msgid "Suggestion Search"
+msgstr "Søg efter forslag"
+
+#: languages/wpl-dbst-strings.php:228
+msgid "Swimming Pool"
+msgstr "Svømmebassin"
+
+#: languages/wpl-dbst-strings.php:229
+msgid "System Appliances"
+msgstr "System-apparater"
+
+#: languages/wpl-dbst-strings.php:230
+msgid "System Features"
+msgstr "System-funktioner"
+
+#: languages/wpl-dbst-strings.php:231
+msgid "System Neighborhoods"
+msgstr "System-kvarterer"
+
+#: languages/wpl-dbst-strings.php:232
+msgid "System Users"
+msgstr "System-brugere"
+
+#: languages/wpl-dbst-strings.php:234
+msgid "Telephone"
+msgstr "Telefon"
+
+#: languages/wpl-dbst-strings.php:236
+msgid "Third View"
+msgstr "Tredje udsigt"
+
+#: languages/wpl-dbst-strings.php:237
+msgid "Ticket ID"
+msgstr "Sags-ID"
+
+#: languages/wpl-dbst-strings.php:238
+msgid "Ticket Posts"
+msgstr "Sagsindlæg"
+
+#: languages/wpl-dbst-strings.php:239
+msgid "Tickets"
+msgstr "Sager"
+
+#: languages/wpl-dbst-strings.php:242
+msgid "Towels"
+msgstr "Håndklæder"
+
+#: languages/wpl-dbst-strings.php:243
+msgid "Train Station"
+msgstr "Jernbanestation"
+
+#: languages/wpl-dbst-strings.php:244
+msgid "TV"
+msgstr "TV"
+
+#: languages/wpl-dbst-strings.php:250
+msgid "Washing Machine"
+msgstr "Vaskemaskine"
+
+#: languages/wpl-dbst-strings.php:251
+msgid "Website"
+msgstr "Website"
+
+#: languages/wpl-dbst-strings.php:252
+msgid "Year Built"
+msgstr "Byggeår"
+
+#: languages/wpl-dbst-strings.php:253
+msgid "Zillow Home Value Widget"
+msgstr "Zillow-widget for boligværdi"
+
+#: languages/wpl-dbst-strings.php:254
+msgid "Zillow Rental Value Widget"
+msgstr "Zillow-widget for lejeværdi"
+
+#: languages/wpl-dbst-strings.php:255
+msgid "Zillow Screen Name"
+msgstr "Zillow-brugernavn"
+
+#: languages/wpl-dbst-strings.php:256
+msgid "Zipcode"
+msgstr "Postnummer"
+
 #, fuzzy
 #~ msgid "Field Name"
 #~ msgstr "Fuldt navn"
@@ -16228,11 +16899,6 @@ msgstr "Færre valgmuligheder"
 #~ msgstr "Badeværelser"
 
 #, fuzzy
-#~| msgid "Year Built"
-#~ msgid "Year Built"
-#~ msgstr "Byggeår"
-
-#, fuzzy
 #~| msgid "Before"
 #~ msgid "beforeLoad"
 #~ msgstr "Før"
@@ -16247,9 +16913,6 @@ msgstr "Færre valgmuligheder"
 
 #~ msgid "Property Rooms"
 #~ msgstr "Ejendom-værelser"
-
-#~ msgid "Attachments"
-#~ msgstr "Vedhæftede filer"
 
 #~ msgid "Agent Info"
 #~ msgstr "Mæglerinfo"
@@ -16360,46 +17023,6 @@ msgstr "Færre valgmuligheder"
 #~ msgid "Office"
 #~ msgstr "Kontor"
 
-#~ msgid "Basic Details"
-#~ msgstr "Grundliggende oplysninger"
-
-#~ msgid "Address Map"
-#~ msgstr "Adressekort"
-
-#~ msgid "Image Gallery"
-#~ msgstr "Billedgalleri"
-
-#, fuzzy
-#~| msgid "Specificable"
-#~ msgid "Specialties"
-#~ msgstr "Specificerbar"
-
-#~ msgid "MLS Addon"
-#~ msgstr "MLS (multiple listing service)-tilføjelse"
-
-#~ msgid "Importer Addon"
-#~ msgstr "Importørtilføjelse"
-
-#~ msgid "Calendar Addon"
-#~ msgstr "Kalendertilføjelse"
-
-#, fuzzy
-#~| msgid "Requests"
-#~ msgid "Requests"
-#~ msgstr "Forespørgsler"
-
-#~ msgid "Events"
-#~ msgstr "Events"
-
-#~ msgid "Listing Setting"
-#~ msgstr "Listingsindstillinger"
-
-#~ msgid "Ref ID"
-#~ msgstr "Ref. ID"
-
-#~ msgid "Garden"
-#~ msgstr "Have"
-
 #~ msgid "Sea"
 #~ msgstr "Hav"
 
@@ -16410,11 +17033,6 @@ msgstr "Færre valgmuligheder"
 #~| msgid "Bathrooms"
 #~ msgid "Baths Full"
 #~ msgstr "Badeværelser"
-
-#, fuzzy
-#~| msgid "Share on Facebook"
-#~ msgid "Square Footage"
-#~ msgstr "Del på Facebook"
 
 #~ msgid "Per Year"
 #~ msgstr "Pr. år"
@@ -16427,69 +17045,10 @@ msgstr "Færre valgmuligheder"
 #~ msgid "Baths Half"
 #~ msgstr "Badeværelser"
 
-#~ msgid "List Date"
-#~ msgstr "Liste-dato"
-
-#~ msgid "Alias / Permalink"
-#~ msgstr "Alias / Permalink"
-
-#~ msgid "Address Location"
-#~ msgstr "Adressens beliggenhed"
-
-#~ msgid "Street Number"
-#~ msgstr "Vej/Gade-nr."
-
-#, fuzzy
-#~| msgid "Building Name"
-#~ msgid "Building Name"
-#~ msgstr "Bygningens navn"
-
-#~ msgid "Floor Number"
-#~ msgstr "Etagenr."
-
-#~ msgid "Show Address?"
-#~ msgstr "Vis adresse?"
-
-#, fuzzy
-#~| msgid "Street View"
-#~ msgid "Street Suffix"
-#~ msgstr "Gadebillde"
-
-#, fuzzy
-#~ msgid "Show Marker/Pin?"
-#~ msgstr "Vis sammenlign"
-
 #, fuzzy
 #~| msgid "Remove from sort options."
 #~ msgid "Inherit from global options"
 #~ msgstr "Fjern fra sorteringsmuligheder."
-
-#~ msgid "Zipcode"
-#~ msgstr "Postnummer"
-
-#~ msgid "Hospital"
-#~ msgstr "Hospital"
-
-#~ msgid "Cinema"
-#~ msgstr "Biograf"
-
-#~ msgid "Park"
-#~ msgstr "Park"
-
-#~ msgid "Beach"
-#~ msgstr "Strand"
-
-#~ msgid "Coffee Shop"
-#~ msgstr "Café"
-
-#~ msgid "Airport"
-#~ msgstr "Lufthavn"
-
-#~ msgid "Bus Station"
-#~ msgstr "Bus-holdeplads"
-
-#~ msgid "Train Station"
-#~ msgstr "Jernbanestation"
 
 #~ msgid "School"
 #~ msgstr "Skole"
@@ -16508,9 +17067,6 @@ msgstr "Færre valgmuligheder"
 
 #~ msgid "Tourist Site"
 #~ msgstr "Seværdighed"
-
-#~ msgid "Heating System"
-#~ msgstr "Opvarming"
 
 #~ msgid "Split"
 #~ msgstr "Dele"
@@ -16544,21 +17100,6 @@ msgstr "Færre valgmuligheder"
 #~ msgid "Baseboard"
 #~ msgstr "Kontrolpanel"
 
-#~ msgid "Jacuzzi"
-#~ msgstr "Jacuzzi"
-
-#~ msgid "Elevator"
-#~ msgstr "Elevator"
-
-#~ msgid "Cooling System"
-#~ msgstr "Kølesystem"
-
-#~ msgid "Basement"
-#~ msgstr "Kælder"
-
-#~ msgid "Fence"
-#~ msgstr "Hegn"
-
 #, fuzzy
 #~| msgid "Pets"
 #~ msgid "Pet"
@@ -16590,9 +17131,6 @@ msgstr "Færre valgmuligheder"
 #~ msgid "Monthly pet fee"
 #~ msgstr "Månedlig betaling"
 
-#~ msgid "Kitchen"
-#~ msgstr "Køkken"
-
 #~ msgid "Fully Equipped"
 #~ msgstr "Fuldt udstyret"
 
@@ -16601,27 +17139,6 @@ msgstr "Færre valgmuligheder"
 
 #~ msgid "Not Equipped"
 #~ msgstr "Ikke udstyret"
-
-#~ msgid "Steam"
-#~ msgstr "Damp"
-
-#~ msgid "Gymnasium"
-#~ msgstr "Gymnastiksal"
-
-#~ msgid "Fireplace"
-#~ msgstr "Pejs/brænedeovn"
-
-#~ msgid "Patio"
-#~ msgstr "Gårdhave"
-
-#~ msgid "Roof Deck"
-#~ msgstr "Tagdæk"
-
-#~ msgid "High Ceiling"
-#~ msgstr "Højt til loftet"
-
-#~ msgid "Furnished"
-#~ msgstr "Møbleret"
 
 #~ msgid "Fully Furnished"
 #~ msgstr "Fuldt møbleret"
@@ -16640,9 +17157,6 @@ msgstr "Færre valgmuligheder"
 #~ msgid "Optional"
 #~ msgstr "Valgfri"
 
-#~ msgid "Security"
-#~ msgstr "Sikkerhed"
-
 #~ msgid "Watchman"
 #~ msgstr "Vagtmand"
 
@@ -16658,29 +17172,8 @@ msgstr "Færre valgmuligheder"
 #~ msgid "Cctv"
 #~ msgstr "Videoovervågning"
 
-#~ msgid "Refrigerator"
-#~ msgstr "Køleskab"
-
 #~ msgid "Side By Side"
 #~ msgstr "Side om side"
-
-#~ msgid "Stove"
-#~ msgstr "Komfur"
-
-#~ msgid "Microwave"
-#~ msgstr "Mikrobølgeovn"
-
-#~ msgid "Washing Machine"
-#~ msgstr "Vaskemaskine"
-
-#~ msgid "TV"
-#~ msgstr "TV"
-
-#~ msgid "CD Player"
-#~ msgstr "CD-afspiller"
-
-#~ msgid "Internet"
-#~ msgstr "Internet"
 
 #~ msgid "Exclusive"
 #~ msgstr "Ekskl."
@@ -16691,142 +17184,11 @@ msgstr "Færre valgmuligheder"
 #~ msgid "Wireless"
 #~ msgstr "Trådløs"
 
-#~ msgid "Hair Dryer"
-#~ msgstr "Hårtørrer"
-
-#, fuzzy
-#~| msgid "Cleaning Service"
-#~ msgid "Cleaning Service"
-#~ msgstr "Rengøringsservice"
-
-#~ msgid "Oven"
-#~ msgstr "Ovn"
-
-#~ msgid "Dishwasher"
-#~ msgstr "Opvaskemaskine"
-
-#~ msgid "Dishes"
-#~ msgstr "Køkkentøj"
-
-#~ msgid "Telephone"
-#~ msgstr "Telefon"
-
-#~ msgid "Towels"
-#~ msgstr "Håndklæder"
-
-#~ msgid "Hot Tub"
-#~ msgstr "Boblebad"
-
-#~ msgid "Iron"
-#~ msgstr "Strygejern"
-
-#~ msgid "Rooms and Sizes"
-#~ msgstr "Værelser og størrelser"
-
-#~ msgid "Gallery"
-#~ msgstr "Galleri"
-
-#~ msgid "Description Meta Data"
-#~ msgstr "Beskrivelse-metadata"
-
-#~ msgid "Property Page Title"
-#~ msgstr "Ejendomssidens titel"
-
-#~ msgid "Property Title"
-#~ msgstr "Ejendomens titel"
-
-#~ msgid "Hot Offer"
-#~ msgstr "Varmt tilbud"
-
-#~ msgid "Open House"
-#~ msgstr "Åbent hus"
-
-#~ msgid "Open House Dates"
-#~ msgstr "Åbent-hus datoer"
-
-#~ msgid "Energy Tag Value"
-#~ msgstr "Energimærke-værdi"
-
-#~ msgid "Add On Video"
-#~ msgstr "Tilføjelse Video"
-
-#~ msgid "System Appliances"
-#~ msgstr "System-apparater"
-
-#~ msgid "System Features"
-#~ msgstr "System-funktioner"
-
-#~ msgid "System Neighborhoods"
-#~ msgstr "System-kvarterer"
-
-#~ msgid "System Users"
-#~ msgstr "System-brugere"
-
-#~ msgid "Neighborhoods Addon"
-#~ msgstr "Tilføjelse Kvarterer"
-
-#, fuzzy
-#~| msgid "Company Name"
-#~ msgid "Company Name"
-#~ msgstr "Firmanavn"
-
-#~ msgid "Company Address"
-#~ msgstr "Firmaadresse"
-
-#~ msgid "Website"
-#~ msgstr "Website"
-
-#~ msgid "Secondary Email"
-#~ msgstr "Alternativ e-mail"
-
-#~ msgid "Gender"
-#~ msgstr "Køn"
-
 #~ msgid "Male"
 #~ msgstr "Man"
 
 #~ msgid "Female"
 #~ msgstr "Kvinde"
-
-#~ msgid "Fax"
-#~ msgstr "Fax"
-
-#~ msgid "Company Logo"
-#~ msgstr "Firmalogo"
-
-#~ msgid "Personal Data"
-#~ msgstr "Personoplysninger"
-
-#~ msgid "Company Data"
-#~ msgstr "Firmaoplysninger"
-
-#~ msgid "Contact information"
-#~ msgstr "Kontaktoplysninger"
-
-#~ msgid "About"
-#~ msgstr "Vedr."
-
-#, fuzzy
-#~ msgid "MLS Agent ID"
-#~ msgstr "Mæglerinfo"
-
-#~ msgid "Main View"
-#~ msgstr "Første fremvisning"
-
-#~ msgid "Built Year"
-#~ msgstr "Byggeår"
-
-#~ msgid "Half Bathrooms"
-#~ msgstr "Halv badeværelse"
-
-#~ msgid "Second View"
-#~ msgstr "Anden fremvisning"
-
-#~ msgid "Third View"
-#~ msgstr "Tredje fremvisning"
-
-#~ msgid "Construnction Stage"
-#~ msgstr "Byggestadie"
 
 #~ msgid "Ready/Built"
 #~ msgstr "Færdigt / Bygget"
@@ -16839,41 +17201,6 @@ msgstr "Færre valgmuligheder"
 
 #~ msgid "Partly Finished"
 #~ msgstr "Delvist færdigt"
-
-#~ msgid "Complex Description"
-#~ msgstr "Beskrivelse af komplexet"
-
-#, fuzzy
-#~| msgid "Complex Title"
-#~ msgid "Complex Page Title"
-#~ msgstr "Komplex-titel"
-
-#~ msgid "Complex Title"
-#~ msgstr "Komplex-titel"
-
-#~ msgid "Swimming Pool"
-#~ msgstr "Svømmebassin"
-
-#~ msgid "Satelite"
-#~ msgstr "Satelit"
-
-#~ msgid "Rooms And Sizes"
-#~ msgstr "Værelser og størrelser"
-
-#~ msgid "Addon Video"
-#~ msgstr "Tilføjelse Video"
-
-#~ msgid "Suggestion Search"
-#~ msgstr "Søg efter forslag"
-
-#~ msgid "Complex Addon"
-#~ msgstr "Komplex-tilføjelse"
-
-#~ msgid "Addon Calendar"
-#~ msgstr "Tilføjelse Kalender"
-
-#~ msgid "Basic Info"
-#~ msgstr "Grundliggende oplysninger"
 
 #~ msgid "Mr."
 #~ msgstr "Hr."
@@ -16890,12 +17217,6 @@ msgstr "Færre valgmuligheder"
 #~ msgid "Prof."
 #~ msgstr "Prof."
 
-#~ msgid "Birthday"
-#~ msgstr "Fødselsdag"
-
-#~ msgid "Marital Status"
-#~ msgstr "Civilstand"
-
 #~ msgid "Married"
 #~ msgstr "Gift"
 
@@ -16904,87 +17225,6 @@ msgstr "Færre valgmuligheder"
 
 #~ msgid "Separated"
 #~ msgstr "Separeret"
-
-#~ msgid "Group"
-#~ msgstr "Gruppe"
-
-#, fuzzy
-#~| msgid "Contact Info"
-#~ msgid "Contact Info"
-#~ msgstr "Kontaktinfo"
-
-#~ msgid "Date Added"
-#~ msgstr "Dato tilføjet"
-
-#~ msgid "Name and Location"
-#~ msgstr "Navn og beliggenhed"
-
-#~ msgid "Phone and Email"
-#~ msgstr "Tlf. og e-mail"
-
-#~ msgid "Age"
-#~ msgstr "Alder"
-
-#~ msgid "Logins"
-#~ msgstr "Logins"
-
-#~ msgid "Listings Viewed"
-#~ msgstr "Sete listings"
-
-#, fuzzy
-#~| msgid "Log Date"
-#~ msgid "Last Login Date"
-#~ msgstr "Log-dato"
-
-#~ msgid "Request Type"
-#~ msgstr "Forespørgselstype"
-
-#~ msgid "Built-up Area"
-#~ msgstr "Bebygget areal"
-
-#~ msgid "Place"
-#~ msgstr "Sted"
-
-#~ msgid "Setup a Reminder"
-#~ msgstr "Opret påmindelse"
-
-#, fuzzy
-#~| msgid "Sort Options"
-#~ msgid "Share Options"
-#~ msgstr "Sorter valgmuligheder"
-
-#, fuzzy
-#~| msgid "Franchise Settings"
-#~ msgid "Franchise Share"
-#~ msgstr "Franchiseindstillinger"
-
-#~ msgid "Page Title"
-#~ msgstr "Sidetitel"
-
-#, fuzzy
-#~ msgid "Neighborhood Title"
-#~ msgstr "Kvartertitel"
-
-#~ msgid "Max Adults"
-#~ msgstr "Højest antal voksne"
-
-#~ msgid "Max Children"
-#~ msgstr "Højest antal børn"
-
-#~ msgid "Smoking"
-#~ msgstr "Rygning"
-
-#~ msgid "Security Deposit"
-#~ msgstr "Depositum"
-
-#~ msgid "Comments"
-#~ msgstr "Bemærkninger"
-
-#~ msgid "Pet Policy Name"
-#~ msgstr "Kæledyrspolitik-navn"
-
-#~ msgid "Pet Policy Term"
-#~ msgstr "Kæledyrspolitik-gyldighed"
 
 #, fuzzy
 #~| msgid "Appliances"
@@ -17407,16 +17647,6 @@ msgstr "Færre valgmuligheder"
 #, fuzzy
 #~| msgid "Office"
 #~ msgid "Office MLSID"
-#~ msgstr "Kontor"
-
-#, fuzzy
-#~| msgid "Office"
-#~ msgid "Office Name"
-#~ msgstr "Kontor"
-
-#, fuzzy
-#~| msgid "Office"
-#~ msgid "Office Phone"
 #~ msgstr "Kontor"
 
 #, fuzzy

@@ -30,13 +30,13 @@ if (!count($videos) or !is_array($videos)) return;
 				id="wpl_videos_video<?php wpl_esc::attr($video['id'] ?? ''); ?>">
 				<?php if ($video['category'] == 'video'): ?>
 					<video id="example_video_<?php wpl_esc::attr($video['raw']['id']); ?>" class="video-js vjs-default-skin"
-						   controls preload="none" width="<?php wpl_esc::attr($video_width); ?>"
+						   controls preload="metadata"<?php if (!empty($video['thumbnail'])) wpl_esc::e(' poster="' . wpl_esc::return_url($video['thumbnail']) . '"'); ?> width="<?php wpl_esc::attr($video_width); ?>"
 						   height="<?php wpl_esc::attr($video_height); ?>" data-setup="{}">
-						<source src="<?php wpl_esc::url($video['url']); ?>"
+						<source src="<?php wpl_esc::url($video['url']); ?><?php if (empty($video['thumbnail'])) echo '#t=0.1'; ?>"
 								type='video/<?php wpl_esc::attr(pathinfo($video['url'], PATHINFO_EXTENSION)); ?>'/>
 					</video>
 				<?php elseif ($video['category'] == 'video_embed'): ?>
-					<?php wpl_esc::e($video['url']); ?>
+					<?php wpl_esc::e(wpl_items::sanitize_embed($video['url'])); ?>
 				<?php endif; ?>
 				<?php if (!empty($video['title'])) wpl_esc::e('<h3 class="wpl-util-hidden" itemprop="name">' . wpl_esc::return_html_t($video['title']) . '</h3>'); ?>
 				<?php if (!empty($video['description'])) wpl_esc::e('<p class="wpl-util-hidden" itemprop="description">' . wpl_esc::return_kses($video['description']) . '</p>'); ?>

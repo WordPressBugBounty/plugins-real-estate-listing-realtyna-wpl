@@ -4,9 +4,9 @@ Donate link: https://realtyna.com/
 Tags: RESO Web API, IDX, MLS, Real Estate, Realty
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 5.5.0
+Stable tag: 5.6.0
 Requires PHP: 7.4
-Version: 5.5.0
+Version: 5.6.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/license-list.html#GPLv2
 
@@ -46,6 +46,31 @@ Submit a support ticket on Realtyna ticketing system: [https://support.realtyna.
 7. Agent listing
 
 == Changelog ==
+= 5.6.0 =
+- Security: Deleting a gallery image, attachment or video accepted a file name containing "../", so a user who could edit one listing could delete files outside its folder; only a bare file name is accepted now. The listing type icon delete is constrained the same way
+- Security: An external gallery image link could carry a quote and inject script into the property page head through the og:image and twitter:image tags (stored XSS); the tags are now escaped and links are cleaned when saved
+- Security: A video embed code was printed on the property page as entered, so a self-registered user could store script on their own listing (stored XSS); embed codes are now limited to iframe/video markup for users without the unfiltered_html capability, and cleaned on output as well. Extend the allowed markup with the wpl_items/sanitize_embed/allowed_html filter
+- Security: Saving a video embed with an existing item ID could overwrite any media item of any listing; the item must now be an embed of the listing being edited
+- Security: The generic listing item save no longer creates gallery, video or attachment items, which skipped the checks of their own handlers
+- Security: Escaped URL fields, the map info window, the print view, the PDF gallery and the nearby places info window
+- Fixed: Google removed the Drawing library from the Maps JavaScript API; WPL now ships its own replacement, so draw-on-map search keeps working without pinning an old API version
+- Fixed: Nearby places on the property page used PlacesService.search, which no longer exists in the Maps API
+- Fixed: Marker clusters used the deprecated google.maps.event.addDomListener
+- Fixed: Dropping a file on the listing wizard uploaded it to the gallery, attachments and videos at once; each uploader now only takes files dropped on its own section
+- Fixed: Videos showed a black player in the listing wizard and on the property page; they now show the thumbnail or the first frame
+- Fixed: State names no longer replace words inside a street or city name, for example "Mt House" becoming "Montana House"
+- Fixed: Similar Listings no longer filters on an empty property type or a zero price
+- Fixed: MLS On The Fly(tm): property type 0 or -1 is no longer sent to the API as a condition
+- Added: Location autocomplete, the map search box and nearby places use the Places API (New) widgets when available. When "Places API (New)" isn't enabled on the Google API key, WPL switches to the legacy widgets automatically for the rest of the visit; add_filter('wpl_googlemaps_legacy_places', '__return_true') always uses the legacy widgets
+- Added: MLS On The Fly(tm): search listings by open house date with sf_openhouse=today, tomorrow, 7days, or range with sf_openhouse_start and sf_openhouse_end (YYYY-MM-DD)
+- Added: MLS On The Fly(tm): a street address search also matches the listing when the MLS writes the street direction, street type or state differently
+- Added: MLS On The Fly(tm): the dashboard statistics count the Realty Feed listings by listing type and property type
+- Added: A filter to override how Request a Visit is sent (wpl_functions_controller/request_a_visit_submit/send)
+- Improved: Listing pages past the 10,000th result, or with a page size larger than the configured ones, return a 404 before any search runs, so crawlers can't trigger MLS API calls for them. Change the cap with the wpl_service_sef/listing_pagination/max_results filter
+- Improved: Paginated and filtered listing pages get their own canonical URL instead of the SEO plugin pointing all of them to the first page; members pages no longer get the WPL main page as canonical
+- Improved: MLS On The Fly(tm): the Open House tag is only fetched for listing cards whose Open House ribbon is enabled, and open house requests are cached more effectively
+- Improved: Default field and category names, and the property page detail-box titles, are translatable in every language; Spanish translations updated
+
 = 5.5.0 =
 - Security: Watch Changes no longer creates or logs in accounts for guests; watching a listing now requires a logged-in user
 - Security: Listing owner checks no longer match guests against unowned listings (user ID 0)

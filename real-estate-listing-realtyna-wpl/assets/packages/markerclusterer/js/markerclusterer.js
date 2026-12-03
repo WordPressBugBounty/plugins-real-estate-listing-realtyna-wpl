@@ -1075,7 +1075,7 @@ ClusterIcon.prototype.onAdd = function() {
   panes.overlayMouseTarget.appendChild(this.div_);
 
   var that = this;
-  google.maps.event.addDomListener(this.div_, 'click', function() {
+  this.div_.addEventListener('click', function() {
     that.triggerClusterClick();
   });
 };

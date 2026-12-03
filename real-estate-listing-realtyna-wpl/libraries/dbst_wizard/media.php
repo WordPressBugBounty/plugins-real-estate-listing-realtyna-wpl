@@ -224,6 +224,8 @@ jQuery(document).ready(function()
     wplj('#fileupload').fileupload(
     {
         url: url,
+        dropZone: wplj('#wpl_gallery_uploader'),
+        pasteZone: null,
         acceptFileTypes: /(<?php wpl_esc::e($ext_str); ?>)$/i,
         dataType: 'json',
         maxFileSize: <?php wpl_esc::numeric($max_size * 1000); ?>,
@@ -591,6 +593,8 @@ jQuery(document).ready(function()
     wplj('#attachment_upload').fileupload(
     {
         url: url,
+        dropZone: wplj('#attachment_upload').closest('.attach-btn-wp'),
+        pasteZone: null,
         acceptFileTypes: /(<?php wpl_esc::e($ext_str); ?>)$/i,
         dataType: 'json',
         maxFileSize: <?php wpl_esc::numeric($max_size * 1000); ?>,
@@ -917,6 +921,9 @@ if(wpl_settings::get('video_uploader'))
 					<input type="hidden" class="vid_name" value="<?php wpl_esc::attr($video->item_name); ?>"/>
 
 					<div class="image-box-wp">
+						<video class="wpl_vid_thumb" controls muted preload="metadata" width="160" height="90"<?php if(trim((string) $video->item_extra3) !== '' and $video->item_extra3 != 'mls') wpl_esc::e(' poster="' . wpl_esc::return_url($video->item_extra3) . '"'); ?>>
+							<source src="<?php wpl_esc::url($vid_folder . $video->item_name); ?><?php if(trim((string) $video->item_extra3) === '' or $video->item_extra3 == 'mls') echo '#t=0.1'; ?>" />
+						</video>
 						<div class="info-wp">
 							<div class="row">
 								<label for=""><?php wpl_esc::html_t('Video Title'); ?>:</label>
@@ -1028,6 +1035,8 @@ jQuery(document).ready(function()
     wplj('#video_upload').fileupload(
     {
         url: url,
+        dropZone: wplj('#uploader'),
+        pasteZone: null,
         acceptFileTypes: /(<?php wpl_esc::e($ext_str); ?>)$/i,
         dataType: 'json',
         maxFileSize: <?php wpl_esc::numeric($max_size * 1000); ?>,
@@ -1061,6 +1070,7 @@ jQuery(document).ready(function()
 						lblCat: "<?php wpl_esc::attr_t('Video Category'); ?>",
 						lblThumb: "<?php wpl_esc::attr_t('Url to Video Thumbnail'); ?>",
                         name: file.name,
+						folder: "<?php wpl_esc::url($vid_folder); ?>",
 						select: "<?php wpl_esc::e(addslashes($video_categories_html)); ?>",
                         mediaConfirm: <?php wpl_esc::e($media_confirm ? 'true' : 'false'); ?>
 					});

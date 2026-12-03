@@ -155,7 +155,12 @@ class wpl_data_structure_controller extends wpl_controller
 	private function gicon_delete($icon)
 	{
 		if(trim($icon ?? '') == '') $icon = wpl_request::getVar('icon');
-		$dest = WPL_ABSPATH . 'assets' . DS . 'img' . DS . 'listing_types' . DS . 'gicon' . DS . $icon;
+
+		/** icon comes from the request: only a bare file name inside the gicon folder **/
+		$icon = (string) $icon;
+		if($icon === '' or $icon !== wp_basename($icon) or strpbrk($icon, "/\\\0") !== false or in_array($icon, array('.', '..'), true)) exit;
+
+		$dest =WPL_ABSPATH . 'assets' . DS . 'img' . DS . 'listing_types' . DS . 'gicon' . DS . $icon;
 		
 		if (wpl_file::exists($dest)) wpl_file::delete($dest);
         

@@ -235,7 +235,10 @@ class wpl_functions_controller extends wpl_controller
 			$returnData['success'] = 0;
 			$returnData['message'] = wpl_esc::return_html_t('The security nonce is not valid!');
 		} else {
-			if (wpl_global::request_a_visit_send($parameters)) {
+			$sent = apply_filters('wpl_functions_controller/request_a_visit_submit/send', null, $parameters, $property_id);
+			if ($sent === null) $sent = wpl_global::request_a_visit_send($parameters);
+
+			if ($sent) {
 				$returnData['success'] = 1;
 				$returnData['message'] = wpl_esc::return_html_t('Request a visit sent successfully.');
 			} else {

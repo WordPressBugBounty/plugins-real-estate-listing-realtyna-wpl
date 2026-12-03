@@ -235,6 +235,11 @@ elseif($format == 'text' and !$done_this)
 					'compare' => '=',
 				];
 			}
+
+			/** A street address also matches by its parts, whatever the MLS made of its direction, street type or state **/
+			$addressCondition = wpl_locations::get_rf_address_condition($value);
+			if($addressCondition) $orQuery[] = ['key' => 'raw', 'value' => $addressCondition, 'compare' => '='];
+
 			$query[] = $orQuery;
 		} else {
 			$query[] = [

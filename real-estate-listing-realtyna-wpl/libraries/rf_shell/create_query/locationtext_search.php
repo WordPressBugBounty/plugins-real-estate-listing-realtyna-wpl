@@ -17,6 +17,11 @@ if($format == 'locationtextsearch' and !$done_this)
 			'compare' => '=',
 		];
 	}
+
+	/** A street address also matches by its parts, whatever the MLS made of its direction, street type or state **/
+	$addressCondition = wpl_locations::get_rf_address_condition($value);
+	if($addressCondition) $orQuery[] = ['key' => 'raw', 'value' => $addressCondition, 'compare' => '='];
+
 	$query[] = $orQuery;
 	$done_this = true;
 }
@@ -115,6 +120,14 @@ elseif($format == 'advancedlocationtextsearch' and !$done_this)
 			'relation' => 'OR',
 		];
 		$value = str_replace('#', '', $value);
+
+		/** A street address also matches by its parts, whatever the MLS made of its direction, street type or state **/
+		if(in_array('location_text', $columns, true))
+		{
+			$addressCondition = wpl_locations::get_rf_address_condition(stripslashes($value));
+			if($addressCondition) $orQuery[] = ['key' => 'raw', 'value' => $addressCondition, 'compare' => '='];
+		}
+
 		foreach($columns as $column)
 		{
 			$valueArray = wpl_locations::getAbbrAndFull($value);

@@ -15086,6 +15086,682 @@ msgstr "More options"
 msgid "Fewer options"
 msgstr "Fewer options"
 
+#: languages/wpl-dbst-strings.php:15
+msgid "About"
+msgstr "About"
+
+#: languages/wpl-dbst-strings.php:16
+msgid "Addon Calendar"
+msgstr "Addon Calendar"
+
+#: languages/wpl-dbst-strings.php:17
+msgid "Add On Video"
+msgstr "Add On Video"
+
+#: languages/wpl-dbst-strings.php:18
+msgid "Addon Video"
+msgstr "Addon Video"
+
+#: languages/wpl-dbst-strings.php:19
+msgid "Address Location"
+msgstr "Address Location"
+
+#: languages/wpl-dbst-strings.php:20
+msgid "Address Map"
+msgstr "Address Map"
+
+#: languages/wpl-dbst-strings.php:21
+msgid "Age"
+msgstr "Age"
+
+#: languages/wpl-dbst-strings.php:22
+msgid "Agent Name"
+msgstr "Agent Name"
+
+#: languages/wpl-dbst-strings.php:23
+msgid "Age of Listing"
+msgstr "Age of Listing"
+
+#: languages/wpl-dbst-strings.php:24
+msgid "Age Of Listing"
+msgstr "Age Of Listing"
+
+#: languages/wpl-dbst-strings.php:25
+msgid "Airport"
+msgstr "Airport"
+
+#: languages/wpl-dbst-strings.php:26
+msgid "Alias / Permalink"
+msgstr "Alias / Permalink"
+
+#: languages/wpl-dbst-strings.php:28
+msgid "Attachments"
+msgstr "Attachments"
+
+#: languages/wpl-dbst-strings.php:30
+msgid "Basement"
+msgstr "Basement"
+
+#: languages/wpl-dbst-strings.php:31
+msgid "Basic Details"
+msgstr "Basic Details"
+
+#: languages/wpl-dbst-strings.php:32
+msgid "Basic Info"
+msgstr "Basic Info"
+
+#: languages/wpl-dbst-strings.php:34
+msgid "Beach"
+msgstr "Beach"
+
+#: languages/wpl-dbst-strings.php:36
+msgid "Birthday"
+msgstr "Birthday"
+
+#: languages/wpl-dbst-strings.php:38
+msgid "Building Name"
+msgstr "Building Name"
+
+#: languages/wpl-dbst-strings.php:39
+msgid "Built-up Area"
+msgstr "Built-up Area"
+
+#: languages/wpl-dbst-strings.php:40
+msgid "Built Up Area"
+msgstr "Built Up Area"
+
+#: languages/wpl-dbst-strings.php:41
+msgid "Built Year"
+msgstr "Built Year"
+
+#: languages/wpl-dbst-strings.php:42
+msgid "Bus Station"
+msgstr "Bus Station"
+
+#: languages/wpl-dbst-strings.php:43
+msgid "Calendar Addon"
+msgstr "Calendar Addon"
+
+#: languages/wpl-dbst-strings.php:46
+msgid "CC"
+msgstr "CC"
+
+#: languages/wpl-dbst-strings.php:47
+msgid "CD Player"
+msgstr "CD Player"
+
+#: languages/wpl-dbst-strings.php:48
+msgid "Cinema"
+msgstr "Cinema"
+
+#: languages/wpl-dbst-strings.php:49
+msgid "Cleaning Service"
+msgstr "Cleaning Service"
+
+#: languages/wpl-dbst-strings.php:50
+msgid "Coffee Shop"
+msgstr "Coffee Shop"
+
+#: languages/wpl-dbst-strings.php:52
+msgid "Comments"
+msgstr "Comments"
+
+#: languages/wpl-dbst-strings.php:53
+msgid "Company Address"
+msgstr "Company Address"
+
+#: languages/wpl-dbst-strings.php:54
+msgid "Company Data"
+msgstr "Company Data"
+
+#: languages/wpl-dbst-strings.php:55
+msgid "Company Logo"
+msgstr "Company Logo"
+
+#: languages/wpl-dbst-strings.php:56
+msgid "Company Name"
+msgstr "Company Name"
+
+#: languages/wpl-dbst-strings.php:57
+msgid "Complex Addon"
+msgstr "Complex Addon"
+
+#: languages/wpl-dbst-strings.php:58
+msgid "Complex Description"
+msgstr "Complex Description"
+
+#: languages/wpl-dbst-strings.php:59
+msgid "Complex Page Title"
+msgstr "Complex Page Title"
+
+#: languages/wpl-dbst-strings.php:60
+msgid "Complex Title"
+msgstr "Complex Title"
+
+#: languages/wpl-dbst-strings.php:61
+msgid "Construnction Stage"
+msgstr "Construnction Stage"
+
+#: languages/wpl-dbst-strings.php:63
+msgid "Contact Info"
+msgstr "Contact Info"
+
+#: languages/wpl-dbst-strings.php:64
+msgid "Contact information"
+msgstr "Contact information"
+
+#: languages/wpl-dbst-strings.php:66
+msgid "Cooling System"
+msgstr "Cooling System"
+
+#: languages/wpl-dbst-strings.php:68
+msgid "Date Added"
+msgstr "Date Added"
+
+#: languages/wpl-dbst-strings.php:69
+msgid "Days On Market"
+msgstr "Days On Market"
+
+#: languages/wpl-dbst-strings.php:71
+msgid "Description Meta Data"
+msgstr "Description Meta Data"
+
+#: languages/wpl-dbst-strings.php:73
+msgid "Dishes"
+msgstr "Dishes"
+
+#: languages/wpl-dbst-strings.php:74
+msgid "Dishwasher"
+msgstr "Dishwasher"
+
+#: languages/wpl-dbst-strings.php:75
+msgid "Edit Date"
+msgstr "Edit Date"
+
+#: languages/wpl-dbst-strings.php:76
+msgid "Elevator"
+msgstr "Elevator"
+
+#: languages/wpl-dbst-strings.php:80
+msgid "Energy Tag Value"
+msgstr "Energy Tag Value"
+
+#: languages/wpl-dbst-strings.php:81
+msgid "Events"
+msgstr "Events"
+
+#: languages/wpl-dbst-strings.php:82
+msgid "Extra 1"
+msgstr "Extra 1"
+
+#: languages/wpl-dbst-strings.php:83
+msgid "Extra 2"
+msgstr "Extra 2"
+
+#: languages/wpl-dbst-strings.php:84
+msgid "Extra 3"
+msgstr "Extra 3"
+
+#: languages/wpl-dbst-strings.php:85
+msgid "Extra 4"
+msgstr "Extra 4"
+
+#: languages/wpl-dbst-strings.php:86
+msgid "Extra 5"
+msgstr "Extra 5"
+
+#: languages/wpl-dbst-strings.php:87
+msgid "Fax"
+msgstr "Fax"
+
+#: languages/wpl-dbst-strings.php:90
+msgid "Fence"
+msgstr "Fence"
+
+#: languages/wpl-dbst-strings.php:92
+msgid "Finalize Date"
+msgstr "Finalize Date"
+
+#: languages/wpl-dbst-strings.php:93
+msgid "Fireplace"
+msgstr "Fireplace"
+
+#: languages/wpl-dbst-strings.php:95
+msgid "Floor Number"
+msgstr "Floor Number"
+
+#: languages/wpl-dbst-strings.php:97
+msgid "Franchise Share"
+msgstr "Franchise Share"
+
+#: languages/wpl-dbst-strings.php:98
+msgid "Furnished"
+msgstr "Furnished"
+
+#: languages/wpl-dbst-strings.php:99
+msgid "Gallery"
+msgstr "Gallery"
+
+#: languages/wpl-dbst-strings.php:100
+msgid "Garden"
+msgstr "Garden"
+
+#: languages/wpl-dbst-strings.php:101
+msgid "Gender"
+msgstr "Gender"
+
+#: languages/wpl-dbst-strings.php:103
+msgid "Group"
+msgstr "Group"
+
+#: languages/wpl-dbst-strings.php:104
+msgid "Gymnasium"
+msgstr "Gymnasium"
+
+#: languages/wpl-dbst-strings.php:105
+msgid "Hair Dryer"
+msgstr "Hair Dryer"
+
+#: languages/wpl-dbst-strings.php:106
+msgid "Half Bathrooms"
+msgstr "Half Bathrooms"
+
+#: languages/wpl-dbst-strings.php:107
+msgid "Heating System"
+msgstr "Heating System"
+
+#: languages/wpl-dbst-strings.php:108
+msgid "High Ceiling"
+msgstr "High Ceiling"
+
+#: languages/wpl-dbst-strings.php:109
+msgid "Hospital"
+msgstr "Hospital"
+
+#: languages/wpl-dbst-strings.php:110
+msgid "Hot Offer"
+msgstr "Hot Offer"
+
+#: languages/wpl-dbst-strings.php:111
+msgid "Hot Tub"
+msgstr "Hot Tub"
+
+#: languages/wpl-dbst-strings.php:114
+msgid "Image Gallery"
+msgstr "Image Gallery"
+
+#: languages/wpl-dbst-strings.php:115
+msgid "Importer Addon"
+msgstr "Importer Addon"
+
+#: languages/wpl-dbst-strings.php:116
+msgid "Internet"
+msgstr "Internet"
+
+#: languages/wpl-dbst-strings.php:117
+msgid "Iron"
+msgstr "Iron"
+
+#: languages/wpl-dbst-strings.php:118
+msgid "Jacuzzi"
+msgstr "Jacuzzi"
+
+#: languages/wpl-dbst-strings.php:119
+msgid "Kitchen"
+msgstr "Kitchen"
+
+#: languages/wpl-dbst-strings.php:120
+msgid "Last Login Date"
+msgstr "Last Login Date"
+
+#: languages/wpl-dbst-strings.php:123
+msgid "Last Visit Date"
+msgstr "Last Visit Date"
+
+#: languages/wpl-dbst-strings.php:125
+msgid "List Date"
+msgstr "List Date"
+
+#: languages/wpl-dbst-strings.php:127
+msgid "Listing Setting"
+msgstr "Listing Setting"
+
+#: languages/wpl-dbst-strings.php:128
+msgid "Listings Viewed"
+msgstr "Listings Viewed"
+
+#: languages/wpl-dbst-strings.php:132
+msgid "Logins"
+msgstr "Logins"
+
+#: languages/wpl-dbst-strings.php:135
+msgid "Main Email"
+msgstr "Main Email"
+
+#: languages/wpl-dbst-strings.php:136
+msgid "Main View"
+msgstr "Main View"
+
+#: languages/wpl-dbst-strings.php:138
+msgid "Marital Status"
+msgstr "Marital Status"
+
+#: languages/wpl-dbst-strings.php:139
+msgid "Max Adults"
+msgstr "Max Adults"
+
+#: languages/wpl-dbst-strings.php:140
+msgid "Max Children"
+msgstr "Max Children"
+
+#: languages/wpl-dbst-strings.php:145
+msgid "Microwave"
+msgstr "Microwave"
+
+#: languages/wpl-dbst-strings.php:146
+msgid "MLS Addon"
+msgstr "MLS Addon"
+
+#: languages/wpl-dbst-strings.php:147
+msgid "MLS Agent ID"
+msgstr "MLS Agent ID"
+
+#: languages/wpl-dbst-strings.php:148
+msgid "MLS Field"
+msgstr "MLS Field"
+
+#: languages/wpl-dbst-strings.php:149
+msgid "MLS On The Fly™"
+msgstr "MLS On The Fly™"
+
+#: languages/wpl-dbst-strings.php:150
+msgid "MLS Value"
+msgstr "MLS Value"
+
+#: languages/wpl-dbst-strings.php:152
+msgid "Modification Timestamp"
+msgstr "Modification Timestamp"
+
+#: languages/wpl-dbst-strings.php:154
+msgid "Name and Location"
+msgstr "Name and Location"
+
+#: languages/wpl-dbst-strings.php:156
+msgid "Neighborhoods Addon"
+msgstr "Neighborhoods Addon"
+
+#: languages/wpl-dbst-strings.php:157
+msgid "Neighborhood Title"
+msgstr "Neighborhood Title"
+
+#: languages/wpl-dbst-strings.php:158
+msgid "Office Email"
+msgstr "Office Email"
+
+#: languages/wpl-dbst-strings.php:159
+msgid "Office Id"
+msgstr "Office Id"
+
+#: languages/wpl-dbst-strings.php:160
+msgid "Office Logo"
+msgstr "Office Logo"
+
+#: languages/wpl-dbst-strings.php:161
+msgid "Office Name"
+msgstr "Office Name"
+
+#: languages/wpl-dbst-strings.php:162
+msgid "Office Phone"
+msgstr "Office Phone"
+
+#: languages/wpl-dbst-strings.php:163
+msgid "Open House"
+msgstr "Open House"
+
+#: languages/wpl-dbst-strings.php:164
+msgid "Open House Dates"
+msgstr "Open House Dates"
+
+#: languages/wpl-dbst-strings.php:165
+msgid "Open Houses Dates"
+msgstr "Open Houses Dates"
+
+#: languages/wpl-dbst-strings.php:167
+msgid "Oven"
+msgstr "Oven"
+
+#: languages/wpl-dbst-strings.php:168
+msgid "Page Title"
+msgstr "Page Title"
+
+#: languages/wpl-dbst-strings.php:170
+msgid "Park"
+msgstr "Park"
+
+#: languages/wpl-dbst-strings.php:172
+msgid "Patio"
+msgstr "Patio"
+
+#: languages/wpl-dbst-strings.php:173
+msgid "Personal Data"
+msgstr "Personal Data"
+
+#: languages/wpl-dbst-strings.php:175
+msgid "Pet Policy Name"
+msgstr "Pet Policy Name"
+
+#: languages/wpl-dbst-strings.php:176
+msgid "Pet Policy Term"
+msgstr "Pet Policy Term"
+
+#: languages/wpl-dbst-strings.php:179
+msgid "Phone and Email"
+msgstr "Phone and Email"
+
+#: languages/wpl-dbst-strings.php:180
+msgid "Place"
+msgstr "Place"
+
+#: languages/wpl-dbst-strings.php:187
+msgid "Property Page Title"
+msgstr "Property Page Title"
+
+#: languages/wpl-dbst-strings.php:188
+msgid "Property Title"
+msgstr "Property Title"
+
+#: languages/wpl-dbst-strings.php:191
+msgid "Record ID"
+msgstr "Record ID"
+
+#: languages/wpl-dbst-strings.php:192
+msgid "Ref ID"
+msgstr "Ref ID"
+
+#: languages/wpl-dbst-strings.php:193
+msgid "Refrigerator"
+msgstr "Refrigerator"
+
+#: languages/wpl-dbst-strings.php:194
+msgid "Reminders"
+msgstr "Reminders"
+
+#: languages/wpl-dbst-strings.php:196
+msgid "Requests"
+msgstr "Requests"
+
+#: languages/wpl-dbst-strings.php:197
+msgid "Request Type"
+msgstr "Request Type"
+
+#: languages/wpl-dbst-strings.php:198
+msgid "Roof Deck"
+msgstr "Roof Deck"
+
+#: languages/wpl-dbst-strings.php:200
+msgid "Rooms and Sizes"
+msgstr "Rooms and Sizes"
+
+#: languages/wpl-dbst-strings.php:201
+msgid "Rooms And Sizes"
+msgstr "Rooms And Sizes"
+
+#: languages/wpl-dbst-strings.php:202
+msgid "Satelite"
+msgstr "Satelite"
+
+#: languages/wpl-dbst-strings.php:205
+msgid "Secondary Email"
+msgstr "Secondary Email"
+
+#: languages/wpl-dbst-strings.php:206
+msgid "Second View"
+msgstr "Second View"
+
+#: languages/wpl-dbst-strings.php:207
+msgid "Security"
+msgstr "Security"
+
+#: languages/wpl-dbst-strings.php:208
+msgid "Security Deposit"
+msgstr "Security Deposit"
+
+#: languages/wpl-dbst-strings.php:209
+msgid "Setup a Reminder"
+msgstr "Setup a Reminder"
+
+#: languages/wpl-dbst-strings.php:210
+msgid "Sex"
+msgstr "Sex"
+
+#: languages/wpl-dbst-strings.php:211
+msgid "Share Options"
+msgstr "Share Options"
+
+#: languages/wpl-dbst-strings.php:212
+msgid "Shopping Center"
+msgstr "Shopping Center"
+
+#: languages/wpl-dbst-strings.php:213
+msgid "Show Address?"
+msgstr "Show Address?"
+
+#: languages/wpl-dbst-strings.php:214
+msgid "Show Marker/Pin?"
+msgstr "Show Marker/Pin?"
+
+#: languages/wpl-dbst-strings.php:215
+msgid "Smoking"
+msgstr "Smoking"
+
+#: languages/wpl-dbst-strings.php:216
+msgid "Specialties"
+msgstr "Specialties"
+
+#: languages/wpl-dbst-strings.php:217
+msgid "Square Footage"
+msgstr "Square Footage"
+
+#: languages/wpl-dbst-strings.php:220
+msgid "Steam"
+msgstr "Steam"
+
+#: languages/wpl-dbst-strings.php:222
+msgid "Stove"
+msgstr "Stove"
+
+#: languages/wpl-dbst-strings.php:224
+msgid "Street Number"
+msgstr "Street Number"
+
+#: languages/wpl-dbst-strings.php:225
+msgid "Street Suffix"
+msgstr "Street Suffix"
+
+#: languages/wpl-dbst-strings.php:227
+msgid "Suggestion Search"
+msgstr "Suggestion Search"
+
+#: languages/wpl-dbst-strings.php:228
+msgid "Swimming Pool"
+msgstr "Swimming Pool"
+
+#: languages/wpl-dbst-strings.php:229
+msgid "System Appliances"
+msgstr "System Appliances"
+
+#: languages/wpl-dbst-strings.php:230
+msgid "System Features"
+msgstr "System Features"
+
+#: languages/wpl-dbst-strings.php:231
+msgid "System Neighborhoods"
+msgstr "System Neighborhoods"
+
+#: languages/wpl-dbst-strings.php:232
+msgid "System Users"
+msgstr "System Users"
+
+#: languages/wpl-dbst-strings.php:234
+msgid "Telephone"
+msgstr "Telephone"
+
+#: languages/wpl-dbst-strings.php:236
+msgid "Third View"
+msgstr "Third View"
+
+#: languages/wpl-dbst-strings.php:237
+msgid "Ticket ID"
+msgstr "Ticket ID"
+
+#: languages/wpl-dbst-strings.php:238
+msgid "Ticket Posts"
+msgstr "Ticket Posts"
+
+#: languages/wpl-dbst-strings.php:239
+msgid "Tickets"
+msgstr "Tickets"
+
+#: languages/wpl-dbst-strings.php:242
+msgid "Towels"
+msgstr "Towels"
+
+#: languages/wpl-dbst-strings.php:243
+msgid "Train Station"
+msgstr "Train Station"
+
+#: languages/wpl-dbst-strings.php:244
+msgid "TV"
+msgstr "TV"
+
+#: languages/wpl-dbst-strings.php:250
+msgid "Washing Machine"
+msgstr "Washing Machine"
+
+#: languages/wpl-dbst-strings.php:251
+msgid "Website"
+msgstr "Website"
+
+#: languages/wpl-dbst-strings.php:252
+msgid "Year Built"
+msgstr "Year Built"
+
+#: languages/wpl-dbst-strings.php:253
+msgid "Zillow Home Value Widget"
+msgstr "Zillow Home Value Widget"
+
+#: languages/wpl-dbst-strings.php:254
+msgid "Zillow Rental Value Widget"
+msgstr "Zillow Rental Value Widget"
+
+#: languages/wpl-dbst-strings.php:255
+msgid "Zillow Screen Name"
+msgstr "Zillow Screen Name"
+
+#: languages/wpl-dbst-strings.php:256
+msgid "Zipcode"
+msgstr "Zipcode"
+
 #, fuzzy
 #~| msgid "Confirmed"
 #~ msgid "Media Confirm"

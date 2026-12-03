@@ -2,11 +2,6 @@
 /** no direct access **/
 defined('_WPLEXEC') or die('Restricted access');
 
-if(wpl_global::zap_search_enabled())
-{
-    $search = new Flare\Rush\Search;
-}
-
 ?>
 <div class="side-6 side-statistic1">
     <div class="panel-wp">
@@ -14,8 +9,7 @@ if(wpl_global::zap_search_enabled())
         <div class="panel-body">
         	<?php
 
-                if(isset($search)) $properties = $search->get_stats('listing');
-                else $properties = wpl_db::select("SELECT COUNT(*) as count, `listing` FROM `#__wpl_properties` WHERE `finalized`='1' AND `confirmed`='1' AND `expired`='0' AND `deleted`='0' and `source` in ('wpl', 'mls', 'importer') GROUP BY `listing`", 'loadAssocList');
+                $properties = wpl_property::get_stats('listing');
 				
 				$data = array();
                 $total = 0;
@@ -52,8 +46,7 @@ if(wpl_global::zap_search_enabled())
         <h3><?php wpl_esc::html_t('Properties by property types'); ?></h3>
         <div class="panel-body">
         	<?php
-                if(isset($search)) $properties = $search->get_stats('property_type');
-                else $properties = wpl_db::select("SELECT COUNT(*) as count, `property_type` FROM `#__wpl_properties` WHERE `finalized`='1' AND `expired`='0' AND `confirmed`='1' AND `deleted`='0' AND `source` in ('wpl', 'mls', 'importer') GROUP BY `property_type`", 'loadAssocList');
+                $properties = wpl_property::get_stats('property_type');
 				
 				$data = array();
                 $total = 0;

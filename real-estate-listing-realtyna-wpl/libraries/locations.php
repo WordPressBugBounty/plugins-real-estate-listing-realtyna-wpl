@@ -666,22 +666,112 @@ class wpl_locations
 		return $text;
 	}
 
+	public static $usStates = ["AL"=>"Alabama","AK"=>"Alaska","AZ"=>"Arizona","AR"=>"Arkansas","CA"=>"California","CO"=>"Colorado","CT"=>"Connecticut","DE"=>"Delaware","FL"=>"Florida","GA"=>"Georgia","HI"=>"Hawaii","ID"=>"Idaho","IL"=>"Illinois","IN"=>"Indiana","IA"=>"Iowa","KS"=>"Kansas","KY"=>"Kentucky","LA"=>"Louisiana","ME"=>"Maine","MD"=>"Maryland","MA"=>"Massachusetts","MI"=>"Michigan","MN"=>"Minnesota","MS"=>"Mississippi","MO"=>"Missouri","MT"=>"Montana","NE"=>"Nebraska","NV"=>"Nevada","NH"=>"New Hampshire","NJ"=>"New Jersey","NM"=>"New Mexico","NY"=>"New York","NC"=>"North Carolina","ND"=>"North Dakota","OH"=>"Ohio","OK"=>"Oklahoma","OR"=>"Oregon","PA"=>"Pennsylvania","RI"=>"Rhode Island","SC"=>"South Carolina","SD"=>"South Dakota","TN"=>"Tennessee","TX"=>"Texas","UT"=>"Utah","VT"=>"Vermont","VA"=>"Virginia","WA"=>"Washington","WV"=>"West Virginia","WI"=>"Wisconsin","WY"=>"Wyoming"];
+
+	/**
+	 * Regex matching $state only where a state sits in an address: as its own segment, or right
+	 * before a ZIP code, as in "Mountain House, CA 95391" or "Mountain House CA".
+	 *
+	 * Replacing the token anywhere turned words into states: "Mountain House" is abbreviated to
+	 * "Mt House" first, and "Mt" then became "Montana House". Abbreviations only match uppercase
+	 * unless a ZIP code follows, so "Mt", "In" or "Me" inside a street or city name are left alone.
+	 *
+	 * @param string $state
+	 * @param bool $is_abbreviation
+	 * @return string
+	 */
+	private static function state_pattern($state, $is_abbreviation)
+	{
+		$state = preg_quote($state, '/');
+		$before = '(?:^|(?<=[\s,]))';
+		$zip = '(?=\s+\d{5}(?:-\d{4})?\s*(?:,|$))';
+		$end = '(?=\s*(?:,|$))';
+
+		if($is_abbreviation) return "/$before(?:(?i:$state)$zip|$state$end)/";
+		return "/$before$state(?:$zip|$end)/i";
+	}
+
 	public static function makeFullState($text)
 	{
-		$usStates = ["AL"=>"Alabama","AK"=>"Alaska","AZ"=>"Arizona","AR"=>"Arkansas","CA"=>"California","CO"=>"Colorado","CT"=>"Connecticut","DE"=>"Delaware","FL"=>"Florida","GA"=>"Georgia","HI"=>"Hawaii","ID"=>"Idaho","IL"=>"Illinois","IN"=>"Indiana","IA"=>"Iowa","KS"=>"Kansas","KY"=>"Kentucky","LA"=>"Louisiana","ME"=>"Maine","MD"=>"Maryland","MA"=>"Massachusetts","MI"=>"Michigan","MN"=>"Minnesota","MS"=>"Mississippi","MO"=>"Missouri","MT"=>"Montana","NE"=>"Nebraska","NV"=>"Nevada","NH"=>"New Hampshire","NJ"=>"New Jersey","NM"=>"New Mexico","NY"=>"New York","NC"=>"North Carolina","ND"=>"North Dakota","OH"=>"Ohio","OK"=>"Oklahoma","OR"=>"Oregon","PA"=>"Pennsylvania","RI"=>"Rhode Island","SC"=>"South Carolina","SD"=>"South Dakota","TN"=>"Tennessee","TX"=>"Texas","UT"=>"Utah","VT"=>"Vermont","VA"=>"Virginia","WA"=>"Washington","WV"=>"West Virginia","WI"=>"Wisconsin","WY"=>"Wyoming"];
-		foreach($usStates as $abbr => $full) {
-			$text = preg_replace("/\b$abbr\b/i", $full, $text);
+		foreach(static::$usStates as $abbr => $full) {
+			$text = preg_replace(static::state_pattern($abbr, true), $full, $text);
 		}
 		return $text;
 	}
 
 	public static function makeAbbreviationState($text)
 	{
-		$usStates = ["AL"=>"Alabama","AK"=>"Alaska","AZ"=>"Arizona","AR"=>"Arkansas","CA"=>"California","CO"=>"Colorado","CT"=>"Connecticut","DE"=>"Delaware","FL"=>"Florida","GA"=>"Georgia","HI"=>"Hawaii","ID"=>"Idaho","IL"=>"Illinois","IN"=>"Indiana","IA"=>"Iowa","KS"=>"Kansas","KY"=>"Kentucky","LA"=>"Louisiana","ME"=>"Maine","MD"=>"Maryland","MA"=>"Massachusetts","MI"=>"Michigan","MN"=>"Minnesota","MS"=>"Mississippi","MO"=>"Missouri","MT"=>"Montana","NE"=>"Nebraska","NV"=>"Nevada","NH"=>"New Hampshire","NJ"=>"New Jersey","NM"=>"New Mexico","NY"=>"New York","NC"=>"North Carolina","ND"=>"North Dakota","OH"=>"Ohio","OK"=>"Oklahoma","OR"=>"Oregon","PA"=>"Pennsylvania","RI"=>"Rhode Island","SC"=>"South Carolina","SD"=>"South Dakota","TN"=>"Tennessee","TX"=>"Texas","UT"=>"Utah","VT"=>"Vermont","VA"=>"Virginia","WA"=>"Washington","WV"=>"West Virginia","WI"=>"Wisconsin","WY"=>"Wyoming"];
-		foreach($usStates as $abbr => $full) {
-			$text = preg_replace("/\b$full\b/i", $abbr, $text);
+		foreach(static::$usStates as $abbr => $full) {
+			$text = preg_replace(static::state_pattern($full, false), $abbr, $text);
 		}
 		return $text;
+	}
+
+	/**
+	 * Builds a RealtyFeed (OData) condition that finds a street address however the MLS wrote it.
+	 *
+	 * Matching the whole text against UnparsedAddress misses as soon as one detail differs, and the
+	 * details differ often: "828 Simplicidad Street, Mountain House, CA 95391" is stored as
+	 * "828 W Simplicidad St, Mountain House, California 95391". So the address is matched by its
+	 * parts instead: the street number, each word of the street name, and the ZIP code.
+	 * The street direction, street type and unit are left out, since any of them may be written
+	 * differently or be missing on either side.
+	 *
+	 * @param string $text Searched text
+	 * @param string $field RealtyFeed address field
+	 * @return string|null The condition, or null when the text does not start with a street number
+	 */
+	public static function get_rf_address_condition($text, $field = 'UnparsedAddress')
+	{
+		$text = trim(str_replace('#', ' ', stripslashes((string) $text)));
+		$parts = array_map('trim', explode(',', $text));
+
+		if(!preg_match('/^(\d+[A-Za-z]?)\s+(.+)$/', $parts[0] ?? '', $match)) return null;
+
+		$number = $match[1];
+		$words = preg_split('/\s+/', trim($match[2]));
+
+		// The unit is not part of the street name: "123 Main St Unit 5"
+		foreach($words as $i => $word)
+		{
+			if(in_array(strtolower(rtrim($word, '.')), ['unit', 'apt', 'ste', 'suite', 'bldg'], true))
+			{
+				$words = array_slice($words, 0, $i);
+				break;
+			}
+		}
+
+		$directions = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw', 'north', 'south', 'east', 'west', 'northeast', 'northwest', 'southeast', 'southwest'];
+		$types = ['ave', 'blvd', 'cir', 'ct', 'way', 'loop', 'row', 'aly', 'alley'];
+		foreach(static::$abbreviationList as $full => $abbr)
+		{
+			$types[] = strtolower($full);
+			$types[] = strtolower($abbr);
+		}
+
+		$is = function($word, $list) { return in_array(strtolower(rtrim($word, '.')), $list, true); };
+
+		// Trailing street type and direction, then leading direction. One word is always kept,
+		// so streets named after them ("100 North St", "5 Park Ave") still have a name to match.
+		while(count($words) > 1 and $is(end($words), $types)) array_pop($words);
+		while(count($words) > 1 and $is(end($words), $directions)) array_pop($words);
+		while(count($words) > 1 and $is($words[0], $directions)) array_shift($words);
+
+		$words = array_values(array_filter($words, function($word) { return trim($word) !== ''; }));
+		if(!count($words)) return null;
+
+		$quote = function($value) { return "'" . str_replace("'", "''", $value) . "'"; };
+
+		// RealtyFeed ignores startswith(), so the number is matched with contains(). The trailing space
+		// keeps "828" from matching "8280"; "1828" on the same street and ZIP code is the one overlap left.
+		$conditions = ["contains($field, " . $quote($number . ' ') . ")"];
+		foreach($words as $word) $conditions[] = "contains($field, " . $quote($word) . ")";
+
+		if(preg_match('/\b(\d{5})(?:-\d{4})?\s*$/', $text, $zip)) $conditions[] = "PostalCode eq " . $quote($zip[1]);
+
+		$condition = '(' . implode(' and ', $conditions) . ')';
+
+		return apply_filters('wpl_locations/get_rf_address_condition', $condition, $text, $field);
 	}
 
 	public static function makeFull($text)

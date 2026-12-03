@@ -967,6 +967,33 @@ class wpl_property
     }
 
     /**
+     * Returns number of active listings grouped by listing type or property type (backend dashboard statistics).
+     * With MLS On The Fly the stats come from RealtyFeed only; the local table is not queried.
+     * @author David.M
+     * @static
+     * @param string $field listing|property_type
+     * @return array rows of ['count' => int, $field => id]
+     */
+    public static function get_stats($field)
+    {
+        if(!in_array($field, array('listing', 'property_type'))) return array();
+
+        if(wpl_settings::is_mls_on_the_fly()) return apply_filters('wpl_property/get_stats', wpl_rf_property::getInstance()->get_stats($field), $field);
+
+        /* Start - Zap Search */
+        if(wpl_global::zap_search_enabled())
+        {
+            $search = new Flare\Rush\Search;
+            return apply_filters('wpl_property/get_stats', (array) $search->get_stats($field), $field);
+        }
+        /* End - Zap Search */
+
+        $stats = wpl_db::select(wpl_db::prepare("SELECT COUNT(*) AS count, %i FROM `#__wpl_properties` WHERE `finalized`='1' AND `confirmed`='1' AND `expired`='0' AND `deleted`='0' AND `source` IN ('wpl', 'mls', 'importer') GROUP BY %i", $field, $field), 'loadAssocList');
+
+        return apply_filters('wpl_property/get_stats', (array) $stats, $field);
+    }
+
+    /**
      * Finalize a property and render needed data
      * @author Howard <howard@realtyna.com>
      * @static
