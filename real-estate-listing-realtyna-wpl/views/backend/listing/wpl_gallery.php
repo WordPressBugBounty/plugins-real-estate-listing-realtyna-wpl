@@ -20,7 +20,12 @@ class wpl_listing_controller extends wpl_controller
 		}
         
 		/** pid came from the request and was never checked against the caller **/
-		$this->assert_can_edit_property(wpl_request::getVar('pid'));
+		$pid = $this->assert_can_edit_property(wpl_request::getVar('pid'));
+
+		/** the handlers below read pid and kind from the request again: hand them the checked ID and the listing's own kind,
+		    so "5/../../" or kind=2 (the user profile folders) can't steer a path elsewhere **/
+		wpl_request::setVar('pid', $pid);
+		wpl_request::setVar('kind', (int) wpl_property::get_property_kind($pid));
 
 		if($function == 'upload') $this->upload();
 		elseif($function == 'title_update') wpl_items::update_file(wpl_request::getVar('image'), wpl_request::getVar('pid'), array('item_extra1'=>wpl_request::getVar('value')));

@@ -9,7 +9,8 @@ class wpl_listings_controller extends wpl_controller
     public function display()
     {
         $function = wpl_request::getVar('wpl_function');
-        $pid = wpl_request::getVar('pid');
+        /** pid is a listing ID; the raw string reached wpl_property::purge() and its folder delete **/
+        $pid = (int) wpl_request::getVar('pid');
         
         // Check Nonce
         if(!wpl_security::verify_nonce(wpl_request::getVar('_wpnonce', ''), 'wpl_listings')) {

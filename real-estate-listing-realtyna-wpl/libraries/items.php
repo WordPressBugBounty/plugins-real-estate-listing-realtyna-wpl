@@ -303,6 +303,9 @@ class wpl_items
 	{
 		/** first validation **/
 		if(!trim($parent_id ?? '') or trim($kind ?? '') == '') return false;
+
+		$parent_id = (int) $parent_id;
+		$kind = (int) $kind;
 		
 		/** trigger event **/
 		wpl_global::event_handler('all_items_deleted', array('parent_id'=>$parent_id, 'kind'=>$kind));
@@ -344,6 +347,11 @@ class wpl_items
 	public static function delete_file($file_name, $parent_id, $kind = 0, $blog_id = NULL)
 	{
 		if(!trim($file_name ?? '') or !trim($parent_id ?? '')) return false;
+
+		/** parent_id and kind come from the request too: IDs only **/
+		$parent_id = (int) $parent_id;
+		$kind = (int) $kind;
+		if($parent_id <= 0) return false;
 
 		/** file_name comes from the request: only a bare file name, so "../" cannot reach outside the listing folder **/
 		$file_name = (string) $file_name;
@@ -472,6 +480,9 @@ class wpl_items
      */
 	public static function get_path($parent_id, $kind = 0, $blog_id = NULL, $creatIfNotExists = true)
 	{
+		/** parent_id is a listing or user ID; a string like "5/../../" must never become part of the path **/
+		$parent_id = (int) $parent_id;
+
 		if($kind == 2)
         {
             if(wpl_global::is_multisite())

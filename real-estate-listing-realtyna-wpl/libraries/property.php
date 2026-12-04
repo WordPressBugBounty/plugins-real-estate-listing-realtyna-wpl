@@ -1938,8 +1938,9 @@ class wpl_property
      */
     public static function purge($property_id, $trigger_event = true)
     {
-        // First Validation
-        if( !trim( $property_id ?? '' ) ) return false;
+        // First Validation: an ID only, "5/../../" used to reach the folder delete below
+        $property_id = (int) $property_id;
+        if($property_id <= 0) return false;
 
         $property_data = self::get_property_raw_data($property_id);
 

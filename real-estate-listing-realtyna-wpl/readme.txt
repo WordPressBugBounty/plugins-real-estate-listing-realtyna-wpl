@@ -4,9 +4,9 @@ Donate link: https://realtyna.com/
 Tags: RESO Web API, IDX, MLS, Real Estate, Realty
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 5.6.0
+Stable tag: 5.6.1
 Requires PHP: 7.4
-Version: 5.6.0
+Version: 5.6.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/license-list.html#GPLv2
 
@@ -46,6 +46,10 @@ Submit a support ticket on Realtyna ticketing system: [https://support.realtyna.
 7. Agent listing
 
 == Changelog ==
+= 5.6.1 =
+- Security: Fixed an arbitrary file deletion (CVE-2026-125852). Deleting a gallery image, attachment or video, and purging a listing, used the listing ID from the request in the file path, so a user who could edit one listing could pass an ID such as "5/../../" and delete files or folders outside it. Only a numeric listing ID is used now, and media deletion always uses the listing's own folder
+- Fixed: Location autocomplete, the map search box and nearby places switch to the legacy Google widgets automatically when "Places API (New)" isn't enabled on the API key, instead of showing no suggestions or results
+
 = 5.6.0 =
 - Security: Deleting a gallery image, attachment or video accepted a file name containing "../", so a user who could edit one listing could delete files outside its folder; only a bare file name is accepted now. The listing type icon delete is constrained the same way
 - Security: An external gallery image link could carry a quote and inject script into the property page head through the og:image and twitter:image tags (stored XSS); the tags are now escaped and links are cleaned when saved
@@ -61,7 +65,7 @@ Submit a support ticket on Realtyna ticketing system: [https://support.realtyna.
 - Fixed: State names no longer replace words inside a street or city name, for example "Mt House" becoming "Montana House"
 - Fixed: Similar Listings no longer filters on an empty property type or a zero price
 - Fixed: MLS On The Fly(tm): property type 0 or -1 is no longer sent to the API as a condition
-- Added: Location autocomplete, the map search box and nearby places use the Places API (New) widgets when available. When "Places API (New)" isn't enabled on the Google API key, WPL switches to the legacy widgets automatically for the rest of the visit; add_filter('wpl_googlemaps_legacy_places', '__return_true') always uses the legacy widgets
+- Added: Location autocomplete, the map search box and nearby places use the Places API (New) widgets when available. They need "Places API (New)" enabled on the Google API key; add_filter('wpl_googlemaps_legacy_places', '__return_true') keeps the legacy widgets
 - Added: MLS On The Fly(tm): search listings by open house date with sf_openhouse=today, tomorrow, 7days, or range with sf_openhouse_start and sf_openhouse_end (YYYY-MM-DD)
 - Added: MLS On The Fly(tm): a street address search also matches the listing when the MLS writes the street direction, street type or state differently
 - Added: MLS On The Fly(tm): the dashboard statistics count the Realty Feed listings by listing type and property type

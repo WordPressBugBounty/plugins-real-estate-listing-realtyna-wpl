@@ -4,6 +4,10 @@ defined('_WPLEXEC') or die('Restricted access');
 ?>
 <div>
     <div class="wpl_rev_container">
+		<h4>WPL5.6.1 (<span class="wpl_log_date">12/03/2026</span>)</h4>
+		- Security: Media and listing deletion only accept a numeric listing ID, so files and folders outside the listing can't be deleted (CVE-2026-125852)<br>
+		- Fixed: Location autocomplete, the map search box and nearby places fall back to the legacy Google widgets when the API key doesn't have "Places API (New)"<br>
+
 		<h4>WPL5.6.0 (<span class="wpl_log_date">12/02/2026</span>)</h4>
 		- Security: Media file deletion only accepts a bare file name, so files outside the listing folder can't be deleted<br>
 		- Security: External gallery image links and video embed codes can no longer inject script into the property page (stored XSS)<br>
@@ -16,7 +20,7 @@ defined('_WPLEXEC') or die('Restricted access');
 		- Fixed: Videos show the thumbnail or first frame instead of a black player<br>
 		- Fixed: State names no longer replace words inside a street or city name<br>
 		- Fixed: Similar Listings and MLS On The Fly(tm) no longer send an empty property type or a zero price to the API<br>
-		- Added: Places API (New) widgets for location autocomplete, the map search box and nearby places, with an automatic fallback to the legacy widgets when the API key doesn't have "Places API (New)" (filter: wpl_googlemaps_legacy_places)<br>
+		- Added: Places API (New) widgets for location autocomplete, the map search box and nearby places (filter: wpl_googlemaps_legacy_places keeps the legacy ones)<br>
 		- Added: MLS On The Fly(tm): open house date search (sf_openhouse) and street address matching that tolerates MLS spelling differences<br>
 		- Added: MLS On The Fly(tm): dashboard statistics from Realty Feed<br>
 		- Added: Request a Visit send filter (wpl_functions_controller/request_a_visit_submit/send)<br>
