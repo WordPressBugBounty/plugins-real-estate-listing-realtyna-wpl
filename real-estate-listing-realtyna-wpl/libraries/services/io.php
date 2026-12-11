@@ -38,7 +38,9 @@ class wpl_service_io
 		$private_key = wpl_request::getVar('private_key', '');
 		
 		/** if API key or API secret is invalid **/
-		if($public_key != $wpl_settings['io_public_key'] || $private_key != $wpl_settings['io_private_key'])
+		$expected_public = (string) ($wpl_settings['io_public_key'] ?? '');
+		$expected_private = (string) ($wpl_settings['io_private_key'] ?? '');
+		if($expected_public === '' || $expected_private === '' || !is_string($public_key) || !is_string($private_key) || !hash_equals($expected_public, $public_key) || !hash_equals($expected_private, $private_key))
         {
             die("ERROR: Signature is invalid.");
         }

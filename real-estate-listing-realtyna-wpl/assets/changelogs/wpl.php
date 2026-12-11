@@ -4,6 +4,18 @@ defined('_WPLEXEC') or die('Restricted access');
 ?>
 <div>
     <div class="wpl_rev_container">
+		<h4>WPL5.6.2 (<span class="wpl_log_date">12/10/2026</span>)</h4>
+		- Security: Listing descriptions and other textarea fields from users without unfiltered_html are cleaned and their shortcodes are not run (stored XSS)<br>
+		- Security: Search widget values from the URL are cast or escaped (reflected XSS)<br>
+		- Security: Listing and profile field values, gallery descriptions, map info windows, room sizes and pagination links are escaped<br>
+		- Security: Form values in notification emails are escaped<br>
+		- Security: Page builder widget settings can no longer break out of the WPL shortcode<br>
+		- Security: Page URLs printed into scripts are JavaScript-escaped (reflected XSS)<br>
+		- Security: Cross-site request checks (X-WPL-Nonce) for logged-in AJAX requests and uploads<br>
+		- Security: Remaining request values that reached SQL are bound, media and room actions use the listing's own kind, and the I/O API checks keys in constant time and escapes its output<br>
+		- Fixed: Featured and hot listing limits were skipped for non-integer flags<br>
+		- Improved: PDF and print flyer pages are marked noindex<br>
+
 		<h4>WPL5.6.1 (<span class="wpl_log_date">12/03/2026</span>)</h4>
 		- Security: Media and listing deletion only accept a numeric listing ID, so files and folders outside the listing can't be deleted (CVE-2026-125852)<br>
 		- Fixed: Location autocomplete, the map search box and nearby places fall back to the legacy Google widgets when the API key doesn't have "Places API (New)"<br>

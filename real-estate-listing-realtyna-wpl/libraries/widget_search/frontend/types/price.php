@@ -91,16 +91,16 @@ function widget_search_frontend_general_price(
         }
 
         /** current values **/
-        $current_min_value = max(stripslashes(wpl_request::getVar('sf_min_' . $min_column, $min_value)), $min_value);
-        $current_max_value = min(stripslashes(wpl_request::getVar('sf_max_' . $max_column, $max_value)), $max_value);
+        $current_min_value = max((float) stripslashes(wpl_request::getVar('sf_min_' . $min_column, $min_value)), (float) $min_value);
+        $current_max_value = min((float) stripslashes(wpl_request::getVar('sf_max_' . $max_column, $max_value)), (float) $max_value);
 
         $current_min_value_rental = max(
-            stripslashes(wpl_request::getVar('sf_min_' . $min_column, $min_value_rental)),
-            $min_value_rental
+            (float) stripslashes(wpl_request::getVar('sf_min_' . $min_column, $min_value_rental)),
+            (float) $min_value_rental
         );
         $current_max_value_rental = min(
-            stripslashes(wpl_request::getVar('sf_max_' . $max_column, $max_value_rental)),
-            $max_value_rental
+            (float) stripslashes(wpl_request::getVar('sf_max_' . $max_column, $max_value_rental)),
+            (float) $max_value_rental
         );
 
         $hide_listing = 'sale';

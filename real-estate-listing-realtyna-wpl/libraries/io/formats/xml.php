@@ -199,6 +199,7 @@ class wpl_SimpleXMLExtended extends SimpleXMLElement
 	{
 		$node= dom_import_simplexml($this);
 		$no = $node->ownerDocument;
-		$node->appendChild($no->createCDATASection($cdata_text));
+		if(strpos((string) $cdata_text, ']]>') !== false) $node->appendChild($no->createTextNode((string) $cdata_text));
+		else $node->appendChild($no->createCDATASection($cdata_text));
 	}
 }

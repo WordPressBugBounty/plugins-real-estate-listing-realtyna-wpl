@@ -116,7 +116,7 @@ $this->_wpl_import($this->tpl_path.'.scripts.js', true, true);
                 <div class="wpl_prp_show_detail_boxes wpl_category_description">
                     <div class="wpl_prp_show_detail_boxes_title"><?php wpl_esc::html_t(wpl_flex::get_dbst_key('name', wpl_flex::get_dbst_id('field_308', $this->kind))) ?></div>
                     <div class="wpl_prp_show_detail_boxes_cont" <?php wpl_esc::item_prop($this->microdata, 'description'); ?>>
-                        <?php wpl_esc::e(apply_filters('the_content', stripslashes($this->wpl_properties['current']['data'][$description_column] ?? ''))); ?>
+                        <?php wpl_esc::listing_html(stripslashes($this->wpl_properties['current']['data'][$description_column] ?? ''), $this->wpl_properties['current']['data']['user_id'] ?? 0); ?>
                     </div>
                 </div>
                 <?php endif; ?>
@@ -222,14 +222,14 @@ $this->_wpl_import($this->tpl_path.'.scripts.js', true, true);
 						{
 							?>
 							<div id="wpl-dbst-show<?php wpl_esc::attr($value['field_id']); ?>" class="wpl-column rows url">
-								<dt><?php wpl_esc::html_t($value['name']); ?>:</dt> <dd><?php wpl_esc::e($value['value'] ?? ''); ?></dd>
+								<dt><?php wpl_esc::html_t($value['name']); ?>:</dt> <dd><?php wpl_esc::e(wp_kses_post($value['value'] ?? '')); ?></dd>
 							</div>
 							<?php
 						}
                         else {
 							?>
 							<div id="wpl-dbst-show<?php wpl_esc::attr($value['field_id']); ?>" class="wpl-column rows other">
-								<dt><?php wpl_esc::html_t($value['name']); ?>:</dt> <dd><?php wpl_esc::e($value['value'] ?? ''); ?></dd>
+								<dt><?php wpl_esc::html_t($value['name']); ?>:</dt> <dd><?php wpl_esc::e(wp_kses_post($value['value'] ?? '')); ?></dd>
 							</div>
 							<?php
 						}
@@ -268,7 +268,7 @@ $this->_wpl_import($this->tpl_path.'.scripts.js', true, true);
                                         $i_part++;
                                     }
 
-                                    wpl_esc::e('<div class="wpl_prp_position3_boxes_title">'.wpl_esc::e($activity_box_title).'</div>');
+                                    wpl_esc::e('<div class="wpl_prp_position3_boxes_title">'.$activity_box_title.'</div>');
                                 }
                                 ?>
                                 <div class="wpl_prp_position3_boxes_content clearfix">

@@ -253,6 +253,16 @@ class wpl_controller
         exit;
     }
 
+    public function assert_backend_nonce()
+    {
+        $nonce = isset($_SERVER['HTTP_X_WPL_NONCE']) ? (string) $_SERVER['HTTP_X_WPL_NONCE'] : (string) wpl_request::getVar('_wplbnonce', '');
+
+        if(!wpl_security::verify_nonce($nonce, 'wpl_backend_ajax'))
+        {
+            $this->response(array('success'=>0, 'message'=>wpl_esc::return_html_t('The security nonce is not valid!')));
+        }
+    }
+
     /**
      * Confirms the current user may act on a property, and returns its id as an int
      *

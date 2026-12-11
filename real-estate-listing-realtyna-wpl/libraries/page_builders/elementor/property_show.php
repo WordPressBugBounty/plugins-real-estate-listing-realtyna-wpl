@@ -72,7 +72,7 @@ class wpl_page_builders_elementor_property_show extends \Elementor\Widget_Base
         foreach($settings as $key=>$value)
         {
             if(!in_array($key, array('tpl', 'mls_id')) or trim($value ?? '') == '') continue;
-            $atts .= $key.'="'.$value.'" ';
+            $atts .= $key.'="'.str_replace(array('"', '[', ']'), '', (string) $value).'" ';
         }
 
 		wpl_esc::e(do_shortcode('[wpl_property_show '.trim($atts).']'));

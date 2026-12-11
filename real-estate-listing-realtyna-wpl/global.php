@@ -226,9 +226,7 @@ class wpl_global
 	{
 		if(trim($table ?? '') == '' or trim($value ?? '' ) == '') return false;
 
-		$params = wpl_db::escape(json_encode($values ?? ''));
-		$query = "UPDATE `#__".$table."` SET `$params_field`='$params' WHERE `$key`='$value'";
-		return wpl_db::q($query, 'update');
+		return wpl_db::q(wpl_db::prepare('UPDATE %i SET %i = %s WHERE %i = %s', '#__'.$table, $params_field, json_encode($values ?? ''), $key, $value), 'update');
 	}
 
     /**
@@ -1468,7 +1466,9 @@ class wpl_global
     public static function get_current_language()
     {
         /** return WPL language set by WPL itself **/
-        if($wpllang = wpl_request::getVar('wpllang', NULL)) return $wpllang;
+        $wpllang = wpl_request::getVar('wpllang', NULL);
+
+        if(is_string($wpllang) and $wpllang !== '' and preg_match('/^[A-Za-z]{2,3}(?:[_-][A-Za-z0-9]{2,12}){0,3}$/D', $wpllang)) return $wpllang;
 
         return apply_filters('plugin_locale', get_locale(), 'real-estate-listing-realtyna-wpl');
     }

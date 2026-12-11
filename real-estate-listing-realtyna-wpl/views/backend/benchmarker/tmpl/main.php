@@ -2,7 +2,7 @@
 /** no direct access **/
 defined('_WPLEXEC') or die('Restricted access');
 
-$benchmarker_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]&home=benckmarker" ;
+$benchmarker_link = add_query_arg('home', 'benckmarker', wpl_global::get_full_url());
 
 ?>
 
@@ -43,7 +43,7 @@ $benchmarker_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "h
 		<div class="hbp-row">
 			<div class="hbp-col-lg-12">
 				<div class="hbp-start-button">
-					<a id="hbp-start-test" href="<?php wpl_esc::url($benchmarker_link); ?>">
+					<a id="hbp-start-test" href="<?php echo esc_url($benchmarker_link); ?>">
 						<span id="hbp-start-ring" class="hbp-start-ring"></span>
 						<span id="hbp-start-border" class="hbp-start-border"></span>
 						<span id="hbp-start-text" class="hbp-start-text">

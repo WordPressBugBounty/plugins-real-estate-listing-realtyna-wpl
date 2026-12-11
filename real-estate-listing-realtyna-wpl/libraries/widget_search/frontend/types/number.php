@@ -60,14 +60,13 @@ function widget_search_frontend_general_number(
 
         $html .= '<label>' . wpl_esc::return_html_t($field['name']) . '</label>';
 
-        /** current values **/
         $current_min_value = max(
-            stripslashes(wpl_request::getVar('sf_tmin_' . $field_data['table_column'], '-1')),
-            $min_value
+            (float) stripslashes(wpl_request::getVar('sf_tmin_' . $field_data['table_column'], '-1')),
+            (float) $min_value
         );
         $current_max_value = min(
-            stripslashes(wpl_request::getVar('sf_tmax_' . $field_data['table_column'], '-1')),
-            $max_value
+            (float) stripslashes(wpl_request::getVar('sf_tmax_' . $field_data['table_column'], '-1')),
+            (float) $max_value
         );
 
         if ($show == 'text') {

@@ -14,7 +14,7 @@ function wpl_user_logreg()
     
     wplj.ajax(
     {
-        url: '<?php wpl_esc::e($this->wplraw ? wpl_global::get_wp_url() : wpl_global::get_full_url()); ?>',
+        url: '<?php wpl_esc::js_url($this->wplraw ? wpl_global::get_wp_url() : wpl_global::get_full_url()); ?>',
         data: 'wpl_format=f:profile_show:ajax&'+request,
         type: 'POST',
         dataType: 'json',

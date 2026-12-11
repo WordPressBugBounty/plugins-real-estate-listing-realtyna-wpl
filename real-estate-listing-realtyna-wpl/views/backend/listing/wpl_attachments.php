@@ -28,12 +28,12 @@ class wpl_listing_controller extends wpl_controller
 		wpl_request::setVar('kind', (int) wpl_property::get_property_kind($pid));
 
 		if($function == 'upload') $this->upload();
-		elseif($function == 'title_update') wpl_items::update_file(wpl_request::getVar('attachment'), wpl_request::getVar('pid'), array('item_extra1'=>wpl_request::getVar('value')));
-		elseif($function == 'desc_update') wpl_items::update_file(wpl_request::getVar('attachment'), wpl_request::getVar('pid'), array('item_extra2'=>wpl_request::getVar('value')));
-		elseif($function == 'cat_update') wpl_items::update_file(wpl_request::getVar('attachment'), wpl_request::getVar('pid'), array('item_cat'=>wpl_request::getVar('value')));
+		elseif($function == 'title_update') wpl_items::update_file(wpl_request::getVar('attachment'), wpl_request::getVar('pid'), array('item_extra1'=>wpl_request::getVar('value')), wpl_request::getVar('kind'));
+		elseif($function == 'desc_update') wpl_items::update_file(wpl_request::getVar('attachment'), wpl_request::getVar('pid'), array('item_extra2'=>wpl_request::getVar('value')), wpl_request::getVar('kind'));
+		elseif($function == 'cat_update') wpl_items::update_file(wpl_request::getVar('attachment'), wpl_request::getVar('pid'), array('item_cat'=>wpl_request::getVar('value')), wpl_request::getVar('kind'));
 		elseif($function == 'delete_attachment') wpl_items::delete_file(wpl_request::getVar('attachment'), wpl_request::getVar('pid'), wpl_request::getVar('kind'));
-		elseif($function == 'sort_attachments') wpl_items::sort_items(wpl_request::getVar('pid'), wpl_request::getVar('order'));
-		elseif($function == 'change_status') wpl_items::update_file(wpl_request::getVar('attachment'), wpl_request::getVar('pid'), array('enabled'=>wpl_request::getVar('enabled')));
+		elseif($function == 'sort_attachments') wpl_items::sort_items(wpl_request::getVar('pid'), wpl_request::getVar('order'), 'item_name', wpl_request::getVar('kind'));
+		elseif($function == 'change_status') wpl_items::update_file(wpl_request::getVar('attachment'), wpl_request::getVar('pid'), array('enabled'=>wpl_request::getVar('enabled')), wpl_request::getVar('kind'));
         elseif($function == 'delete_all_attachments') $this->delete_all_attachments();
 	}
 	
@@ -78,9 +78,9 @@ class wpl_listing_controller extends wpl_controller
 		
 		// get item category with first index
 		$item_cat = reset($attachment_categories)->category_name;
-		$index = floatval(wpl_items::get_maximum_index($property_id, wpl_request::getVar('type'), $kind, $item_cat))+1.00;
+		$index = floatval(wpl_items::get_maximum_index($property_id, 'attachment', $kind, $item_cat))+1.00;
 		
-		$item = array('parent_id'=>$property_id,'parent_kind'=>$kind,'item_type'=>wpl_request::getVar('type'),
+		$item = array('parent_id'=>$property_id,'parent_kind'=>$kind,'item_type'=>'attachment',
 				'item_cat'=>$item_cat,'item_name'=>$response->files[0]->name,'creation_date'=>gmdate("Y-m-d H:i:s"),'index'=>$index);
 		
 		wpl_items::save($item);

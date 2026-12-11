@@ -94,6 +94,9 @@ class wpl_service_sef
                 exit;
             }
             
+            $noindex_features = apply_filters('wpl_service_sef/features/noindex', array('pdf', 'print'));
+            if(in_array(strtolower(trim((string) $function, '/')), (array) $noindex_features, true) and !headers_sent()) header('X-Robots-Tag: noindex, follow', true);
+
 			$obj = new wpl_features_controller();
 			$obj->display();
 		}
@@ -231,14 +234,14 @@ class wpl_service_sef
         $content_column = 'field_308';
         if(wpl_global::check_multilingual_status() and wpl_addon_pro::get_multiligual_status_by_column($content_column, $property_data['kind'])) $content_column = wpl_addon_pro::get_column_lang_name($content_column, $locale, false);
 
-		$metaTags['og:url'] = ['content' => str_replace('&', '&amp;', $property_link)];
+		$metaTags['og:url'] = ['content' => wpl_esc::return_url($property_link)];
 		$metaTags['og:title'] = ['data-page-subject' => 'true', 'content' => wpl_esc::return_attr($this->property_page_title)];
 		$metaTags['og:description'] = ['content' => wpl_esc::return_attr(wp_strip_all_tags(stripslashes($property_data[$content_column] ?? "")))];
 
 		$metaTags['twitter:card'] = ['content' => 'summary'];
 		$metaTags['twitter:title'] = ['content' => wpl_esc::return_attr($this->property_page_title)];
 		$metaTags['twitter:description'] = ['content' => wpl_esc::return_attr(wp_strip_all_tags(stripslashes($property_data[$content_column] ?? "")))];
-		$metaTags['twitter:url'] = ['content' => str_replace('&', '&amp;', $property_link)];
+		$metaTags['twitter:url'] = ['content' => wpl_esc::return_url($property_link)];
         
         $gallery = wpl_items::get_gallery($property_id, $property_data['kind']);
         if(is_array($gallery) and count($gallery))

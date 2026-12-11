@@ -20,16 +20,16 @@ foreach($this->wpl_properties as $key=>$property)
     // Get blog ID of property
     $blog_id = wpl_property::get_blog_id($property_id);
 
-	$room       = isset($property['materials']['bedrooms']) ? '<div class="bedroom">'.$property['materials']['bedrooms']['value'].'<span class="name">'.wpl_esc::return_html_t("Bedroom(s)").'</span></div>' : '';
-    if((!isset($property['materials']['bedrooms']) or (isset($property['materials']['bedrooms']) and $property['materials']['bedrooms']['value'] == 0)) and (isset($property['materials']['rooms']) and $property['materials']['rooms']['value'] != 0)) $room = '<div class="room">'.$property['materials']['rooms']['value'].'<span class="name">'.wpl_esc::return_html_t("Room(s)").'</span></div>';
+	$room       = isset($property['materials']['bedrooms']) ? '<div class="bedroom">'.wpl_esc::return_html($property['materials']['bedrooms']['value']).'<span class="name">'.wpl_esc::return_html_t("Bedroom(s)").'</span></div>' : '';
+    if((!isset($property['materials']['bedrooms']) or (isset($property['materials']['bedrooms']) and $property['materials']['bedrooms']['value'] == 0)) and (isset($property['materials']['rooms']) and $property['materials']['rooms']['value'] != 0)) $room = '<div class="room">'.wpl_esc::return_html($property['materials']['rooms']['value']).'<span class="name">'.wpl_esc::return_html_t("Room(s)").'</span></div>';
     
-    $bathroom   = isset($property['materials']['bathrooms']) ? '<div class="bathroom">'.$property['materials']['bathrooms']['value'].'<span class="name">'.wpl_esc::return_html_t("Bathroom(s)").'</span></div>' : '';
+    $bathroom   = isset($property['materials']['bathrooms']) ? '<div class="bathroom">'.wpl_esc::return_html($property['materials']['bathrooms']['value']).'<span class="name">'.wpl_esc::return_html_t("Bathroom(s)").'</span></div>' : '';
 
 	$parking_number = (isset($property['materials']['f_150']) and isset($property['materials']['f_150']['values']) and isset($property['materials']['f_150']['values'][0])) ? $property['materials']['f_150']['values'][0] : NULL;
-    $parking    = (isset($property['raw']['f_150']) and trim($property['raw']['f_150_options'])) ? '<div class="parking">'.$parking_number.'</div>' : '';
+    $parking    = (isset($property['raw']['f_150']) and trim($property['raw']['f_150_options'])) ? '<div class="parking">'.wpl_esc::return_html($parking_number).'</div>' : '';
 
-    $pic_count  = '<div class="pic_count">'.$property['raw']['pic_numb'].'</div>';
-    $price 		= isset($property['materials']['price']['value']) ? '<div class="price">'.$property['materials']['price']['value'].'</div>' : '';
+    $pic_count  = '<div class="pic_count">'.((int) $property['raw']['pic_numb']).'</div>';
+    $price 		= isset($property['materials']['price']['value']) ? '<div class="price">'.wp_kses_post($property['materials']['price']['value']).'</div>' : '';
 
     $office_name = '';
     $agent_name = '';
@@ -67,14 +67,14 @@ foreach($this->wpl_properties as $key=>$property)
 			}
 			else
 			{
-				wpl_esc::e('<a href="'.$property['property_link'].'"><div class="no_image_box"></div></a>');
+				wpl_esc::e('<a href="'.wpl_esc::return_url($property['property_link']).'"><div class="no_image_box"></div></a>');
 			}
 
 			?>
 		</div>
 		<div class="main_infowindow_r">
 			<div class="main_infowindow_r_t">
-				<a itemprop="url" class="main_infowindow_title" href="<?php wpl_esc::attr($property['property_link']); ?>"><?php wpl_esc::html($property['property_title']); ?></a>
+				<a itemprop="url" class="main_infowindow_title" href="<?php wpl_esc::url($property['property_link']); ?>"><?php wpl_esc::html($property['property_title']); ?></a>
 				<div class="main_infowindow_location" itemprop="address" ><?php wpl_esc::html($locations); ?></div>
 			    <?php
                     if($show_agent_name) wpl_esc::e($agent_name);

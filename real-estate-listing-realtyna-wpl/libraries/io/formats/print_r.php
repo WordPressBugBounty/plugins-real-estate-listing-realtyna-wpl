@@ -15,6 +15,6 @@ class wpl_io_format_print_r extends wpl_io_format_base
      */
 	public function render($response)
 	{
-		return '<pre>'.print_r($response, true).'</pre>';
+		return '<pre>'.esc_html(print_r($response, true)).'</pre>';
 	}
 }

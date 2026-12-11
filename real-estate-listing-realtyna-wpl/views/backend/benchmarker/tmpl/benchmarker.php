@@ -1,4 +1,5 @@
 <?php
+defined('_WPLEXEC') or die('Restricted access');
 
 /**
  * Realtyna Benchmarker
@@ -47,7 +48,7 @@ class RealtynaBenchmarker
      */
     public function __construct()
     {
-        $this->url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http")  . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+        $this->url = esc_url_raw(wpl_global::get_full_url());
         ini_set('memory_limit', '128M');
     }
 
@@ -308,7 +309,7 @@ class RealtynaBenchmarker
 									</div>
 								</div>
 								<script>window.location = "%s";</script>'
-		                        ,$this->url . (strpos($this->url ?? '', '?') === false ? '?' : '&') . 'run_tests');
+		                        ,wpl_esc::return_js_url($this->url . (strpos($this->url ?? '', '?') === false ? '?' : '&') . 'run_tests'));
 
 	    return $this->view_template($view);
     }
@@ -326,7 +327,7 @@ class RealtynaBenchmarker
 
         $result .= '<h3>An update is available!</h3><hr/>';
         if(trim($message ?? '')) $result .= $message;
-        $result .= sprintf('<a href="%s">Update Now</a>', $this->url . '?update');
+        $result .= sprintf('<a href="%s">Update Now</a>', esc_url($this->url . '?update'));
 
         return $result;
     }
@@ -362,7 +363,7 @@ class RealtynaBenchmarker
 				}, 2000);
 			</script>
 			',
-            str_replace('?update', '', $this->url ?? '')
+            wpl_esc::return_js_url(str_replace('?update', '', $this->url ?? ''))
         );
     }
 

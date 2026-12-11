@@ -164,7 +164,7 @@ function wpl_search_location(name, level)
 
 function wpl_reset_search_location()
 {
-	url = '<?php wpl_esc::url(wpl_global::remove_qs_var('sf_text_name')); ?>';
+	url = '<?php wpl_esc::js_url(wpl_global::remove_qs_var('sf_text_name')); ?>';
 	window.location = url;
 }
 

@@ -28,13 +28,13 @@ class wpl_listing_controller extends wpl_controller
 		wpl_request::setVar('kind', (int) wpl_property::get_property_kind($pid));
 
 		if($function == 'upload')$this->upload();
-		elseif($function == 'title_update') wpl_items::update_file(wpl_request::getVar('video'), wpl_request::getVar('pid'),  array('item_extra1'=>wpl_request::getVar('value')));
-		elseif($function == 'desc_update') wpl_items::update_file(wpl_request::getVar('video'), wpl_request::getVar('pid'),  array('item_extra2'=>wpl_request::getVar('value')));
-		elseif($function == 'thumb_update') wpl_items::update_file(wpl_request::getVar('video'), wpl_request::getVar('pid'),  array('item_extra3'=>wpl_request::getVar('value')));
-		elseif($function == 'cat_update') wpl_items::update_file(wpl_request::getVar('video'), wpl_request::getVar('pid'),  array('item_cat'=>wpl_request::getVar('value')));
+		elseif($function == 'title_update') wpl_items::update_file(wpl_request::getVar('video'), wpl_request::getVar('pid'),  array('item_extra1'=>wpl_request::getVar('value')), wpl_request::getVar('kind'));
+		elseif($function == 'desc_update') wpl_items::update_file(wpl_request::getVar('video'), wpl_request::getVar('pid'),  array('item_extra2'=>wpl_request::getVar('value')), wpl_request::getVar('kind'));
+		elseif($function == 'thumb_update') wpl_items::update_file(wpl_request::getVar('video'), wpl_request::getVar('pid'),  array('item_extra3'=>wpl_request::getVar('value')), wpl_request::getVar('kind'));
+		elseif($function == 'cat_update') wpl_items::update_file(wpl_request::getVar('video'), wpl_request::getVar('pid'),  array('item_cat'=>wpl_request::getVar('value')), wpl_request::getVar('kind'));
 		elseif($function == 'delete_video') wpl_items::delete_file(wpl_request::getVar('video'), wpl_request::getVar('pid'), wpl_request::getVar('kind'));
-		elseif($function == 'sort_videos') wpl_items::sort_items(wpl_request::getVar('pid'), wpl_request::getVar('order'));
-		elseif($function == 'change_status') wpl_items::update_file(wpl_request::getVar('video'), wpl_request::getVar('pid'),  array('enabled'=>wpl_request::getVar('enabled')));
+		elseif($function == 'sort_videos') wpl_items::sort_items(wpl_request::getVar('pid'), wpl_request::getVar('order'), 'item_name', wpl_request::getVar('kind'));
+		elseif($function == 'change_status') wpl_items::update_file(wpl_request::getVar('video'), wpl_request::getVar('pid'),  array('enabled'=>wpl_request::getVar('enabled')), wpl_request::getVar('kind'));
 		elseif($function == 'embed_video')
 		{
 			/** the embed code is printed raw on the property page, so only users trusted with unfiltered HTML may store more than iframe/video markup **/
@@ -76,7 +76,9 @@ class wpl_listing_controller extends wpl_controller
 		}
 		elseif($function == 'del_embed_video')
 		{
-			if(wpl_request::getVar('item_id') != -1) wpl_items::delete(wpl_request::getVar('item_id'));
+			$embed_item_id = (int) wpl_request::getVar('item_id');
+			$owned = $embed_item_id > 0 ? wpl_db::select(wpl_db::prepare("SELECT `id` FROM `#__wpl_items` WHERE `id` = %d AND `parent_id` = %d AND `parent_kind` = %d AND `item_type` = 'video' AND `item_cat` = 'video_embed'", $embed_item_id, wpl_request::getVar('pid'), wpl_request::getVar('kind', 0)), 'loadResult') : false;
+			if($owned) wpl_items::delete($embed_item_id);
 		}
 	}
 	
@@ -121,9 +123,9 @@ class wpl_listing_controller extends wpl_controller
 		
 		// get item category with first index
 		$item_cat = reset($attachment_categories)->category_name;
-		$index = floatval(wpl_items::get_maximum_index($property_id, wpl_request::getVar('type'), $kind, $item_cat))+1.00;
+		$index = floatval(wpl_items::get_maximum_index($property_id, 'video', $kind, $item_cat))+1.00;
 		
-		$item = array('parent_id'=>$property_id,'parent_kind'=>$kind,'item_type'=>wpl_request::getVar('type'),
+		$item = array('parent_id'=>$property_id,'parent_kind'=>$kind,'item_type'=>'video',
 				'item_cat'=>$item_cat,'item_name'=>$response->files[0]->name,'creation_date'=>gmdate("Y-m-d H:i:s"),'index'=>$index);
 		
 		wpl_items::save($item);

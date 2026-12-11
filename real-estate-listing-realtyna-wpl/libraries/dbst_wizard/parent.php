@@ -22,7 +22,7 @@ jQuery(document).ready(function()
 {
     wplj("#wpl_c_<?php wpl_esc::numeric($field->id); ?>").autocomplete(
     {
-        source: "<?php wpl_esc::url(wpl_global::add_qs_var('wpl_format', 'b:listing:ajax', wpl_global::get_full_url())); ?>&wpl_function=get_parents&kind=<?php wpl_esc::attr($parent_kind); ?>&exclude=<?php wpl_esc::attr($item_id); ?>&_wpnonce=<?php wpl_esc::attr($nonce); ?>",
+        source: "<?php wpl_esc::js_url(wpl_global::add_qs_var('wpl_format', 'b:listing:ajax', wpl_global::get_full_url())); ?>&wpl_function=get_parents&kind=<?php wpl_esc::attr($parent_kind); ?>&exclude=<?php wpl_esc::attr($item_id); ?>&_wpnonce=<?php wpl_esc::attr($nonce); ?>",
         minLength: 1,
         select: function(event, ui)
         {
@@ -41,7 +41,7 @@ jQuery(document).ready(function()
 
 function wpl_parent_is_selected<?php wpl_esc::numeric($field->id); ?>(parent_id)
 {
-    var url = "<?php wpl_esc::url(wpl_global::add_qs_var('pid', $item_id, wpl_global::get_full_url())); ?>";
+    var url = "<?php wpl_esc::js_url(wpl_global::add_qs_var('pid', $item_id, wpl_global::get_full_url())); ?>";
 
 	wplj.ajax({
 		type: 'POST',

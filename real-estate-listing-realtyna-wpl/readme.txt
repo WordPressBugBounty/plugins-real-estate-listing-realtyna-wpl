@@ -4,9 +4,9 @@ Donate link: https://realtyna.com/
 Tags: RESO Web API, IDX, MLS, Real Estate, Realty
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 5.6.1
+Stable tag: 5.6.2
 Requires PHP: 7.4
-Version: 5.6.1
+Version: 5.6.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/license-list.html#GPLv2
 
@@ -46,6 +46,26 @@ Submit a support ticket on Realtyna ticketing system: [https://support.realtyna.
 7. Agent listing
 
 == Changelog ==
+= 5.6.2 =
+- Security: Fixed a stored XSS in the listing description. A user who could add listings (for example through the public registration and the Default membership) could save script or shortcodes in the description, and edits to an already confirmed listing went live straight away. Descriptions and other textarea fields written by users without the unfiltered_html capability are now cleaned when saved and when shown, and their shortcodes are not run
+- Security: Fixed reflected XSS in the search widget: price, area, number, select, property type, user type, calendar and location values from the URL are now cast or escaped
+- Security: Text, number, email and location field values are escaped when listings and profiles are shown, and the cached listing renders are rebuilt after updating
+- Security: Escaped gallery image descriptions, map info windows, room sizes, pagination links and the Open Graph URL
+- Security: Values submitted through the contact agent, contact profile, send to friend, request a visit and price request forms are escaped in notification emails
+- Security: Elementor, Divi and WPBakery widget settings can no longer break out of the WPL shortcode
+- Security: The I/O API's print_r and XML output formats escape listing data
+- Security: Fixed a reflected XSS in the listing page map script. The current page URL was printed into a JavaScript string with an escaper that keeps single quotes, so a crafted link with a quote in its path could run script in the visitor's browser. Page URLs printed into scripts are now JavaScript-escaped everywhere (wpl_esc::current_url() and the new wpl_esc::js_url())
+- Security: Logged-in pages now send a WPL nonce with every same-origin AJAX request (X-WPL-Nonce header) and file upload, and wpl_controller::assert_backend_nonce() lets controllers reject cross-site requests (CSRF); the add-on admin controllers use it
+- Security: Bound the remaining request values that reached SQL: the wpllang parameter, setting names, the flex field default value, the params activity table name (now WPL tables only, administrators only) and the X-Real-IP header
+- Security: Media and room actions now use the listing's own kind, so they can no longer change the items of the user with the same ID; non-admins can only edit the fields the wizard shows them
+- Security: The listing render endpoint checks listing access and only shows active listings, the profile contact form only mails publicly shown users, and user searches ignore permission and CRM columns
+- Security: wpl_format no longer accepts paths that could include other PHP files under views/activities
+- Security: The I/O API rejects empty keys and compares keys in constant time
+- Security: The benchmarker escapes the page URL and can no longer be run by requesting its file directly
+- Fixed: Featured and hot listing limits were skipped when the flag was sent as a non-integer value
+- Fixed: The map info window logged a database error when asked for a listing that doesn't exist
+- Improved: PDF and print flyer pages send "X-Robots-Tag: noindex" so they stay out of search results
+
 = 5.6.1 =
 - Security: Fixed an arbitrary file deletion (CVE-2026-125852). Deleting a gallery image, attachment or video, and purging a listing, used the listing ID from the request in the file path, so a user who could edit one listing could pass an ID such as "5/../../" and delete files or folders outside it. Only a numeric listing ID is used now, and media deletion always uses the listing's own folder
 - Fixed: Location autocomplete, the map search box and nearby places switch to the legacy Google widgets automatically when "Places API (New)" isn't enabled on the API key, instead of showing no suggestions or results

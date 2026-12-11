@@ -88,7 +88,7 @@ $this->_wpl_import($this->tpl_path.'.scripts.pshow_modern', true, false);
 				$image_url = apply_filters('wpl_activities/listing_gallery/image_url', $image_url, $image);
 				$image_thumbnail_url = apply_filters('wpl_activities/listing_gallery/image_thumbnail_url', $image_thumbnail_url, $image);
                 ?>
-                <li <?php if($this->imgdesc): ?> data-sub-html="<div><h3><?php wpl_esc::html_t($image_title); ?></h3><p><?php wpl_esc::kses($image_description); ?></p></div>" <?php endif; ?> id="wpl-gallery-img-<?php wpl_esc::attr($image['raw']['id']); ?>" data-thumb="<?php wpl_esc::url($image_thumbnail_url); ?>" data-src="<?php wpl_esc::url($original_image_url); ?>" data-hover-title="<?php wpl_esc::html_t('Click to see gallery'); ?>" style="opacity: 0;position: relative">
+                <li <?php if($this->imgdesc): ?> data-sub-html="<?php wpl_esc::attr('<div><h3>'.wpl_esc::return_html_t($image_title).'</h3><p>'.wpl_esc::return_kses($image_description).'</p></div>'); ?>" <?php endif; ?> id="wpl-gallery-img-<?php wpl_esc::attr($image['raw']['id']); ?>" data-thumb="<?php wpl_esc::url($image_thumbnail_url); ?>" data-src="<?php wpl_esc::url($original_image_url); ?>" data-hover-title="<?php wpl_esc::html_t('Click to see gallery'); ?>" style="opacity: 0;position: relative">
                     <span>
                         <?php if($this->resize){
                             if($this->lazyload == 1) {

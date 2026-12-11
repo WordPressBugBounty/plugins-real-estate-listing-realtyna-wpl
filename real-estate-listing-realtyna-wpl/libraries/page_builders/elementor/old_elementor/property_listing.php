@@ -259,7 +259,7 @@ class wpl_page_builders_elementor_property_listing extends \Elementor\Widget_Bas
             foreach($tags as $tag) $possible_fields[] = 'sf_select_'.$tag->table_column;
 
             if(!in_array($key, $possible_fields) or trim($value ?? '') == '') continue;
-            $atts .= $key.'="'.$value.'" ';
+            $atts .= $key.'="'.str_replace(array('"', '[', ']'), '', (string) $value).'" ';
         }
 
 		wpl_esc::e(do_shortcode('[WPL '.trim($atts ?? '').']'));

@@ -35,7 +35,7 @@ $announcements = isset($response['announcements']) ? $response['announcements'] 
     <div class="side-15">
         <?php foreach($announcements as $announcement): ?>
         <div class="wpl-announcements">
-            <?php wpl_esc::e(strip_tags($announcement ?? '', '<img><p><a><div><span><ol><ul><li><strong><i><em>')); ?>
+            <?php wpl_esc::e(wp_kses_post(strip_tags($announcement ?? '', '<img><p><a><div><span><ol><ul><li><strong><i><em>'))); ?>
         </div>
         <?php endforeach; ?>
     </div>

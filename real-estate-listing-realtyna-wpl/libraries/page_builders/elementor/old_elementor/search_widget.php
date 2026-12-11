@@ -65,6 +65,6 @@ class wpl_page_builders_elementor_search_widget extends \Elementor\Widget_Base
 	{
         $settings = $this->get_settings_for_display();
 
-		wpl_esc::e(do_shortcode('[wpl_widget_instance id="'.$settings['wplid'].'"]'));
+		wpl_esc::e(do_shortcode('[wpl_widget_instance id="'.str_replace(array('"', '[', ']'), '', (string) ($settings['wplid'] ?? '')).'"]'));
 	}
 }

@@ -48,6 +48,25 @@ class wpl_listing_controller extends wpl_controller
         }
     }
 
+    private function is_rich_text_column($table_column, $property_id)
+    {
+        $kind = wpl_property::get_property_kind($property_id);
+        $columns = wpl_db::select(wpl_db::prepare("SELECT `table_column` FROM `#__wpl_dbst` WHERE `kind` = %d AND `type` = 'textarea'", $kind), 'loadColumn');
+
+        foreach((array) $columns as $column)
+        {
+            if($column and ($table_column === $column or strpos((string) $table_column, $column.'_') === 0)) return true;
+        }
+
+        return false;
+    }
+
+    private function clean_rich_text($value)
+    {
+        if(!is_string($value) or current_user_can('unfiltered_html')) return $value;
+        return wp_slash(strip_shortcodes(wp_kses_post(wp_unslash($value))));
+    }
+
 	public function display()
 	{
 		/** check permission: the same WPL access the wizard page requires **/
@@ -110,6 +129,10 @@ class wpl_listing_controller extends wpl_controller
 		$field_type = wpl_global::get_db_field_type($table_name, $table_column);
 		if($field_type == 'datetime' or $field_type == 'date') $value = wpl_render::derender_date($value);
 
+		if($table_name == 'wpl_properties' and in_array($table_column, array('sp_featured', 'sp_hot'), true)) $value = (int) $value;
+
+		if($this->is_rich_text_column($table_column, $item_id)) $value = $this->clean_rich_text($value);
+
         $res = wpl_db::set($table_name, $item_id, $table_column, $value, 'id');
 
 		if($res and $table_name == 'wpl_properties') wpl_events::trigger('edit_property_field', array('id' => $item_id, 'table_column' => $table_column, 'value' => $value));
@@ -135,6 +158,13 @@ class wpl_listing_controller extends wpl_controller
         {
             $this->response(array('success'=>0, 'message'=>wpl_esc::return_html_t('This field cannot be edited here.')));
         }
+
+        if((!wpl_users::is_administrator() and empty($field->pwizard)) or !preg_match('/^[A-Za-z]{2,3}(?:[_-][A-Za-z0-9]{2,12}){0,3}$/D', (string) $lang))
+        {
+            $this->response(array('success'=>0, 'message'=>wpl_esc::return_html_t('This field cannot be edited here.')));
+        }
+
+        if($field->type == 'textarea' and !current_user_can('unfiltered_html')) $value = strip_shortcodes(wp_kses_post($value));
 
         $table_name = $field->table_name;
         $table_column1 = wpl_addon_pro::get_column_lang_name($field->table_column, $lang, false);
@@ -270,8 +300,9 @@ class wpl_listing_controller extends wpl_controller
     
     private function item_save()
 	{
-		$kind = wpl_request::getVar('kind', 0);
 		$parent_id = $this->assert_can_edit_property(wpl_request::getVar('item_id', 0));
+
+		$kind = (int) wpl_property::get_property_kind($parent_id);
         $item_type = wpl_request::getVar('item_type', '');
         $item_cat = wpl_request::getVar('item_cat', '');
 
@@ -304,8 +335,9 @@ class wpl_listing_controller extends wpl_controller
     
     private function remove_items()
     {
-        $kind = wpl_request::getVar('kind', 0);
 		$parent_id = $this->assert_can_edit_property(wpl_request::getVar('item_id', 0));
+
+		$kind = (int) wpl_property::get_property_kind($parent_id);
         $item_type = wpl_request::getVar('item_type', '');
         $item_cat = wpl_request::getVar('item_cat', '');
 
@@ -362,11 +394,22 @@ class wpl_listing_controller extends wpl_controller
             $this->response(array('success'=>0, 'message'=>wpl_esc::return_html_t('This field cannot be edited here.')));
         }
 
+        $parent_id = (int) $parent_id;
+        if($key === 'parent' and $parent_id > 0)
+        {
+            $parent_raw = wpl_property::get_property_raw_data($parent_id);
+            $parent_public = ($parent_raw and $parent_raw['confirmed'] == 1 and $parent_raw['finalized'] == 1 and $parent_raw['deleted'] == 0 and $parent_raw['expired'] == 0);
+
+            if(!$parent_raw or $parent_id === $item_id or (!$parent_public and !wpl_property::can_edit($parent_id)))
+            {
+                $this->response(array('success'=>0, 'message'=>wpl_esc::return_html_t('Invalid parent.')));
+            }
+        }
+
         // Set Parent
         wpl_db::q(wpl_db::prepare("UPDATE `#__wpl_properties` SET %i = %d WHERE `id` = %d", $key, $parent_id, $item_id));
 
-        // Replace the Data
-        if($replace)
+        if($replace and $key === 'parent' and $parent_id > 0)
         {
             $parent_data = wpl_property::get_property_raw_data($parent_id);
             $forbidden_fields = array('id', 'kind', 'deleted', 'mls_id', 'parent', 'pic_numb',
@@ -393,9 +436,16 @@ class wpl_listing_controller extends wpl_controller
     
     private function get_suggestions()
     {
-        $kind = wpl_request::getVar('kind', 1);
+        $kind = (int) wpl_request::getVar('kind', 1);
 		$term = wpl_request::getVar('term', '');
-        $column = wpl_request::getVar('column', '');
+        $column = (string) wpl_request::getVar('column', '');
+
+        $map = wpl_users::is_administrator() ? wpl_flex::get_kind_field_map($kind) : wpl_flex::get_kind_field_map($kind, 'pwizard', 1);
+        $allowed_columns = (array) ($map['wpl_properties'] ?? array());
+
+        if(in_array('location1_id', $allowed_columns, true)) $allowed_columns = array_merge($allowed_columns, array('location1_name', 'location2_name', 'location3_name', 'location4_name', 'location5_name', 'location6_name', 'location7_name', 'zip_name'));
+
+        if(!in_array($column, $allowed_columns, true)) $this->response(array());
         
         $terms = wpl_property::select_active_properties(wpl_db::prepare('AND (%i LIKE %s) AND `kind` = %d GROUP BY %i', $column, wpl_db::esc_like($term), $kind, $column), wpl_db::prepare('`id`, %i', $column), 'loadAssocList', 15, wpl_db::prepare('%i ASC', $column));
         $results = array();

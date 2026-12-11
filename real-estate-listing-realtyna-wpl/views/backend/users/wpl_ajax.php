@@ -488,6 +488,11 @@ class wpl_users_controller extends wpl_controller
             $this->response(array('success'=>0, 'message'=>wpl_esc::return_html_t('This field cannot be edited here.')));
         }
 
+        if((!wpl_users::is_administrator() and empty($field->pwizard)) or !preg_match('/^[A-Za-z]{2,3}(?:[_-][A-Za-z0-9]{2,12}){0,3}$/D', (string) $lang))
+        {
+            $this->response(array('success'=>0, 'message'=>wpl_esc::return_html_t('This field cannot be edited here.')));
+        }
+
         $table_name = $field->table_name;
         $table_column1 = wpl_addon_pro::get_column_lang_name($field->table_column, $lang, false);
         $default_language = wpl_addon_pro::get_default_language();

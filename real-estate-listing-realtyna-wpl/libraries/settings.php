@@ -189,7 +189,7 @@ class wpl_settings
 
         if(isset(self::$wpl_settings[$cache_key][$setting_name])) return self::$wpl_settings[$cache_key][$setting_name];
 
-        $condition = "`setting_name`='$setting_name' ";
+        $condition = wpl_db::prepare("`setting_name` = %s ", (string) $setting_name);
         if(trim($category ?? '') != '')
         {
             if(!is_numeric($category)) $category = wpl_settings::get_category_id($category);
@@ -242,7 +242,7 @@ class wpl_settings
             $condition .= wpl_db::prepare("AND `category` = %d", $category);
         }
 
-        $query = "SELECT COUNT(`id`) FROM `#__wpl_settings` WHERE `setting_name`='$name' ".$condition;
+        $query = wpl_db::prepare("SELECT COUNT(`id`) FROM `#__wpl_settings` WHERE `setting_name` = %s ", (string) $name).$condition;
         $num = wpl_db::num($query);
 
         return ($num ? true : false);

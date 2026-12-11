@@ -608,14 +608,14 @@ if(wpl_global::check_addon('listhub') and $this->settings['listhub_tracking_stat
     {
         if($id == 'current') continue;
 
-        $listing_id = $this->wpl_properties['current']['raw']['listing_key'] ?? '';
+        $listing_id = wpl_esc::return_js($this->wpl_properties['current']['raw']['listing_key'] ?? '');
         $listing_ids .= "{lkey:'{$listing_id}'},";
     }
 
     $listing_ids = rtrim($listing_ids, ', ');
     if($listing_ids) 
     {
-        $mp = $this->settings['listhub_tracking_metrics_id'];
+        $mp = wpl_esc::return_js($this->settings['listhub_tracking_metrics_id']);
         wpl_esc::e("lh('init', {provider:'$mp', test:false});");
 		wpl_esc::e("lh('submit', 'SEARCH_DISPLAY', [{$listing_ids}]);");
     }

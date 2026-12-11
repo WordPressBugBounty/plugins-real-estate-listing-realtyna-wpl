@@ -46,6 +46,14 @@ class idx_property_mapper
             }
         }
 
+        $richTextColumns = (array) wpl_db::select("SELECT DISTINCT `table_column` FROM `#__wpl_dbst` WHERE `type` = 'textarea'", 'loadColumn');
+
+        foreach ($dataToInsert as $column => $columnValue) {
+            if (is_string($columnValue) && in_array($column, $richTextColumns, true)) {
+                $dataToInsert[$column] = strip_shortcodes(wp_kses_post($columnValue));
+            }
+        }
+
         $listingType = self::_('listing_type', $fields);
 
         if (!empty($listingType)) {

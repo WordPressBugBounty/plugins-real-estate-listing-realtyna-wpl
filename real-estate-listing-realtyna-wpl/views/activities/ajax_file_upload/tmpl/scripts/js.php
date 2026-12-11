@@ -23,6 +23,8 @@ function <?php wpl_esc::js($js_function); ?>()
 
 	var request_str = '<?php wpl_esc::e($request_str); ?>';
 
+	if(typeof wpl_backend_nonce !== 'undefined') request_str += (request_str.indexOf('?') === -1 ? '?' : '&') + '_wplbnonce=' + encodeURIComponent(wpl_backend_nonce);
+
     wplj.ajaxFileUpload(
     {
         url: request_str,

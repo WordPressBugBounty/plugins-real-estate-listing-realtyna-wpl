@@ -170,7 +170,7 @@ class wpl_page_builders_elementor_profile_listing extends \Elementor\Widget_Base
         foreach($settings as $key=>$value)
         {
             if(!in_array($key, array('tpl', 'sf_select_membership_type', 'sf_select_membership_id', 'wpltarget', 'limit', 'wplpagination', 'orderby', 'order', 'wplcolumns')) or trim($value ?? '') == '') continue;
-            $atts .= $key.'="'.$value.'" ';
+            $atts .= $key.'="'.str_replace(array('"', '[', ']'), '', (string) $value).'" ';
         }
 
         wpl_esc::e(do_shortcode('[wpl_profile_listing '.trim($atts).']'));

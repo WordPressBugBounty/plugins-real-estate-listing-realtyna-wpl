@@ -65,7 +65,7 @@ class wpl_page_builders_divi_widget_carousel extends ET_Builder_Module
         {
             if(trim($value ?? '') == '' or $value == '-1') continue;
 
-            $shortcode_atts .= $key.'="'.$value.'" ';
+            $shortcode_atts .= $key.'="'.str_replace(array('"', '[', ']'), '', (string) $value).'" ';
         }
 
         return do_shortcode('[wpl_widget_instance'.(trim($shortcode_atts ?? '') ? ' '.trim($shortcode_atts ?? '') : '').']');

@@ -30,8 +30,14 @@ class wpl_service_process
 				$table_column = wpl_request::getVar('table_column');
 				$value = wpl_request::getVar('value');
 				
+				if($table_column == 'sp_featured' or $table_column == 'sp_hot')
+				{
+					$value = (int) $value;
+					wpl_request::setVar('value', $value);
+				}
+
 				/** for checking limitation on feature and hot tag **/
-				if(($table_column == 'sp_featured' or $table_column == 'sp_hot') and $value == 1)
+				if(($table_column == 'sp_featured' or $table_column == 'sp_hot') and $value === 1)
 				{
 					$current_user_id = wpl_users::get_cur_user_id();
 					

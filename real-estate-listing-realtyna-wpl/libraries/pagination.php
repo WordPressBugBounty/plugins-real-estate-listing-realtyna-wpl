@@ -185,17 +185,17 @@ class wpl_pagination
 	{
         if($this->js_link)
         {
-            return 'javascript:wpl_paginate('.$id.');';
+            return 'javascript:wpl_paginate('.((int) $id).');';
         }
-        
+
         if(strpos($this->target ?? '', '?') === false)
 		{
-            if($this->urlF) return str_replace($this->urlF, $id, $this->target);
-            else return wpl_global::add_qs_var($this->parameterName, $id, $this->target);
+            if($this->urlF) return wpl_esc::return_url(str_replace($this->urlF, $id, $this->target));
+            else return wpl_esc::return_url(wpl_global::add_qs_var($this->parameterName, $id, $this->target));
         }
         else
 		{
-            return wpl_global::add_qs_var($this->parameterName, $id, $this->target);
+            return wpl_esc::return_url(wpl_global::add_qs_var($this->parameterName, $id, $this->target));
         }
     }
 
@@ -340,7 +340,7 @@ class wpl_pagination
 
         /** validation for page **/
         if(!wpl_request::getVar('wplpage')) $p->page = 1;
-        else $p->page = wpl_request::getVar('wplpage');
+        else $p->page = (int) wpl_request::getVar('wplpage');
 
         $p->max_page = ceil(($p->max_items > 0 ? min($num_result, $p->max_items) : $num_result) / $page_size);
         if($p->page <= 0 or ($p->page > $p->max_page)) $p->page = 1;

@@ -31,7 +31,7 @@ defined('_WPLEXEC') or die('Restricted access');
             wpl_idx_get_step((step) => {
 				if(step > 3)
 				{
-					window.location.replace("<?php wpl_esc::url(wpl_global::add_qs_var('tpl', 'valid')); ?>");
+					window.location.replace("<?php wpl_esc::js_url(wpl_global::add_qs_var('tpl', 'valid')); ?>");
 				}
 			});
 
@@ -701,7 +701,7 @@ defined('_WPLEXEC') or die('Restricted access');
         var success = '<div class="wpl-idx-thank-you">';
         success += '<h4 class="title"><?php wpl_esc::html_t('Thank You!'); ?></h4>';
         success += '<p><?php wpl_esc::html_t('Your request for adding MLS properties has been received. In order to check the status of importing properties click here:'); ?></p>';
-        success += '<a class="wpl-button button-1" href="<?php wpl_esc::url(wpl_global::add_qs_var('tpl', 'setting')); ?>"><?php wpl_esc::html_t('Check status'); ?></a>';
+        success += '<a class="wpl-button button-1" href="<?php wpl_esc::js_url(wpl_global::add_qs_var('tpl', 'setting')); ?>"><?php wpl_esc::html_t('Check status'); ?></a>';
         success += '<div>';
 
         wplj('.wpl-idx-wizard-main .panel-body').append(success);
@@ -713,7 +713,7 @@ defined('_WPLEXEC') or die('Restricted access');
         var success = '<div class="wpl-idx-thank-you">';
         success += '<h4 class="title"><?php wpl_esc::html_t('You Already Registered!'); ?></h4>';
         success += '<p><?php wpl_esc::html_t('Your request for adding MLS properties has been already registered in the system. In order to check the status of importing properties click here:'); ?></p>';
-        success += '<a class="wpl-button button-1" href="<?php wpl_esc::url(wpl_global::add_qs_var('tpl', 'setting')); ?>"><?php wpl_esc::html_t('Check status'); ?></a>';
+        success += '<a class="wpl-button button-1" href="<?php wpl_esc::js_url(wpl_global::add_qs_var('tpl', 'setting')); ?>"><?php wpl_esc::html_t('Check status'); ?></a>';
         success += '<div>';
         wplj('.wpl-idx-wizard-main .panel-body').append(success);
     }

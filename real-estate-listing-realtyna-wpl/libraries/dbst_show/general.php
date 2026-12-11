@@ -11,8 +11,8 @@ if($type == 'number' and !$done_this) //////////////////////////// number //////
 		$return['field_id'] = $field->id;
 		$return['type'] = $field->type;
 		$return['name'] = wpl_esc::return_html_t($field->name);
-		$return['value'] = $value;
-        
+		$return['value'] = wpl_esc::return_html($value);
+
         if(isset($options['if_zero']) and $options['if_zero'] == 2 and !trim($value)) $return['value'] = wpl_esc::return_html_t($options['call_text']);
         if(isset($options['if_zero']) and !$options['if_zero'] and !trim($value)) $return = array();
 	}
@@ -44,7 +44,7 @@ elseif($type == 'text' and !$done_this) //////////////////////////// text //////
 			// UTF8 encoded
 			if(!preg_match('!!u', $value)) $value = wpl_global::convert_encoding($value, 'ISO-8859-1', 'UTF-8');
 
-            $return['value'] = $value;
+            $return['value'] = wpl_esc::return_html($value);
         }
         
         if(isset($options['if_zero']) and $options['if_zero'] == 2 and $value == '0') $return['value'] = wpl_esc::return_html_t($options['call_text']);
@@ -90,13 +90,10 @@ elseif($type == 'textarea' and !$done_this) //////////////////////////// textare
         }
         
         $value = stripslashes($value ?? '');
-        if($field->table_column == 'field_308')
-		{
-			ob_start();
-			$value = apply_filters('the_content', $value);
-			ob_end_clean();
-		}
-        $value = wpl_global::do_shortcode($value);
+
+        $owner_id = $values['user_id'] ?? ((isset($field->kind) and (int) $field->kind === 2) ? ($values['id'] ?? 0) : 0);
+        $value = wpl_esc::return_listing_html($value, $owner_id, $field->table_column == 'field_308');
+        if(wpl_esc::listing_owner_trusted($owner_id)) $value = wpl_global::do_shortcode($value);
 
 		// UTF8 encoded
 		if(!preg_match('!!u', $value)) $value = wpl_global::convert_encoding($value, 'ISO-8859-1', 'UTF-8');
@@ -219,9 +216,9 @@ elseif($type == 'email' and !$done_this) //////////////////////////// email ////
 		$return['field_id'] = $field->id;
 		$return['type'] = $field->type;
 		$return['name'] = wpl_esc::return_html_t($field->name);
-		$return['value'] = $value;
+		$return['value'] = wpl_esc::return_html($value);
 	}
-	
+
 	$done_this = true;
 }
 elseif($type == 'mmnumber' and !$done_this) //////////////////////////// Min/Max numbers ////////////////////////////
@@ -231,9 +228,9 @@ elseif($type == 'mmnumber' and !$done_this) //////////////////////////// Min/Max
 		$return['field_id'] = $field->id;
 		$return['type'] = $field->type;
 		$return['name'] = wpl_esc::return_html_t($field->name);
-		$return['value'] = $value;
-        
-        if(trim($values[$field->table_column.'_max'] ?? '') and $values[$field->table_column.'_max'] != $value) $return['value'] .= ' - '. $values[$field->table_column.'_max'];
+		$return['value'] = wpl_esc::return_html($value);
+
+        if(trim($values[$field->table_column.'_max'] ?? '') and $values[$field->table_column.'_max'] != $value) $return['value'] .= ' - '. wpl_esc::return_html($values[$field->table_column.'_max']);
         
         if(isset($options['if_zero']) and $options['if_zero'] == 2 and !trim($value) and !trim($values[$field->table_column.'_max'] ?? '')) $return['value'] = wpl_esc::return_html_t($options['call_text']);
         if(isset($options['if_zero']) and !$options['if_zero'] and !trim($value) and !trim($values[$field->table_column.'_max'] ?? '')) $return = array();
@@ -275,7 +272,7 @@ elseif($type == 'locations' and !$done_this) //////////////////////////// Locati
 		$return['keywords']['zips'] = wpl_esc::return_html_t($location_settings['locationzips_keyword']);
 	}
 
-	$return['value'] = (isset($return['raw']) and is_array($return['raw'])) ? implode(', ', array_filter($return['raw'])) : '';
+	$return['value'] = (isset($return['raw']) and is_array($return['raw'])) ? wpl_esc::return_html(implode(', ', array_filter($return['raw']))) : '';
     $return['settings'] = (is_array($options) and isset($options['params'])) ? $options['params'] : array();
 
     $done_this = true;
@@ -571,6 +568,9 @@ elseif($type == 'parent' and !$done_this) //////////////////////////// Parent //
         	$title = trim(wpl_property::update_property_title(NULL, $parent) ?? '', ', ');
         	$title = $title ? $title : $parent;
 
+        	$link = wpl_esc::return_url($link);
+        	$title = wpl_esc::return_html($title);
+
         	$value_str .= '<a href="'.$link.'">'.$title.'</a> / ';
         	$parents_html_str .= '<a href="'.$link.'"><b>'.$title.'</b></a> / ';
         }
@@ -629,9 +629,9 @@ elseif($type == 'boolean' and !$done_this) //////////////////////////// boolean 
 		}
 
 		if ($bool_value === null) {
-			$return['value'] = $value;
+			$return['value'] = wpl_esc::return_html($value);
 		} elseif (!empty($field_options[$array_boolean_options[$bool_value]])) {
-			$return['value'] = $field_options[$array_boolean_options[$bool_value]];
+			$return['value'] = wpl_esc::return_html_t($field_options[$array_boolean_options[$bool_value]]);
 		} else {
 			$return['value'] = $bool_value ? wpl_esc::return_html_t('Yes') : wpl_esc::return_html_t('No');
 		}
@@ -658,7 +658,7 @@ elseif($type == 'array' and !$done_this) //////////////////////////// array ////
 		$return['field_id'] = $field->id;
 		$return['type'] = $field->type;
 		$return['name'] = wpl_esc::return_html_t($field->name);
-		$return['value'] = $render_value;
+		$return['value'] = wpl_esc::return_html($render_value);
 	}
 
 	$done_this = true;

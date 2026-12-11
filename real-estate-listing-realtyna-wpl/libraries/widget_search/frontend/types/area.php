@@ -90,8 +90,8 @@ function widget_search_frontend_general_area(
         $current_unit = stripslashes(
             wpl_request::getVar('sf_' . $unit_query . '_' . $field_data['table_column'], $units[0]['id'])
         );
-        $current_min_value = max(stripslashes(wpl_request::getVar('sf_min_' . $min_column, $min_value)), $min_value);
-        $current_max_value = min(stripslashes(wpl_request::getVar('sf_max_' . $max_column, $max_value)), $max_value);
+        $current_min_value = max((float) stripslashes(wpl_request::getVar('sf_min_' . $min_column, $min_value)), (float) $min_value);
+        $current_max_value = min((float) stripslashes(wpl_request::getVar('sf_max_' . $max_column, $max_value)), (float) $max_value);
 
         if (count($units) > 1) {
             $html .= '<select class="wpl_search_widget_field_unit" name="sf' . $widget_id . '_' . $unit_query . '_' . $field_data['table_column'] . '" id="sf' . $widget_id . '_' . $unit_query . '_' . $field_data['table_column'] . '">';

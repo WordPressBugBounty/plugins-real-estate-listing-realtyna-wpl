@@ -520,7 +520,7 @@ defined('_WPLEXEC') or die('Restricted access');
 
         return wplj.ajax({
             type: "POST",
-            url: '<?php wpl_esc::url(wpl_global::remove_qs_var('wpl_format', wpl_global::remove_qs_var('wpl_format', wpl_global::get_full_url()))); ?>',
+            url: '<?php wpl_esc::js_url(wpl_global::remove_qs_var('wpl_format', wpl_global::remove_qs_var('wpl_format', wpl_global::get_full_url()))); ?>',
             data: request_str,
             dataType: 'JSON',
             cache: false,

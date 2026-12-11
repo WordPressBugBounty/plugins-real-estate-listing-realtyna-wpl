@@ -362,10 +362,14 @@ class wpl_users
      */
 	public static function get_current_ip()
 	{
-		$ip = wpl_request::getVar('REMOTE_ADDR', '', 'SERVER');
-		if(empty($ip) || $ip == '127.0.0.1') $ip = wpl_request::getVar('HTTP_X_REAL_IP', $ip, 'SERVER');
+		$ip = (string) wpl_request::getVar('REMOTE_ADDR', '', 'SERVER');
+		if(empty($ip) || $ip == '127.0.0.1')
+		{
+			$real_ip = (string) wpl_request::getVar('HTTP_X_REAL_IP', '', 'SERVER');
+			if(filter_var($real_ip, FILTER_VALIDATE_IP)) $ip = $real_ip;
+		}
 
-		return $ip;
+		return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '0.0.0.0';
 	}
 	
     /**

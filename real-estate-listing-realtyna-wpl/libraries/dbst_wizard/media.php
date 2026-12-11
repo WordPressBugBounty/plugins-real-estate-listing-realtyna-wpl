@@ -414,7 +414,7 @@ function wpl_gallery_external_save()
 		url: '<?php wpl_esc::current_url(); ?>',
 		data: "wpl_format=b:listing:gallery&wpl_function=save_external_images&pid=<?php wpl_esc::attr($item_id); ?>&kind=<?php wpl_esc::attr($this->kind); ?>&links="+external_link+"&_wpnonce=<?php wpl_esc::attr($nonce); ?>",
 		success: function (data) {
-			var url = '<?php wpl_esc::url(wpl_global::add_qs_var('pid', $item_id, wpl_global::get_full_url())); ?>';
+			var url = '<?php wpl_esc::js_url(wpl_global::add_qs_var('pid', $item_id, wpl_global::get_full_url())); ?>';
 			window.location = url;
 		}
 	});
@@ -939,10 +939,10 @@ if(wpl_settings::get('video_uploader'))
 									<?php
 									foreach ($video_categories as $vid_cat)
 									{
-										wpl_esc::e(' <option value="' . $vid_cat->category_name . '"');
+										wpl_esc::e(' <option value="' . wpl_esc::return_attr($vid_cat->category_name) . '"');
 										if($video->item_cat == $vid_cat->category_name)
 											wpl_esc::e('selected="selected"');
-										wpl_esc::e('>' . $vid_cat->category_name . '</option>');
+										wpl_esc::e('>' . wpl_esc::return_html($vid_cat->category_name) . '</option>');
 									}
 									?>
 								</select>

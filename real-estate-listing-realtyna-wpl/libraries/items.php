@@ -323,14 +323,14 @@ class wpl_items
      * @param string $column
      * @return void
      */
-	public static function sort_items($parent_id, $order, $column = 'item_name')
+	public static function sort_items($parent_id, $order, $column = 'item_name', $parent_kind = NULL)
 	{
 		$order_array = explode(',' , $order);
 		$counter = 0;
 		
 		foreach($order_array as $file_name)
 		{
-			self::update_file($file_name, $parent_id, array('index'=>(++$counter)));
+			self::update_file($file_name, $parent_id, array('index'=>(++$counter)), $parent_kind);
 		}
 	}
 	
@@ -382,7 +382,7 @@ class wpl_items
      * @param array $values
      * @return boolean
      */
-	public static function update_file($file_name, $parent_id, $values = array())
+	public static function update_file($file_name, $parent_id, $values = array(), $parent_kind = NULL)
 	{
 		/** first validation **/
 		if(!trim($file_name ?? '') or !trim($parent_id ?? '') or count($values) == 0) return false;
@@ -394,7 +394,10 @@ class wpl_items
 		$q = trim($q ?? '', ", ");
 		$file_name = trim($file_name);
 		
-		$affected_rows = wpl_db::q(wpl_db::prepare("UPDATE `#__wpl_items` SET ".$q." WHERE `parent_id` = %d AND `item_name` = %s", $parent_id, $file_name), 'update');
+		$where = wpl_db::prepare("`parent_id` = %d AND `item_name` = %s", $parent_id, $file_name);
+		if(!is_null($parent_kind)) $where .= wpl_db::prepare(" AND `parent_kind` = %d", $parent_kind);
+
+		$affected_rows = wpl_db::q("UPDATE `#__wpl_items` SET ".$q." WHERE ".$where, 'update');
 		
 		/** trigger event **/
 		wpl_global::event_handler('item_updated', array('file_name'=>$file_name,'parent_id'=>$parent_id));

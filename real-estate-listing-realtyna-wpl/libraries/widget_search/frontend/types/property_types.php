@@ -150,7 +150,7 @@ function widget_search_frontend_general_property_types(
                 $render_current_value = $render_current_value . ',';
             }
 
-            $html .= '<input value="' . $render_current_value . '" type="hidden" id="sf' . $widget_id . '_multiple_' . $field_data['table_column'] . '" name="sf' . $widget_id . '_multiple_' . $field_data['table_column'] . '" />';
+            $html .= '<input value="' . wpl_esc::return_attr($render_current_value) . '" type="hidden" id="sf' . $widget_id . '_multiple_' . $field_data['table_column'] . '" name="sf' . $widget_id . '_multiple_' . $field_data['table_column'] . '" />';
         } elseif ($show == 'radios') {
             $i = 0;
             if ($any) {
@@ -171,7 +171,7 @@ function widget_search_frontend_general_property_types(
                     ) . '</label>';
             }
 
-            $html .= '<input value="' . $current_value . '" type="hidden" class="wpl_search_widget_field_' . $field['id'] . '" id="sf' . $widget_id . '_select_' . $field_data['table_column'] . '" name="sf' . $widget_id . '_select_' . $field_data['table_column'] . '" onchange="wpl_property_type_changed' . $widget_id . '(this.value);" />';
+            $html .= '<input value="' . wpl_esc::return_attr($current_value) . '" type="hidden" class="wpl_search_widget_field_' . $field['id'] . '" id="sf' . $widget_id . '_select_' . $field_data['table_column'] . '" name="sf' . $widget_id . '_select_' . $field_data['table_column'] . '" onchange="wpl_property_type_changed' . $widget_id . '(this.value);" />';
         } elseif ($show == 'predefined') {
             $predefined_types = is_array($field['extoption']) ? implode(',', $field['extoption']) : null;
             $html .= '<input name="sf' . $widget_id . '_select_' . $field_data['table_column'] . '" class="wpl_search_widget_field_' . $field['id'] . '" id="sf' . $widget_id . '_select_' . $field_data['table_column'] . '" type="hidden" value="' . $predefined_types . '" onchange="wpl_property_type_changed' . $widget_id . '(this.value);" />';

@@ -119,7 +119,7 @@ function widget_search_frontend_general_user_type(
                 $render_current_value = $render_current_value . ',';
             }
 
-            $html .= '<input value="' . $render_current_value . '" type="hidden" id="sf' . $widget_id . '_multiple_' . $field_data['table_column'] . '" name="sf' . $widget_id . '_multiple_' . $field_data['table_column'] . '" />';
+            $html .= '<input value="' . wpl_esc::return_attr($render_current_value) . '" type="hidden" id="sf' . $widget_id . '_multiple_' . $field_data['table_column'] . '" name="sf' . $widget_id . '_multiple_' . $field_data['table_column'] . '" />';
         } elseif ($show == 'radios') {
             $i = 0;
             if ($any) {
@@ -135,7 +135,7 @@ function widget_search_frontend_general_user_type(
                     ) . '</label>';
             }
 
-            $html .= '<input value="' . $current_value . '" type="hidden" id="sf' . $widget_id . '_select_' . $field_data['table_column'] . '" name="sf' . $widget_id . '_select_' . $field_data['table_column'] . '" />';
+            $html .= '<input value="' . wpl_esc::return_attr($current_value) . '" type="hidden" id="sf' . $widget_id . '_select_' . $field_data['table_column'] . '" name="sf' . $widget_id . '_select_' . $field_data['table_column'] . '" />';
         }
     }
     return $html;

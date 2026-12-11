@@ -120,7 +120,7 @@ class wpl_widget extends WP_Widget
 	    // validation
 	    if(!array_key_exists($widget_id, $wp_registered_widgets))
 		{
-			wpl_esc::e('No widget found with id = '.$widget_id);
+			wpl_esc::html('No widget found with id = '.$widget_id);
 			return;
 	    }
 		

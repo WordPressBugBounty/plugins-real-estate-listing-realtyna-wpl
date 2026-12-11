@@ -29,10 +29,10 @@ function widget_search_frontend_general_addon_calendar(
 
         $html .= '<div class="wpl_search_widget_calendar_search_container">';
         $html .= '<label>' . wpl_esc::return_html_t($field['name']) . '</label>';
-        $html .= '<input type="text" name="sf' . $widget_id . '_calendarcheckin" id="sf' . $widget_id . '_calendarcheckin" value="' . ($current_checkin_value != '' ? $current_checkin_value : '') . '" placeholder="' . wpl_esc::return_attr_t(
+        $html .= '<input type="text" name="sf' . $widget_id . '_calendarcheckin" id="sf' . $widget_id . '_calendarcheckin" value="' . esc_attr($current_checkin_value) . '" placeholder="' . wpl_esc::return_attr_t(
                 'Check In'
             ) . '" />';
-        $html .= '<input type="text" name="sf' . $widget_id . '_calendarcheckout" id="sf' . $widget_id . '_calendarcheckout" value="' . ($current_checkout_value != '' ? $current_checkout_value : '') . '" placeholder="' . wpl_esc::return_attr_t(
+        $html .= '<input type="text" name="sf' . $widget_id . '_calendarcheckout" id="sf' . $widget_id . '_calendarcheckout" value="' . esc_attr($current_checkout_value) . '" placeholder="' . wpl_esc::return_attr_t(
                 'Check Out'
             ) . '" />';
         $html .= '</div>';

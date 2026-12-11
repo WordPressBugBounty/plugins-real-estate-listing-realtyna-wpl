@@ -37,12 +37,17 @@ class wpl_functions_controller extends wpl_controller
 	{
 		$wpl_property = new wpl_property();
 
-		$property_ids = wpl_request::getVar('property_ids', '');
-		$ex_pids = explode(',', $property_ids);
+		if(!wpl_users::check_access('propertylisting')) exit;
+
+		$ex_pids = array_values(array_filter(array_map('intval', explode(',', (string) wpl_request::getVar('property_ids', '')))));
+		if(!count($ex_pids)) exit;
+
+		$property_ids = implode(',', $ex_pids);
 		$kind = wpl_property::get_property_kind($ex_pids[0]);
+		if(is_null($kind) or $kind === '') exit;
 
 		$plisting_fields = $wpl_property->get_plisting_fields('', $kind);
-		$wpl_property->start(0, count($ex_pids), wpl_settings::get('default_orderby'), wpl_settings::get('default_order'), ["sf_multiple_id" => $property_ids], $kind);
+		$wpl_property->start(0, count($ex_pids), wpl_settings::get('default_orderby'), wpl_settings::get('default_order'), array('sf_multiple_id'=>$property_ids, 'sf_select_confirmed'=>1, 'sf_select_finalized'=>1, 'sf_select_deleted'=>0, 'sf_select_expired'=>0), $kind);
 		$wpl_property->query();
 		$properties = $wpl_property->search();
 

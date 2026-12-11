@@ -10,6 +10,23 @@ _wpl_import('libraries.logs');
  */
 class wpl_events_notifications
 {
+    private static function esc_email_values($replacements)
+    {
+        if(!is_array($replacements)) return $replacements;
+
+        foreach($replacements as $key=>$value)
+        {
+            if(is_scalar($value)) $replacements[$key] = esc_html((string) $value);
+        }
+
+        return $replacements;
+    }
+
+    private static function email_listing_link($property_id, $property, $property_title)
+    {
+        return '<a href="'.esc_url(wpl_property::get_property_link(NULL, $property_id)).'">'.esc_html(($property['mls_id'] ?? '').' ('.$property_title.')').'</a>';
+    }
+
     /**
      * Listing Contact activity. It's for contacting to a listing agent.
      * @author Howard <howard@realtyna.com>
@@ -26,8 +43,10 @@ class wpl_events_notifications
         /** Email notification is enabled **/
         if($notification_data['enabled'])
         {
+            $replacements = self::esc_email_values($params[0]);
+
             // Make the message multiline
-            $replacements['message'] = nl2br($replacements['message']);
+            $replacements['message'] = nl2br($replacements['message'] ?? '');
 
             $notification = new wpl_notifications('email');
             $notification->prepare(2, $replacements);
@@ -85,12 +104,12 @@ class wpl_events_notifications
             @extract(wpl_filters::apply('wpl_email_notification_recipients_contact_agent', array('recipients'=>$recipients, 'property_id'=>$property_id)));
 
             $property_title = wpl_property::update_property_title($property);
-            $replacements['listing_id'] = '<a href="'.wpl_property::get_property_link(NULL, $property_id).'">'.$property['mls_id'].' ('.$property_title.')</a>';
-            $replacements['location'] = $property['location_text'];
+            $replacements['listing_id'] = self::email_listing_link($property_id, $property, $property_title);
+            $replacements['location'] = esc_html($property['location_text'] ?? '');
 
 			$replacements = apply_filters('wpl_events_notifications/2/replacements', $replacements, $property);
 
-            $notification->set_replyto($replacements['fullname'], $replacements['email']);
+            $notification->set_replyto($params[0]['fullname'] ?? '', $params[0]['email'] ?? '');
             $notification->replacements = $notification->set_replacements($replacements);
             $notification->rendered_content = $notification->render_notification_content();
             $notification->recipients = $notification->set_recipients($recipients);
@@ -100,6 +119,8 @@ class wpl_events_notifications
         /** SMS notification is enabled **/
         if(wpl_global::check_addon('sms') and $notification_data['sms_enabled'])
         {
+            $replacements = $params[0];
+
             $notification = new wpl_notifications('sms');
             $notification->prepare(2, $replacements);
 
@@ -162,8 +183,10 @@ class wpl_events_notifications
         /** Email notification is enabled **/
         if($notification_data['enabled'])
         {
+            $replacements = self::esc_email_values($params[0]);
+
             // Make the message multiline
-            $replacements['message'] = nl2br($replacements['message']);
+            $replacements['message'] = nl2br($replacements['message'] ?? '');
 
             $notification = new wpl_notifications('email');
             $notification->prepare(3, $replacements);
@@ -172,7 +195,7 @@ class wpl_events_notifications
             if(wpl_global::check_addon('membership') && $user->wpl_data->maccess_direct_contact == 0)
                 $user = wpl_users::get_user($user->wpl_data->maccess_direct_contact_user_id);
 
-            $notification->set_replyto($replacements['fullname'], $replacements['email']);
+            $notification->set_replyto($params[0]['fullname'] ?? '', $params[0]['email'] ?? '');
             $notification->replacements = $notification->set_replacements($replacements);
             $notification->rendered_content = $notification->render_notification_content();
             $notification->recipients = $notification->set_recipients(array($user->data->user_email));
@@ -185,6 +208,8 @@ class wpl_events_notifications
          **/
         if(wpl_global::check_addon('sms') and $notification_data['sms_enabled'])
         {
+            $replacements = $params[0];
+
             $notification = new wpl_notifications('sms');
             $notification->prepare(3, $replacements);
 
@@ -222,13 +247,13 @@ class wpl_events_notifications
             $notification->prepare(5, $replacements);
 
             $user = wpl_users::get_user($params[0]['user_id']);
-            $replacements['name'] = isset($user->data->wpl_data) ? $user->data->wpl_data->first_name : $user->data->display_name;
-            $replacements['password'] = $params[0]['password'];
-            $replacements['username'] = $user->data->user_login;
-            $replacements['phone'] = $params[0]['mobile'];
+            $replacements['name'] = esc_html(isset($user->data->wpl_data) ? $user->data->wpl_data->first_name : $user->data->display_name);
+            $replacements['password'] = esc_html($params[0]['password']);
+            $replacements['username'] = esc_html($user->data->user_login);
+            $replacements['phone'] = esc_html($params[0]['mobile']);
 
             $link = wpl_global::get_wp_site_url();
-            $replacements['site_address'] = '<a target="_blank" href="'.$link.'">'.$link.'</a>';
+            $replacements['site_address'] = '<a target="_blank" href="'.esc_url($link).'">'.esc_html($link).'</a>';
 
             $notification->replacements = $notification->set_replacements($replacements);
             $notification->rendered_content = $notification->render_notification_content();
@@ -272,11 +297,13 @@ class wpl_events_notifications
             $notification = new wpl_notifications('email');
             $notification->prepare(6, $replacements);
 
-            $property_id = $replacements['property_id'];
+            $replacements = self::esc_email_values($params[0]);
+
+            $property_id = $params[0]['property_id'];
             $property = wpl_property::get_property_raw_data($property_id);
 
             $property_title = wpl_property::update_property_title($property);
-            $replacements['listing_id'] = '<a href="'.wpl_property::get_property_link(NULL, $property_id).'">'.$property['mls_id'] .' ('.$property_title.')</a>';
+            $replacements['listing_id'] = self::email_listing_link($property_id, $property, $property_title);
 
             $labels = array('your_name'=>wpl_esc::return_html_t("Your friend's name"), 'your_email'=>wpl_esc::return_html_t("Your friend's email"), 'email_subject'=>wpl_esc::return_html_t("Subject"), 'message'=>wpl_esc::return_html_t("Message"));
 
@@ -291,13 +318,15 @@ class wpl_events_notifications
 
             $notification->replacements = $notification->set_replacements($replacements);
             $notification->rendered_content = $notification->render_notification_content();
-            $notification->recipients = $notification->set_recipients(array($replacements['friends_email'], wpl_global::get_admin_id()));
+            $notification->recipients = $notification->set_recipients(array($params[0]['friends_email'] ?? '', wpl_global::get_admin_id()));
             $notification->send();
         }
 
         /** SMS notification is enabled **/
         if(wpl_global::check_addon('sms') and $notification_data['sms_enabled'])
         {
+            $replacements = $params[0];
+
             $notification = new wpl_notifications('sms');
             $notification->prepare(6, $replacements);
 
@@ -338,14 +367,16 @@ class wpl_events_notifications
             $notification = new wpl_notifications('email');
             $notification->prepare(7, $replacements);
 
-            $property_id = $replacements['property_id'];
+            $replacements = self::esc_email_values($params[0]);
+
+            $property_id = $params[0]['property_id'];
             $property = wpl_property::get_property_raw_data($property_id);
             $user = wpl_users::get_user($property['user_id']);
             if(wpl_global::check_addon('membership') && $user->wpl_data->maccess_direct_contact == 0)
                 $user = wpl_users::get_user($user->wpl_data->maccess_direct_contact_user_id);
 
             $property_title = wpl_property::update_property_title($property);
-            $replacements['listing_id'] = '<a href="'.wpl_property::get_property_link(NULL, $property_id).'">'.$property['mls_id'] .' ('.$property_title.')</a>';
+            $replacements['listing_id'] = self::email_listing_link($property_id, $property, $property_title);
 
             $details = '';
             foreach($replacements as $key=>$value)
@@ -366,6 +397,8 @@ class wpl_events_notifications
         /** SMS notification is enabled **/
         if(wpl_global::check_addon('sms') and $notification_data['sms_enabled'])
         {
+            $replacements = $params[0];
+
             $notification = new wpl_notifications('sms');
             $notification->prepare(7, $replacements);
 
@@ -469,14 +502,16 @@ class wpl_events_notifications
             $notification = new wpl_notifications('email');
             $notification->prepare(10, $replacements);
 
-            $property_id = $replacements['property_id'];
+            $replacements = self::esc_email_values($params[0]);
+
+            $property_id = $params[0]['property_id'];
             $property = wpl_property::get_property_raw_data($property_id);
             $user = wpl_users::get_user($property['user_id']);
             if(wpl_global::check_addon('membership') && $user->wpl_data->maccess_direct_contact == 0)
                 $user = wpl_users::get_user($user->wpl_data->maccess_direct_contact_user_id);
 
             $property_title = wpl_property::update_property_title($property);
-            $replacements['listing_id'] = '<a href="'.wpl_property::get_property_link(NULL, $property_id).'">'.$property['mls_id'] .' ('.$property_title.')</a>';
+            $replacements['listing_id'] = self::email_listing_link($property_id, $property, $property_title);
 
             $details = '';
             foreach($replacements as $key=>$value)
@@ -497,6 +532,8 @@ class wpl_events_notifications
         /** SMS notification is enabled **/
         if(wpl_global::check_addon('sms') and $notification_data['sms_enabled'])
         {
+            $replacements = $params[0];
+
             $notification = new wpl_notifications('sms');
             $notification->prepare(10, $replacements);
 

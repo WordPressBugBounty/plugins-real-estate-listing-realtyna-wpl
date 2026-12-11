@@ -372,6 +372,15 @@ class wpl_property_listing_controller extends wpl_controller
         
         // WHERE statement
         $vars = array_merge(wpl_request::get('POST'), wpl_request::get('GET'));
+
+        if($kind == 2)
+        {
+            foreach(array_keys($vars) as $var_key)
+            {
+                if(strpos((string) $var_key, 'sf_') === 0 and preg_match('/(^|_)(m?access|crm)_/', substr((string) $var_key, 3))) unset($vars[$var_key]);
+            }
+        }
+
 		$where = array_merge($vars, $default);
 		if($kind == 0) {
 			$model = new wpl_property();

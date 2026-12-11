@@ -39,7 +39,7 @@ if($show == 'simple_location_text' and !$done_this)
 		wplj.ajax({
 			type: "POST",
 			dataType: "JSON",
-			url: "'.wpl_global::get_full_url().'",
+			url: "'.wpl_esc::return_js_url(wpl_global::get_full_url()).'",
 			data: request_str,
 			success: function(data)
 			{
@@ -97,7 +97,7 @@ if($show == 'simple_location_text' and !$done_this)
 		
 		$html .= '<div class="wpl_search_widget_location_level_container" id="wpl'.$widget_id.'_search_widget_location_level_container'.$i.'">';
 		$html .= '<label class="wpl_search_widget_location_level_label" for="sf'.$widget_id.'_select_location'.$i.'_id">'.$location_settings['location'.$i.'_keyword'].'</label>';
-		$html .= '<select name="sf'.$widget_id.'_select_location'.$i.'_id" id="sf'.$widget_id.'_select_location'.$i.'_id" onchange="wpl'.$widget_id.'_search_widget_load_location(\''.$i.'\', this.value, \''.$current_location_id.'\');">';
+		$html .= '<select name="sf'.$widget_id.'_select_location'.$i.'_id" id="sf'.$widget_id.'_select_location'.$i.'_id" onchange="wpl'.$widget_id.'_search_widget_load_location(\''.$i.'\', this.value, \''.esc_attr(esc_js($current_location_id)).'\');">';
 		$html .= '<option value="-1">'.wpl_esc::return_html_t((trim($location_settings['location'.$i.'_keyword']) != '' ? $location_settings['location'.$i.'_keyword'] : 'Select')).'</option>';
         
 		foreach($locations as $location)

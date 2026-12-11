@@ -43,6 +43,11 @@ class wpl_profile_listing_controller extends wpl_controller
             $returnData['success'] = 0;
             $returnData['message'] = wpl_esc::return_html_t('The security nonce is not valid!');
         }
+        elseif(!$this->is_contactable_user($user_id))
+        {
+            $returnData['success'] = 0;
+            $returnData['message'] = wpl_esc::return_html_t('Error Occured.');
+        }
         elseif($gre_response['success'] === 0)
         {
             $returnData['success'] = 0;
@@ -57,5 +62,17 @@ class wpl_profile_listing_controller extends wpl_controller
         }
         
         $this->response($returnData);
+    }
+
+    private function is_contactable_user($user_id)
+    {
+        $user_id = (int) $user_id;
+        if($user_id <= 0) return false;
+
+        $public = wpl_db::select(wpl_db::prepare("SELECT `access_public_profile` FROM `#__wpl_users` WHERE `id` = %d", $user_id), 'loadResult');
+        if($public === null or $public === false) return false;
+        if((int) $public === 1) return true;
+
+        return (bool) wpl_db::select(wpl_db::prepare("SELECT `id` FROM `#__wpl_properties` WHERE `user_id` = %d AND `confirmed` = 1 AND `finalized` = 1 AND `deleted` = 0 AND `expired` = 0 LIMIT 1", $user_id), 'loadResult');
     }
 }

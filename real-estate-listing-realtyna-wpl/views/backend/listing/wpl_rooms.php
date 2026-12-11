@@ -20,7 +20,10 @@ class wpl_listing_controller extends wpl_controller
 		}
 		
 		/** pid came from the request and was never checked against the caller **/
-		$this->assert_can_edit_property(wpl_request::getVar('pid'));
+		$pid = $this->assert_can_edit_property(wpl_request::getVar('pid'));
+
+		wpl_request::setVar('pid', $pid);
+		wpl_request::setVar('kind', (int) wpl_property::get_property_kind($pid));
 
 		if($function == 'save_room') $this->save_room();
 		elseif($function == 'delete_room') $this->delete_room();
@@ -52,10 +55,13 @@ class wpl_listing_controller extends wpl_controller
 	
 	public function delete_room()
 	{
-        $item_id = wpl_request::getVar('item_id');
+		$pid = $this->assert_can_edit_property(wpl_request::getVar('pid'));
+        $item_id = (int) wpl_request::getVar('item_id');
+        
+		$owned = $item_id > 0 ? wpl_db::select(wpl_db::prepare("SELECT `id` FROM `#__wpl_items` WHERE `id` = %d AND `parent_id` = %d AND `parent_kind` = %d AND `item_type` = 'rooms'", $item_id, $pid, (int) wpl_property::get_property_kind($pid)), 'loadResult') : false;
         
 		/** deleting the room **/
-		if($item_id != -1) $result = wpl_items::delete($item_id);
+		if($owned) $result = wpl_items::delete($item_id);
 		else $result = false;
 		
 		$res = (int) $result;

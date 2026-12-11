@@ -297,8 +297,8 @@ class wpl_flex_controller extends wpl_controller
 			$saved_default_value = (!empty($field_options) && !empty($field_options['default_value'])) ? $field_options['default_value'] : '';
 			$new_default_value = $post['opt_default_value'];
 			if($saved_default_value != $new_default_value) {
-				$new_default_value = $new_default_value === '' ? 'null' : $new_default_value;
-				wpl_db::q("ALTER TABLE `#__{$table_name}` ALTER $table_column SET DEFAULT $new_default_value;");
+				if($new_default_value === '' or is_null($new_default_value)) wpl_db::q(wpl_db::prepare("ALTER TABLE %i ALTER %i SET DEFAULT NULL", '#__'.$table_name, $table_column));
+				else wpl_db::q(wpl_db::prepare("ALTER TABLE %i ALTER %i SET DEFAULT %s", '#__'.$table_name, $table_column, (string) $new_default_value));
 			}
 		}
 

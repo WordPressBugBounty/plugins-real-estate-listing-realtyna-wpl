@@ -19,8 +19,7 @@ class wpl_activity_main_params extends wpl_activity
 	
 	public function display()
 	{
-		/** check permission **/
-		wpl_global::min_access('author');
+		wpl_global::min_access('administrator');
 		
 		$function = wpl_request::getVar('wpl_function');
 		
@@ -34,8 +33,10 @@ class wpl_activity_main_params extends wpl_activity
 	
 	private function save_params()
 	{
-		$table = wpl_request::getVar('table');
+		$table = (string) wpl_request::getVar('table');
 		$id = wpl_request::getVar('id');
+
+		if(!preg_match('/^wpl_[a-z0-9_]+$/', $table)) $this->response(array('success'=>0, 'message'=>wpl_esc::return_html_t('Error Occured.')));
 		
 		$post = wpl_request::get('post');
 		$keys = (isset($post['wpl_params']) and is_array($post['wpl_params']['keys'])) ? $post['wpl_params']['keys'] : array();

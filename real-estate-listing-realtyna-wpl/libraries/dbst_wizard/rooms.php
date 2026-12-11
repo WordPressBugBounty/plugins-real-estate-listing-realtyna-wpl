@@ -65,7 +65,7 @@ function wpl_save_room()
     <?php foreach($room_items as $room_item): ?>
         <div class="new-rooms room_<?php wpl_esc::attr($room_item->id); ?>">
             <span class="action-btn icon-recycle wpl_show cursor" onclick="wpl_delete_room(<?php wpl_esc::attr($room_item->id); ?>);"></span>
-            <span class="room-preview"><?php wpl_esc::e('<span>'.wpl_esc::return_html_t($room_item->item_name).'</span>'.(($room_item->item_extra1 and $room_item->item_extra2) ? '<i>'.$room_item->item_extra1.'x'.$room_item->item_extra2.'</i>' : '')); ?></span>
+            <span class="room-preview"><?php wpl_esc::e('<span>'.wpl_esc::return_html_t($room_item->item_name).'</span>'.(($room_item->item_extra1 and $room_item->item_extra2) ? '<i>'.wpl_esc::return_html($room_item->item_extra1.'x'.$room_item->item_extra2).'</i>' : '')); ?></span>
         </div>
     <?php endforeach; ?>
 </div>

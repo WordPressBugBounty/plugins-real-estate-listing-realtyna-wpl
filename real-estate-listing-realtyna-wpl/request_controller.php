@@ -60,6 +60,8 @@ class wpl_request_controller
 	{
 		$this->_wpl_request_format = $format;
 		$ex = explode(':', $this->_wpl_request_format);
+
+		if(!isset($ex[1], $ex[2]) or !preg_match('/^[a-z0-9_]+$/i', $ex[1]) or !preg_match('/^[a-z0-9_]+$/i', $ex[2])) $ex = array('f', 'wpl_invalid_format', 'invalid');
 		
 		$this->_wpl_client = array_search($this->_wpl_clients[$ex[0]], $this->_wpl_clients) ? $this->_wpl_clients[$ex[0]] : 'frontend';
 		$this->_wpl_folder = $ex[1];

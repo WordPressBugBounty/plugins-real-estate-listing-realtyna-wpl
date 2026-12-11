@@ -661,6 +661,13 @@ class wpl_extensions
         echo '<script type="text/javascript">';
         echo 'wpl_baseUrl="'.esc_url(wpl_global::get_wordpress_url()).'";';
         echo 'wpl_baseName="'.esc_js(WPL_BASENAME).'";';
+
+        if(is_user_logged_in())
+        {
+            echo 'wpl_backend_nonce="'.esc_js(wpl_security::create_nonce('wpl_backend_ajax')).'";';
+            echo '(function(){function h(){if(!window.jQuery)return;window.jQuery(document).ajaxSend(function(e,x,s){try{var u=new URL(s.url,window.location.href);if(u.origin===window.location.origin)x.setRequestHeader("X-WPL-Nonce",wpl_backend_nonce);}catch(r){}});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",h);else h();})();';
+        }
+
         echo '</script>';
     }
 
